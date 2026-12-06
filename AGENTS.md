@@ -43,3 +43,4 @@ use the editor.
 - Required documents per country/legal form: `src/lib/requirements.ts`; tax deadlines: `src/lib/tax-calendar.ts` (pure, tested in src/test/country-tools.test.ts).
 - AI document reading: `analyzeDocument` in `src/lib/doc-ai.functions.ts` stores a proposal in `case_documents.ai_check`; it never accepts/rejects (staff decide).
 - Client e-signature: in-app pad (`src/components/signature-pad.tsx`) → `case_signatures` + PNG in case-documents; `client_approve_case` refuses without a signature.
+- Per-country client journey (steps, manual/auto actor, indicative delays): data in `src/lib/journeys.ts`, rendered on /pays/$code when present.

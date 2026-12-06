@@ -6,6 +6,7 @@ import { countryCopy } from "@/lib/country-copy";
 import { useUiLang } from "@/lib/ui-lang";
 import { heroFor } from "@/lib/heroes";
 import { services } from "@/lib/services";
+import { actorLabel, journeyFor } from "@/lib/journeys";
 import { getSankofaCountry } from "@/lib/sankofa.functions";
 
 const sankofaCountry = (code: string) =>
@@ -85,6 +86,31 @@ function CountryHome() {
           ))}
         </div>
       </section>
+
+      {journeyFor(c.code) ? (
+        <section className="mx-auto max-w-7xl px-6 py-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Parcours client</p>
+          <h2 className="mt-3 text-3xl font-semibold text-primary">Obtenir votre {c.taxId} en {c.name}, étape par étape</h2>
+          <ol className="mt-10 grid gap-4 md:grid-cols-2">
+            {(journeyFor(c.code) ?? []).map((st, i) => (
+              <li key={st.title} className="rounded-xl border border-border bg-card p-6">
+                <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4">
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{i + 1}</span>
+                  <div className="min-w-0">
+                    <p className="font-semibold text-primary">{st.title}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{st.detail}</p>
+                    <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                      <span className={`rounded-full px-2.5 py-1 font-medium ${st.actor === "team" || st.actor === "admin" ? "bg-accent/15 text-foreground" : "bg-secondary text-foreground"}`}>{actorLabel[st.actor]}</span>
+                      <span className="rounded-full border border-border px-2.5 py-1">Délai indicatif : {st.delay}{st.delayOf === "administration" ? " (administration)" : st.delayOf === "interne" ? " (LEGALIS AFRICA)" : ""}</span>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 text-xs text-muted-foreground">Délais indicatifs, non garantis. Les délais de LEGALIS AFRICA sont distincts de ceux de l’administration. Les frais officiels éventuels sont affichés séparément de nos honoraires.</p>
+        </section>
+      ) : null}
 
       <section className="bg-secondary">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-2">
