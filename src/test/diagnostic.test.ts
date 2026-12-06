@@ -19,8 +19,8 @@ describe("diagnostic orientation", () => {
   it("reuses SANKOFA ONE data when the company comes from it", () => {
     expect(outcome({ ...base, ncc: "no", origin: "sankofa" })).toBe("sankofa_reuse");
   });
-  it("only Côte d'Ivoire is open in the pilot", () => {
-    expect(outcome({ country: "OTHER" })).toBe("country_unavailable");
+  it("every country gets the full diagnostic", () => {
+    expect(outcome({ ...base, country: "KE", ncc: "no" })).toBe("initial_dfe");
   });
   it("prepares an initial DFE otherwise", () => {
     expect(outcome({ ...base, ncc: "no" })).toBe("initial_dfe");

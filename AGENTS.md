@@ -33,3 +33,6 @@ use the editor.
 - Diagnostic orientation logic lives in `src/lib/diagnostic.ts` with tests in `src/test/diagnostic.test.ts`; keep it pure so rules stay testable.
 - Country packs are data in `src/lib/countries.ts`; never hard-code one country's rules in components (spec requires per-country packs).
 - Shared header/footer live in `src/components/site-chrome.tsx`, rendered once in `__root.tsx`.
+- SANKOFA ONE sync goes through its public API v1 (`src/lib/sankofa.server.ts`, key in `SANKOFA_ONE_API_KEY`); only catalog data is shown publicly, client data waits for signed-in accounts.
+- Country hero photos are CDN pointers in `src/assets/heroes/<code>.json`, resolved by `src/lib/heroes.ts`.
+- Country page headlines use the country's first official language via `src/lib/country-copy.ts`.

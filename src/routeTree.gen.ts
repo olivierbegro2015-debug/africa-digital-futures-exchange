@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DiagnosticRouteImport } from './routes/diagnostic'
 import { Route as ParcoursRouteImport } from './routes/parcours'
+import { Route as SankofaRouteImport } from './routes/sankofa'
+import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TarifsRouteImport } from './routes/tarifs'
 import { Route as PaysIndexRouteImport } from './routes/pays/index'
 import { Route as PaysCodeRouteImport } from './routes/pays/$code'
@@ -29,6 +31,16 @@ const DiagnosticRoute = DiagnosticRouteImport.update({
 const ParcoursRoute = ParcoursRouteImport.update({
   id: '/parcours',
   path: '/parcours',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SankofaRoute = SankofaRouteImport.update({
+  id: '/sankofa',
+  path: '/sankofa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TarifsRoute = TarifsRouteImport.update({
@@ -51,6 +63,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/diagnostic': typeof DiagnosticRoute
   '/parcours': typeof ParcoursRoute
+  '/sankofa': typeof SankofaRoute
+  '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays/': typeof PaysIndexRoute
@@ -59,6 +73,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/diagnostic': typeof DiagnosticRoute
   '/parcours': typeof ParcoursRoute
+  '/sankofa': typeof SankofaRoute
+  '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays': typeof PaysIndexRoute
@@ -68,6 +84,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/diagnostic': typeof DiagnosticRoute
   '/parcours': typeof ParcoursRoute
+  '/sankofa': typeof SankofaRoute
+  '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays/': typeof PaysIndexRoute
@@ -75,14 +93,31 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/diagnostic' | '/parcours' | '/tarifs' | '/pays/$code' | '/pays/'
+    | '/'
+    | '/diagnostic'
+    | '/parcours'
+    | '/sankofa'
+    | '/services'
+    | '/tarifs'
+    | '/pays/$code'
+    | '/pays/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/diagnostic' | '/parcours' | '/tarifs' | '/pays/$code' | '/pays'
+  to:
+    | '/'
+    | '/diagnostic'
+    | '/parcours'
+    | '/sankofa'
+    | '/services'
+    | '/tarifs'
+    | '/pays/$code'
+    | '/pays'
   id:
     | '__root__'
     | '/'
     | '/diagnostic'
     | '/parcours'
+    | '/sankofa'
+    | '/services'
     | '/tarifs'
     | '/pays/$code'
     | '/pays/'
@@ -92,6 +127,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DiagnosticRoute: typeof DiagnosticRoute
   ParcoursRoute: typeof ParcoursRoute
+  SankofaRoute: typeof SankofaRoute
+  ServicesRoute: typeof ServicesRoute
   TarifsRoute: typeof TarifsRoute
   PaysCodeRoute: typeof PaysCodeRoute
   PaysIndexRoute: typeof PaysIndexRoute
@@ -118,6 +155,20 @@ declare module '@tanstack/react-router' {
       path: '/parcours'
       fullPath: '/parcours'
       preLoaderRoute: typeof ParcoursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sankofa': {
+      id: '/sankofa'
+      path: '/sankofa'
+      fullPath: '/sankofa'
+      preLoaderRoute: typeof SankofaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tarifs': {
@@ -148,6 +199,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DiagnosticRoute: DiagnosticRoute,
   ParcoursRoute: ParcoursRoute,
+  SankofaRoute: SankofaRoute,
+  ServicesRoute: ServicesRoute,
   TarifsRoute: TarifsRoute,
   PaysCodeRoute: PaysCodeRoute,
   PaysIndexRoute: PaysIndexRoute,

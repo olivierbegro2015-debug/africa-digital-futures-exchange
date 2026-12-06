@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { PageIntro } from "@/components/site-chrome";
-import { countries } from "@/lib/countries";
+import { countries, regions } from "@/lib/countries";
 
 export const Route = createFileRoute("/pays/")({
   head: () => ({
     meta: [
-      { title: "Pays couverts — E-DFE AFRICA" },
-      { name: "description", content: "Côte d’Ivoire en pilote, puis Sénégal, Bénin et Togo après validation locale." },
-      { property: "og:title", content: "Pays couverts — E-DFE AFRICA" },
-      { property: "og:description", content: "Un pack réglementaire par pays, validé localement avant ouverture." },
+      { title: "54 pays africains — E-DFE" },
+      { name: "description", content: "E-DFE, E-IFU, E-NINEA, E-KRA PIN… le service d’immatriculation fiscale dans chacun des 54 pays africains." },
+      { property: "og:title", content: "54 pays africains — E-DFE" },
+      { property: "og:description", content: "Un service par pays, nommé d’après sa démarche fiscale locale." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -17,21 +18,38 @@ export const Route = createFileRoute("/pays/")({
 });
 
 function Pays() {
+  const [q, setQ] = useState("");
+  const norm = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  const list = countries.filter((c) => norm(`${c.name} ${c.taxId} ${c.procedure}`).includes(norm(q)));
   return (
     <>
-      <PageIntro eyebrow="Packs pays" title="Un pays n’ouvre qu’après validation de ses propres règles.">
-        L’OHADA n’harmonise pas l’immatriculation fiscale : chaque juridiction a son pack indépendant.
+      <PageIntro eyebrow="54 pays · 54 packs" title="Votre démarche fiscale, sous son nom local.">
+        DFE en Côte d’Ivoire, IFU au Bénin, NINEA au Sénégal, KRA PIN au Kenya… Chaque pays a son propre site et son propre pack réglementaire.
       </PageIntro>
-      <section className="mx-auto grid max-w-6xl gap-4 px-5 sm:grid-cols-2 lg:grid-cols-4">
-        {countries.map((c) => (
-          <Link key={c.code} to="/pays/$code" params={{ code: c.code }} className="rounded-xl border border-border bg-card p-6 hover:border-primary">
-            <span className={c.status === "pilot" ? "rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground" : "rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground"}>{c.phase}</span>
-            <h2 className="mt-4 text-2xl font-semibold">{c.name}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">{c.condition}</p>
-          </Link>
-        ))}
-      </section>
-      <p className="mx-auto mt-6 max-w-6xl px-5 text-sm text-muted-foreground">Ensuite : autres États UEMOA, autres pays OHADA, puis le reste de l’Afrique.</p>
+      <div className="mx-auto max-w-7xl px-6 pt-10">
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un pays ou un identifiant (NIF, IFU, TIN…)" aria-label="Rechercher un pays" className="w-full rounded-sm border border-input bg-card px-4 py-3 md:w-96" />
+      </div>
+      {regions.map((r) => {
+        const inRegion = list.filter((c) => c.region === r);
+        if (inRegion.length === 0) return null;
+        return (
+          <section key={r} className="mx-auto max-w-7xl px-6 pt-10">
+            <h2 className="text-2xl font-semibold">{r}</h2>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {inRegion.map((c) => (
+                <Link key={c.code} to="/pays/$code" params={{ code: c.code }} className="rounded-sm border border-border bg-card p-4 hover:border-primary">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-2xl" aria-hidden>{c.flag}</span>
+                    <span className="text-xs text-muted-foreground">{c.ohada ? "OHADA" : c.region}</span>
+                  </div>
+                  <p className="mt-3 font-display text-lg font-semibold text-primary">{c.brand}</p>
+                  <p className="text-sm text-muted-foreground">{c.procedure}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </>
   );
 }
