@@ -12,3 +12,13 @@ describe("staff case transitions", () => {
   });
   it("delivered is final", () => expect(nextStatuses("DELIVERED")).toEqual([]));
 });
+
+import { countryStatusLabel } from "@/lib/cases";
+import { findCountry } from "@/lib/countries";
+describe("country step wording", () => {
+  it("names the local authority and identifier", () => {
+    const bj = findCountry("bj")!;
+    expect(countryStatusLabel("SUBMITTED", bj)).toContain(bj.authority);
+    expect(countryStatusLabel("OFFICIALLY_APPROVED", bj)).toContain("IFU");
+  });
+});

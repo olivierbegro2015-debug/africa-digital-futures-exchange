@@ -4,7 +4,7 @@ import { useState } from "react";
 import { FileText } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
-import { nextStatuses, noteRequired, statusLabel } from "@/lib/cases";
+import { countryStatusLabel, nextStatuses, noteRequired } from "@/lib/cases";
 
 export const Route = createFileRoute("/_authenticated/back-office/$id")({ component: Detail });
 
@@ -66,7 +66,7 @@ function Detail() {
   return (
     <>
       <h1 className="mt-2 text-3xl font-bold text-primary">{country?.flag} {c.company_name || c.profile?.company_name || "Sans nom"} — {country?.brand}</h1>
-      <p className="mt-1 text-muted-foreground">{c.procedure} · Client : {c.profile?.full_name || "—"} · Statut : <strong className="text-foreground">{statusLabel(c.status)}</strong></p>
+      <p className="mt-1 text-muted-foreground">{c.procedure} · Client : {c.profile?.full_name || "—"} · Statut : <strong className="text-foreground">{countryStatusLabel(c.status, country)}</strong></p>
       {err ? <p className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive" role="alert">{err}</p> : null}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
@@ -98,7 +98,7 @@ function Detail() {
               <form className="mt-3 space-y-3" onSubmit={(e) => { e.preventDefault(); if (next) advance.mutate(); }}>
                 <select aria-label="Nouveau statut" value={next} onChange={(e) => setNext(e.target.value)} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm">
                   <option value="">Choisir l’étape suivante</option>
-                  {options.map((s) => <option key={s} value={s}>{statusLabel(s)}</option>)}
+                  {options.map((s) => <option key={s} value={s}>{countryStatusLabel(s, country)}</option>)}
                 </select>
                 <textarea aria-label="Note" value={note} onChange={(e) => setNote(e.target.value)} rows={3} placeholder={noteRequired(next) ? "Référence officielle (obligatoire)" : "Note (facultative)"} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
                 <button disabled={!next || advance.isPending} className="w-full rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground disabled:opacity-50">Valider le changement</button>
@@ -110,7 +110,7 @@ function Detail() {
             <ul className="mt-3 space-y-3">
               {(eventsQ.data ?? []).map((e) => (
                 <li key={e.id} className="border-l-2 border-accent pl-3 text-sm">
-                  <p className="font-medium">{statusLabel(e.status)}</p>
+                  <p className="font-medium">{countryStatusLabel(e.status, country)}</p>
                   {e.note ? <p className="text-muted-foreground">{e.note}</p> : null}
                   <p className="text-xs text-muted-foreground">{new Date(e.created_at).toLocaleString("fr-FR")}</p>
                 </li>

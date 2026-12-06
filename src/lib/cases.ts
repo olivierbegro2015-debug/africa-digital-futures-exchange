@@ -35,3 +35,18 @@ export const transitions: Record<string, string[]> = {
 export const nextStatuses = (s: string) => transitions[s] ?? [];
 // Steps that need proof from the authority (deposit receipt, acknowledgment, official approval).
 export const noteRequired = (s: string) => ["SUBMITTED", "ACKNOWLEDGED", "OFFICIALLY_APPROVED"].includes(s);
+
+// Country-specific wording of each step (authority and local identifier come from the country pack).
+type StepCountry = { authority: string; taxId: string; procedure: string };
+export function countryStatusLabel(s: string, c?: StepCountry) {
+  if (!c) return statusLabel(s);
+  const map: Record<string, string> = {
+    READY_TO_SUBMIT: `Prêt à déposer — ${c.procedure}`,
+    SUBMITTED: `Déposé auprès de la ${c.authority}`,
+    ACKNOWLEDGED: `Accusé de réception de la ${c.authority}`,
+    UNDER_AUTHORITY_REVIEW: `En instruction à la ${c.authority}`,
+    OFFICIALLY_APPROVED: `${c.taxId} délivré (preuve officielle reçue)`,
+    DELIVERED: `${c.taxId} remis au client`,
+  };
+  return map[s] ?? statusLabel(s);
+}

@@ -2,6 +2,7 @@ import { Link, useParams } from "@tanstack/react-router";
 import { findCountry } from "@/lib/countries";
 import { useSession } from "@/hooks/use-session";
 import { useIsStaff } from "@/hooks/use-is-staff";
+import { CountrySwitcher } from "@/components/country-switcher";
 
 const nav = [
   { to: "/services", label: "Services" },
@@ -42,6 +43,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex shrink-0 gap-2">
+          <CountrySwitcher current={country?.code} />
           {session ? (
             <>
             {staff ? <Link to="/back-office" className="hidden rounded-md border border-primary px-4 py-2.5 text-sm font-semibold text-primary sm:inline-block">Back-office</Link> : null}

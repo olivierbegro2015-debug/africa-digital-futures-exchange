@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, Circle, FileText, UploadCloud } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
-import { statusLabel, statusOrder } from "@/lib/cases";
+import { countryStatusLabel, statusOrder } from "@/lib/cases";
 
 export const Route = createFileRoute("/_authenticated/dossiers/$id")({
   head: () => ({ meta: [{ title: "Mon dossier — E-DFE" }, { name: "description", content: "Pièces et suivi du dossier." }, { property: "og:title", content: "Mon dossier — E-DFE" }, { property: "og:description", content: "Suivi du dossier." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -73,7 +73,7 @@ function Dossier() {
           {statusOrder.map((s, i) => (
             <li key={s} className="flex items-center gap-2 text-sm">
               {i <= idx ? <CheckCircle2 className="h-5 w-5 shrink-0 text-accent" /> : <Circle className="h-5 w-5 shrink-0 text-muted-foreground/40" />}
-              <span className={i <= idx ? "font-medium" : "text-muted-foreground"}>{statusLabel(s)}</span>
+              <span className={i <= idx ? "font-medium" : "text-muted-foreground"}>{countryStatusLabel(s, country)}</span>
             </li>
           ))}
         </ol>
@@ -100,7 +100,7 @@ function Dossier() {
           <ul className="mt-4 space-y-3">
             {(eventsQ.data ?? []).map((e) => (
               <li key={e.id} className="border-l-2 border-accent pl-3 text-sm">
-                <p className="font-medium">{statusLabel(e.status)}</p>
+                <p className="font-medium">{countryStatusLabel(e.status, country)}</p>
                 <p className="text-muted-foreground">{new Date(e.created_at).toLocaleString("fr-FR")}</p>
               </li>
             ))}
