@@ -98,6 +98,48 @@ export type Database = {
           },
         ]
       }
+      case_signatures: {
+        Row: {
+          case_id: string
+          consent_text: string
+          id: string
+          signature_path: string
+          signed_at: string
+          signer_name: string
+          user_agent: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          case_id: string
+          consent_text: string
+          id?: string
+          signature_path: string
+          signed_at?: string
+          signer_name: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Update: {
+          case_id?: string
+          consent_text?: string
+          id?: string
+          signature_path?: string
+          signed_at?: string
+          signer_name?: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "case_signatures_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cases: {
         Row: {
           assigned_to: string | null

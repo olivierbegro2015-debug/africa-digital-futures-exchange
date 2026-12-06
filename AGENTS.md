@@ -42,3 +42,4 @@ use the editor.
 - UI languages (fr default, en/pt/es/ar): `src/lib/ui-lang.ts` picks the language (visitor choice, else country's official language on /pays/*); `src/lib/dom-translate.ts` swaps French text using `src/lib/i18n/ui.*.json`. After adding French UI text, run `bun scripts/i18n-extract.ts` to translate new strings. Mark user data with translate="no".
 - Required documents per country/legal form: `src/lib/requirements.ts`; tax deadlines: `src/lib/tax-calendar.ts` (pure, tested in src/test/country-tools.test.ts).
 - AI document reading: `analyzeDocument` in `src/lib/doc-ai.functions.ts` stores a proposal in `case_documents.ai_check`; it never accepts/rejects (staff decide).
+- Client e-signature: in-app pad (`src/components/signature-pad.tsx`) → `case_signatures` + PNG in case-documents; `client_approve_case` refuses without a signature.

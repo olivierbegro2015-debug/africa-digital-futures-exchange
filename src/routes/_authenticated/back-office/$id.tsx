@@ -35,6 +35,10 @@ function Detail() {
     if (error) throw error; return data;
   } });
 
+  const sigQ = useQuery({ queryKey: ["staff", "case", id, "sigs"], queryFn: async () => {
+    const { data, error } = await supabase.from("case_signatures").select("*").eq("case_id", id).order("signed_at", { ascending: false });
+    if (error) throw error; return data;
+  } });
   const open = async (path: string) => {
     const { data, error } = await supabase.storage.from("case-documents").createSignedUrl(path, 120);
     if (error || !data) { setErr("Impossible d’ouvrir la pièce."); return; }
@@ -79,6 +83,12 @@ function Detail() {
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="rounded-lg border border-border bg-card p-6">
           <p className="font-semibold text-primary">Pièces</p>
+          {(sigQ.data ?? []).map((g) => (
+            <div key={g.id} className="mt-3 rounded-md border border-accent p-3 text-xs">
+              <p className="font-semibold">Mandat signé en ligne par <span translate="no">{g.signer_name}</span> le {new Date(g.signed_at).toLocaleString("fr-FR")}</p>
+              <button onClick={() => open(g.signature_path)} className="mt-1 text-primary underline">Voir la signature</button>
+            </div>
+          ))}
           <ul className="mt-4 space-y-4">
             {(docsQ.data ?? []).map((d) => (
               <li key={d.id} className="rounded-md border border-border p-4">

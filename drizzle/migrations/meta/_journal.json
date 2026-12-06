@@ -64,6 +64,13 @@
       "when": 1796599228727,
       "tag": "0008_doc_checklist_ai_check",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796599829858,
+      "tag": "0009_case_signatures",
+      "breakpoints": true
     }
   ]
 }

@@ -9,6 +9,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { analyzeDocument, type AiCheck } from "@/lib/doc-ai.functions";
 import { legalForms, missingDocuments, requiredDocuments, type LegalForm } from "@/lib/requirements";
 import { nextDeadlines } from "@/lib/tax-calendar";
+import { SignaturePad } from "@/components/signature-pad";
 
 export const Route = createFileRoute("/_authenticated/dossiers/$id")({
   head: () => ({ meta: [{ title: "Mon dossier — E-DFE" }, { name: "description", content: "Pièces et suivi du dossier." }, { property: "og:title", content: "Mon dossier — E-DFE" }, { property: "og:description", content: "Suivi du dossier." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/_authenticated/dossiers/$id")({
 });
 
 const MAX = 10 * 1024 * 1024;
+const consentText = (authority: string) => `J’ai vérifié mon dossier et je mandate LEGALIS AFRICA pour le déposer en mon nom auprès de la ${authority}. Je signe électroniquement ce mandat.`;
 const TYPES = ["application/pdf", "image/jpeg", "image/png"];
 
 function Dossier() {
@@ -23,6 +25,9 @@ function Dossier() {
   const qc = useQueryClient();
   const [err, setErr] = useState<string | null>(null);
   const [docType, setDocType] = useState("");
+  const [sig, setSig] = useState<Blob | null>(null);
+  const [signer, setSigner] = useState("");
+  const [consent, setConsent] = useState(false);
   const analyze = useServerFn(analyzeDocument);
   const caseQ = useQuery({ queryKey: ["case", id], queryFn: async () => {
     const { data, error } = await supabase.from("cases").select("*").eq("id", id).maybeSingle();
@@ -65,7 +70,17 @@ function Dossier() {
   };
 
   const approve = useMutation({
-    mutationFn: async () => { const { error } = await supabase.rpc("client_approve_case", { _case_id: id }); if (error) throw error; },
+    mutationFn: async (consentText: string) => {
+      if (!sig) throw new Error("sig");
+      const { data: u } = await supabase.auth.getUser();
+      if (!u.user) throw new Error("auth");
+      const path = `${u.user.id}/${id}/signature-${Date.now()}.png`;
+      const up = await supabase.storage.from("case-documents").upload(path, sig, { contentType: "image/png" });
+      if (up.error) throw up.error;
+      const ins = await supabase.from("case_signatures").insert({ case_id: id, signer_name: signer.trim(), consent_text: consentText, signature_path: path, user_agent: navigator.userAgent.slice(0, 300) });
+      if (ins.error) throw ins.error;
+      const { error } = await supabase.rpc("client_approve_case", { _case_id: id }); if (error) throw error;
+    },
     onSuccess: () => { setErr(null); qc.invalidateQueries({ queryKey: ["case", id] }); qc.invalidateQueries({ queryKey: ["cases"] }); },
     onError: () => setErr("Votre accord n’a pas pu être enregistré. Réessayez."),
   });
@@ -108,7 +123,17 @@ function Dossier() {
         <div className="mt-6 rounded-lg border border-accent bg-accent/10 p-6">
           <p className="font-semibold text-primary">Votre accord est nécessaire</p>
           <p className="mt-1 text-sm text-muted-foreground">Notre équipe a contrôlé votre dossier. Donnez votre accord pour que nous le déposions auprès de la {country?.authority}.</p>
-          <button onClick={() => approve.mutate()} disabled={approve.isPending} className="mt-4 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground disabled:opacity-50">Je donne mon accord</button>
+          <div className="mt-4 grid gap-3 sm:max-w-xl">
+            <label className="text-sm">Nom et prénom du signataire
+              <input value={signer} onChange={(e) => setSigner(e.target.value)} className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-2" />
+            </label>
+            <SignaturePad onChange={setSig} />
+            <label className="flex items-start gap-2 text-sm">
+              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
+              <span>{consentText(country?.authority ?? "l’administration")}</span>
+            </label>
+            <button onClick={() => approve.mutate(consentText(country?.authority ?? "l’administration"))} disabled={approve.isPending || !sig || !consent || signer.trim().length < 2} className="justify-self-start rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground disabled:opacity-50">Signer et donner mon accord</button>
+          </div>
         </div>
       ) : null}
 
