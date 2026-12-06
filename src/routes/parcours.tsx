@@ -46,7 +46,7 @@ function Parcours() {
         Les délais internes de LEGALIS AFRICA sont toujours affichés séparément de ceux de l’administration.
       </PageIntro>
       <section className="mx-auto max-w-7xl px-6 pt-12">
-        <ol className="grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s} className="bg-card p-5">
               <span className="font-display text-3xl text-accent">{String(i + 1).padStart(2, "0")}</span>
@@ -59,7 +59,7 @@ function Parcours() {
         <h2 className="text-3xl font-semibold">Les statuts de votre dossier</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {phases.map((p) => (
-            <div key={p.name} className="rounded-sm border border-border bg-card p-5">
+            <div key={p.name} className="rounded-md border border-border bg-card p-5">
               <h3 className="text-xl font-semibold text-primary">{p.name}</h3>
               <p className="text-xs uppercase tracking-wider text-muted-foreground">{p.owner}</p>
               <ul className="mt-4 space-y-3">
@@ -73,7 +73,7 @@ function Parcours() {
             </div>
           ))}
         </div>
-        <div className="mt-8 rounded-sm bg-secondary p-6">
+        <div className="mt-8 rounded-md bg-secondary p-6">
           <h3 className="text-lg font-semibold">Situations particulières</h3>
           <div className="mt-3 flex flex-wrap gap-2">
             {exceptions.map((e) => <span key={e} className="rounded-full border border-border bg-background px-3 py-1 text-sm">{e}</span>)}

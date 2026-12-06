@@ -36,3 +36,5 @@ use the editor.
 - SANKOFA ONE sync goes through its public API v1 (`src/lib/sankofa.server.ts`, key in `SANKOFA_ONE_API_KEY`); only catalog data is shown publicly, client data waits for signed-in accounts.
 - Country hero photos are CDN pointers in `src/assets/heroes/<code>.json`, resolved by `src/lib/heroes.ts`.
 - Country page headlines use the country's first official language via `src/lib/country-copy.ts`.
+- Client accounts: pages under `src/routes/_authenticated/` (ssr:false gate); data read/written from the browser with RLS. Case status moves only via DB triggers (owners cannot update `cases`), keeping automation server-side.
+- Case documents live in private bucket `case-documents` under `<user_id>/<case_id>/`.

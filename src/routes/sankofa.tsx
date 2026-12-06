@@ -52,7 +52,7 @@ function Sankofa() {
             </div>
           ))}
         </div>
-        <Link to="/pays" className="mt-10 inline-block rounded-sm bg-primary px-6 py-3.5 font-semibold text-primary-foreground">Voir les pays synchronisés</Link>
+        <Link to="/pays" className="mt-10 inline-block rounded-md bg-primary px-6 py-3.5 font-semibold text-primary-foreground">Voir les pays synchronisés</Link>
       </section>
     </>
   );

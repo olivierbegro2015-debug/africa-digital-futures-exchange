@@ -10,17 +10,31 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DiagnosticRouteImport } from './routes/diagnostic'
 import { Route as ParcoursRouteImport } from './routes/parcours'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SankofaRouteImport } from './routes/sankofa'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TarifsRouteImport } from './routes/tarifs'
+import { Route as AuthenticatedEspaceRouteImport } from './routes/_authenticated/espace'
 import { Route as PaysIndexRouteImport } from './routes/pays/index'
 import { Route as PaysCodeRouteImport } from './routes/pays/$code'
+import { Route as AuthenticatedDossiersIdRouteImport } from './routes/_authenticated/dossiers.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DiagnosticRoute = DiagnosticRouteImport.update({
@@ -31,6 +45,11 @@ const DiagnosticRoute = DiagnosticRouteImport.update({
 const ParcoursRoute = ParcoursRouteImport.update({
   id: '/parcours',
   path: '/parcours',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SankofaRoute = SankofaRouteImport.update({
@@ -48,6 +67,11 @@ const TarifsRoute = TarifsRouteImport.update({
   path: '/tarifs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedEspaceRoute = AuthenticatedEspaceRouteImport.update({
+  id: '/espace',
+  path: '/espace',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const PaysIndexRoute = PaysIndexRouteImport.update({
   id: '/pays/',
   path: '/pays/',
@@ -58,75 +82,109 @@ const PaysCodeRoute = PaysCodeRouteImport.update({
   path: '/pays/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedDossiersIdRoute = AuthenticatedDossiersIdRouteImport.update({
+  id: '/dossiers/$id',
+  path: '/dossiers/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/diagnostic': typeof DiagnosticRoute
   '/parcours': typeof ParcoursRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sankofa': typeof SankofaRoute
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
+  '/espace': typeof AuthenticatedEspaceRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays/': typeof PaysIndexRoute
+  '/dossiers/$id': typeof AuthenticatedDossiersIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/diagnostic': typeof DiagnosticRoute
   '/parcours': typeof ParcoursRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sankofa': typeof SankofaRoute
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
+  '/espace': typeof AuthenticatedEspaceRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays': typeof PaysIndexRoute
+  '/dossiers/$id': typeof AuthenticatedDossiersIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/diagnostic': typeof DiagnosticRoute
   '/parcours': typeof ParcoursRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sankofa': typeof SankofaRoute
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
+  '/_authenticated/espace': typeof AuthenticatedEspaceRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays/': typeof PaysIndexRoute
+  '/_authenticated/dossiers/$id': typeof AuthenticatedDossiersIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/diagnostic'
     | '/parcours'
+    | '/reset-password'
     | '/sankofa'
     | '/services'
     | '/tarifs'
+    | '/espace'
     | '/pays/$code'
     | '/pays/'
+    | '/dossiers/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/diagnostic'
     | '/parcours'
+    | '/reset-password'
     | '/sankofa'
     | '/services'
     | '/tarifs'
+    | '/espace'
     | '/pays/$code'
     | '/pays'
+    | '/dossiers/$id'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/auth'
     | '/diagnostic'
     | '/parcours'
+    | '/reset-password'
     | '/sankofa'
     | '/services'
     | '/tarifs'
+    | '/_authenticated/espace'
     | '/pays/$code'
     | '/pays/'
+    | '/_authenticated/dossiers/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   DiagnosticRoute: typeof DiagnosticRoute
   ParcoursRoute: typeof ParcoursRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SankofaRoute: typeof SankofaRoute
   ServicesRoute: typeof ServicesRoute
   TarifsRoute: typeof TarifsRoute
@@ -143,6 +201,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/diagnostic': {
       id: '/diagnostic'
       path: '/diagnostic'
@@ -155,6 +227,13 @@ declare module '@tanstack/react-router' {
       path: '/parcours'
       fullPath: '/parcours'
       preLoaderRoute: typeof ParcoursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sankofa': {
@@ -178,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TarifsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/espace': {
+      id: '/_authenticated/espace'
+      path: '/espace'
+      fullPath: '/espace'
+      preLoaderRoute: typeof AuthenticatedEspaceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/pays/': {
       id: '/pays/'
       path: '/pays'
@@ -192,13 +278,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PaysCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/dossiers/$id': {
+      id: '/_authenticated/dossiers/$id'
+      path: '/dossiers/$id'
+      fullPath: '/dossiers/$id'
+      preLoaderRoute: typeof AuthenticatedDossiersIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedEspaceRoute: typeof AuthenticatedEspaceRoute
+  AuthenticatedDossiersIdRoute: typeof AuthenticatedDossiersIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedEspaceRoute: AuthenticatedEspaceRoute,
+  AuthenticatedDossiersIdRoute: AuthenticatedDossiersIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   DiagnosticRoute: DiagnosticRoute,
   ParcoursRoute: ParcoursRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SankofaRoute: SankofaRoute,
   ServicesRoute: ServicesRoute,
   TarifsRoute: TarifsRoute,

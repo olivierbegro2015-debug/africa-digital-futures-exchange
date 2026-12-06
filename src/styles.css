@@ -40,7 +40,7 @@
   --color-background: var(--background);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
-  --font-display: "Source Serif 4", Georgia, serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -77,27 +77,27 @@
 }
 
 :root {
-  --radius: 0.125rem;
+  --radius: 0.75rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.2 0.04 255);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2 0.04 255);
   --popover: oklch(0.99 0.008 85);
   --popover-foreground: oklch(0.22 0.03 160);
-  --primary: oklch(0.3 0.1 258);
+  --primary: oklch(0.3 0.12 262);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.965 0.006 255);
+  --secondary: oklch(0.97 0.01 255);
   --secondary-foreground: oklch(0.25 0.06 258);
   --muted: oklch(0.955 0.006 255);
   --muted-foreground: oklch(0.45 0.03 255);
-  --accent: oklch(0.68 0.16 150);
-  --accent-foreground: oklch(0.18 0.04 255);
+  --accent: oklch(0.82 0.15 80);
+  --accent-foreground: oklch(0.22 0.06 260);
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.9 0.01 255);
   --input: oklch(0.85 0.01 255);
   --ring: oklch(0.3 0.1 258);
-  --ink: oklch(0.19 0.06 260);
+  --ink: oklch(0.24 0.1 262);
   --ink-foreground: oklch(0.98 0 0);
   --chart-1: oklch(0.36 0.07 160);
   --chart-2: oklch(0.72 0.14 65);
@@ -114,6 +114,14 @@
   --sidebar-ring: oklch(0.36 0.07 160);
 }
 
+@utility bg-hero {
+  background: radial-gradient(1200px 500px at 80% 0%, oklch(0.45 0.15 255 / 0.55), transparent 60%), linear-gradient(160deg, oklch(0.2 0.09 262), oklch(0.28 0.12 258));
+}
+
+@utility text-gold {
+  color: var(--accent);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -126,6 +134,7 @@
   }
   h1, h2, h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 }

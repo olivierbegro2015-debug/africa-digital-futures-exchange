@@ -56,8 +56,8 @@ function CountryHome() {
           <h1 className="mt-2 max-w-3xl text-5xl font-semibold leading-[1.05] md:text-6xl">{t.title(c)}</h1>
           <p className="mt-6 max-w-2xl text-lg opacity-85">{t.lead(c)}</p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link to="/diagnostic" search={{ pays: c.code }} className="inline-flex items-center gap-2 rounded-sm bg-accent px-6 py-3.5 font-semibold text-accent-foreground">{t.cta} <ArrowRight className="h-4 w-4" /></Link>
-            <Link to="/services" className="rounded-sm border border-ink-foreground/40 px-6 py-3.5 font-semibold hover:bg-ink-foreground/10">{t.second}</Link>
+            <Link to="/diagnostic" search={{ pays: c.code }} className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3.5 font-semibold text-accent-foreground">{t.cta} <ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/services" className="rounded-md border border-ink-foreground/40 px-6 py-3.5 font-semibold hover:bg-ink-foreground/10">{t.second}</Link>
           </div>
         </div>
       </section>

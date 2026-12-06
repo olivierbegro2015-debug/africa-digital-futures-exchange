@@ -6,3 +6,6 @@
 - [ ] Fully automated back office: case workflow, document checks, status updates, notifications (needs Lovable Cloud)
 - [x] Remove pilot wording; per-country home pages like SANKOFA ONE
 - [x] Drop 'AFRICA' from the name; each country site uses its own name (E-DFE, E-IFU, E-NINEA…)
+- [x] Redesign home to match the user's model (navy gradient, gold accent, dashboard preview, partners band, FAQ, CTA)
+- [x] Client accounts: sign up/in, save diagnostic, open a case, upload documents, track status
+- [x] Remove the text under the home hero title

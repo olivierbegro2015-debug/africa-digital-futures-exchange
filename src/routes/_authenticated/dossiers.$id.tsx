@@ -1,0 +1,113 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { CheckCircle2, Circle, FileText, UploadCloud } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { findCountry } from "@/lib/countries";
+import { statusLabel, statusOrder } from "@/lib/cases";
+
+export const Route = createFileRoute("/_authenticated/dossiers/$id")({
+  head: () => ({ meta: [{ title: "Mon dossier — E-DFE" }, { name: "description", content: "Pièces et suivi du dossier." }, { property: "og:title", content: "Mon dossier — E-DFE" }, { property: "og:description", content: "Suivi du dossier." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
+  component: Dossier,
+});
+
+const MAX = 10 * 1024 * 1024;
+const TYPES = ["application/pdf", "image/jpeg", "image/png"];
+
+function Dossier() {
+  const { id } = Route.useParams();
+  const qc = useQueryClient();
+  const [err, setErr] = useState<string | null>(null);
+  const caseQ = useQuery({ queryKey: ["case", id], queryFn: async () => {
+    const { data, error } = await supabase.from("cases").select("*").eq("id", id).maybeSingle();
+    if (error) throw error; return data;
+  } });
+  const docsQ = useQuery({ queryKey: ["case", id, "docs"], queryFn: async () => {
+    const { data, error } = await supabase.from("case_documents").select("id, name, created_at").eq("case_id", id).order("created_at", { ascending: false });
+    if (error) throw error; return data;
+  } });
+  const eventsQ = useQuery({ queryKey: ["case", id, "events"], queryFn: async () => {
+    const { data, error } = await supabase.from("case_events").select("id, status, created_at").eq("case_id", id).order("created_at");
+    if (error) throw error; return data;
+  } });
+
+  const upload = useMutation({
+    mutationFn: async (file: File) => {
+      const { data: u } = await supabase.auth.getUser();
+      if (!u.user) throw new Error("auth");
+      const safe = file.name.replace(/[^\w.-]+/g, "_").slice(0, 100);
+      const path = `${u.user.id}/${id}/${Date.now()}-${safe}`;
+      const up = await supabase.storage.from("case-documents").upload(path, file, { contentType: file.type });
+      if (up.error) throw up.error;
+      const { error } = await supabase.from("case_documents").insert({ case_id: id, name: file.name.slice(0, 200), storage_path: path });
+      if (error) throw error;
+    },
+    onSuccess: () => { setErr(null); qc.invalidateQueries({ queryKey: ["case", id] }); qc.invalidateQueries({ queryKey: ["cases"] }); },
+    onError: () => setErr("L’envoi a échoué. Réessayez."),
+  });
+
+  const onFiles = (files: FileList | null) => {
+    if (!files) return;
+    for (const f of Array.from(files)) {
+      if (!TYPES.includes(f.type)) { setErr("Formats acceptés : PDF, JPG, PNG."); continue; }
+      if (f.size > MAX) { setErr("10 Mo maximum par fichier."); continue; }
+      upload.mutate(f);
+    }
+  };
+
+  const c = caseQ.data;
+  if (caseQ.isPending) return <p className="mx-auto max-w-7xl px-6 py-12 text-muted-foreground">Chargement…</p>;
+  if (!c) return <div className="mx-auto max-w-7xl px-6 py-12"><p>Dossier introuvable.</p><Link to="/espace" className="underline">Mes dossiers</Link></div>;
+  const country = findCountry(c.country_code);
+  const idx = Math.max(0, statusOrder.indexOf(c.status));
+
+  return (
+    <section className="mx-auto max-w-7xl px-6 py-12">
+      <Link to="/espace" className="text-sm text-muted-foreground underline">Mes dossiers</Link>
+      <h1 className="mt-4 text-4xl font-bold text-primary">{country?.flag} {country?.brand} — {country?.name}</h1>
+      <p className="mt-2 text-muted-foreground">{c.procedure}</p>
+
+      <div className="mt-8 rounded-lg border border-border bg-card p-6">
+        <p className="font-semibold text-primary">Progression</p>
+        <ol className="mt-5 grid gap-4 sm:grid-cols-5">
+          {statusOrder.map((s, i) => (
+            <li key={s} className="flex items-center gap-2 text-sm">
+              {i <= idx ? <CheckCircle2 className="h-5 w-5 shrink-0 text-accent" /> : <Circle className="h-5 w-5 shrink-0 text-muted-foreground/40" />}
+              <span className={i <= idx ? "font-medium" : "text-muted-foreground"}>{statusLabel(s)}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <div className="rounded-lg border border-border bg-card p-6">
+          <p className="font-semibold text-primary">Déposer un document</p>
+          <label className="mt-4 flex cursor-pointer flex-col items-center rounded-lg border-2 border-dashed border-border p-8 text-center hover:border-primary"
+            onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); onFiles(e.dataTransfer.files); }}>
+            <UploadCloud className="h-8 w-8 text-primary" />
+            <span className="mt-2 text-sm">Glissez vos fichiers ici ou cliquez pour importer</span>
+            <span className="text-xs text-muted-foreground">PDF, JPG, PNG — 10 Mo max.</span>
+            <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" className="sr-only" onChange={(e) => onFiles(e.target.files)} />
+          </label>
+          {upload.isPending ? <p className="mt-3 text-sm text-muted-foreground">Envoi en cours…</p> : null}
+          {err ? <p className="mt-3 text-sm text-destructive" role="alert">{err}</p> : null}
+          <ul className="mt-4 space-y-2">
+            {(docsQ.data ?? []).map((d) => <li key={d.id} className="flex items-center gap-2 text-sm"><FileText className="h-4 w-4 shrink-0 text-muted-foreground" /><span className="truncate">{d.name}</span></li>)}
+          </ul>
+        </div>
+        <div className="rounded-lg border border-border bg-card p-6">
+          <p className="font-semibold text-primary">Historique</p>
+          <ul className="mt-4 space-y-3">
+            {(eventsQ.data ?? []).map((e) => (
+              <li key={e.id} className="border-l-2 border-accent pl-3 text-sm">
+                <p className="font-medium">{statusLabel(e.status)}</p>
+                <p className="text-muted-foreground">{new Date(e.created_at).toLocaleString("fr-FR")}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-xs text-muted-foreground">Le statut avance automatiquement. « Approuvé officiellement » n’apparaît que sur preuve de l’administration.</p>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,5 +1,6 @@
 import { Link, useParams } from "@tanstack/react-router";
 import { findCountry } from "@/lib/countries";
+import { useSession } from "@/hooks/use-session";
 
 const nav = [
   { to: "/services", label: "Services" },
@@ -13,9 +14,10 @@ const nav = [
 export function SiteHeader() {
   const { code } = useParams({ strict: false });
   const country = code ? findCountry(code) : undefined;
+  const session = useSession();
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background">
-      <div className="hidden bg-ink text-ink-foreground md:block">
+      <div className="hidden bg-hero text-ink-foreground md:block">
         <div className="mx-auto flex max-w-7xl justify-between px-6 py-1.5 text-xs opacity-80">
           <span>LEGALIS AFRICA · Cabinet juridique, fiscal et comptable</span>
           <span>Écosystème SANKOFA ONE · FISCALIS 360</span>
@@ -37,9 +39,16 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link to="/diagnostic" className="rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-          Démarrer
-        </Link>
+        <div className="flex shrink-0 gap-2">
+          {session ? (
+            <Link to="/espace" className="rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground">Mon espace</Link>
+          ) : (
+            <>
+              <Link to="/auth" className="hidden rounded-md border border-primary px-4 py-2.5 text-sm font-semibold text-primary sm:inline-block">Se connecter</Link>
+              <Link to="/auth" className="rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground">Créer un compte</Link>
+            </>
+          )}
+        </div>
       </div>
       <nav className="flex gap-5 overflow-x-auto px-6 pb-3 text-sm lg:hidden">
         {nav.map((n) => (

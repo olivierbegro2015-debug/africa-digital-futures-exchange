@@ -27,7 +27,7 @@ function Pays() {
         DFE en Côte d’Ivoire, IFU au Bénin, NINEA au Sénégal, KRA PIN au Kenya… Chaque pays a son propre site et son propre pack réglementaire.
       </PageIntro>
       <div className="mx-auto max-w-7xl px-6 pt-10">
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un pays ou un identifiant (NIF, IFU, TIN…)" aria-label="Rechercher un pays" className="w-full rounded-sm border border-input bg-card px-4 py-3 md:w-96" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un pays ou un identifiant (NIF, IFU, TIN…)" aria-label="Rechercher un pays" className="w-full rounded-md border border-input bg-card px-4 py-3 md:w-96" />
       </div>
       {regions.map((r) => {
         const inRegion = list.filter((c) => c.region === r);
@@ -37,7 +37,7 @@ function Pays() {
             <h2 className="text-2xl font-semibold">{r}</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {inRegion.map((c) => (
-                <Link key={c.code} to="/pays/$code" params={{ code: c.code }} className="rounded-sm border border-border bg-card p-4 hover:border-primary">
+                <Link key={c.code} to="/pays/$code" params={{ code: c.code }} className="rounded-md border border-border bg-card p-4 hover:border-primary">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-2xl" aria-hidden>{c.flag}</span>
                     <span className="text-xs text-muted-foreground">{c.ohada ? "OHADA" : c.region}</span>

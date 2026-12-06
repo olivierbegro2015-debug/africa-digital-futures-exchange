@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { PENDING_KEY } from "@/lib/cases";
 import { useState } from "react";
 import { nextQuestion, outcome, type Answers, type OutcomeId, type QuestionId } from "@/lib/diagnostic";
 import { PageIntro } from "@/components/site-chrome";
@@ -43,6 +44,7 @@ const results: Record<OutcomeId, { title: string; text: string }> = {
 
 function Diagnostic() {
   const { pays } = Route.useSearch();
+  const navigate = useNavigate();
   const initial: Answers = pays && findCountry(pays) ? { country: pays.toUpperCase() } : {};
   const [answers, setAnswers] = useState<Answers>(initial);
   const [picked, setPicked] = useState("ci");
@@ -69,22 +71,22 @@ function Diagnostic() {
         Nous ne posons que les questions utiles. Le diagnostic reste gratuit et vous oriente vers le canal officiel si c’est le plus simple.
       </PageIntro>
       <section className="mx-auto max-w-3xl px-6 pt-12">
-        <div className="rounded-sm border border-border bg-card p-6 md:p-10">
+        <div className="rounded-md border border-border bg-card p-6 md:p-10">
           {q ? (
             <>
               <p className="text-sm text-muted-foreground">Question {step}</p>
               <h2 className="mt-2 text-2xl font-semibold">{q === "ncc" && local ? `Connaissez-vous déjà votre ${local.taxId} ?` : questions[q].q}</h2>
               {q === "country" ? (
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                  <select aria-label="Pays" value={picked} onChange={(e) => setPicked(e.target.value)} className="flex-1 rounded-sm border border-input bg-background px-4 py-3">
+                  <select aria-label="Pays" value={picked} onChange={(e) => setPicked(e.target.value)} className="flex-1 rounded-md border border-input bg-background px-4 py-3">
                     {countries.map((c) => <option key={c.code} value={c.code}>{c.flag} {c.name} — {c.taxId}</option>)}
                   </select>
-                  <button onClick={() => answer("country", picked.toUpperCase())} className="rounded-sm bg-primary px-6 py-3 font-medium text-primary-foreground">Continuer</button>
+                  <button onClick={() => answer("country", picked.toUpperCase())} className="rounded-md bg-primary px-6 py-3 font-medium text-primary-foreground">Continuer</button>
                 </div>
               ) : (
               <div className="mt-6 grid gap-3">
                 {questions[q].opts.map((o) => (
-                  <button key={o.label} onClick={() => answer(q, o.value)} className="rounded-sm border border-border bg-background px-6 py-4 text-left font-medium hover:border-primary hover:bg-secondary">
+                  <button key={o.label} onClick={() => answer(q, o.value)} className="rounded-md border border-border bg-background px-6 py-4 text-left font-medium hover:border-primary hover:bg-secondary">
                     {o.label}
                   </button>
                 ))}
@@ -99,8 +101,8 @@ function Diagnostic() {
               <p className="mt-4 text-muted-foreground">{results[res].text}</p>
               {local && !local.validated ? <p className="mt-3 text-sm text-muted-foreground">Procédure {local.taxId} indicative : un spécialiste local confirme chaque dossier.</p> : null}
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/parcours" className="rounded-sm bg-primary px-6 py-3 font-medium text-primary-foreground">Voir les étapes du parcours</Link>
-                <button onClick={() => { setAnswers({}); setHistory([]); }} className="rounded-sm border border-border px-6 py-3 font-medium">Recommencer</button>
+                <Link to="/parcours" className="rounded-md bg-primary px-6 py-3 font-medium text-primary-foreground">Voir les étapes du parcours</Link>
+                <button onClick={() => { setAnswers({}); setHistory([]); }} className="rounded-md border border-border px-6 py-3 font-medium">Recommencer</button>
               </div>
               <p className="mt-6 text-xs text-muted-foreground">Orientation indicative : elle ne constitue pas une décision fiscale officielle.</p>
             </>

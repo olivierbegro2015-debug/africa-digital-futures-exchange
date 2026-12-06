@@ -30,7 +30,7 @@ function Tarifs() {
       </PageIntro>
       <section className="mx-auto grid max-w-7xl gap-4 px-6 pt-12 sm:grid-cols-2 lg:grid-cols-4">
         {offers.map((o) => (
-          <div key={o.name} className="flex flex-col rounded-sm border border-border bg-card p-6">
+          <div key={o.name} className="flex flex-col rounded-md border border-border bg-card p-6">
             <h2 className="text-xl font-semibold">{o.name}</h2>
             <p className="mt-2 font-display text-2xl text-primary">{o.price}</p>
             <p className="mt-3 text-sm text-muted-foreground">{o.text}</p>
@@ -39,7 +39,7 @@ function Tarifs() {
       </section>
       <section className="mx-auto max-w-7xl px-6 pt-10">
         <p className="text-sm text-muted-foreground">Les offres post-immatriculation SANKOFA ONE et FISCALIS 360 restent optionnelles : aucun abonnement imposé, et la remise d’un original dû n’en dépend jamais.</p>
-        <Link to="/diagnostic" className="mt-6 inline-block rounded-sm bg-primary px-6 py-3 font-medium text-primary-foreground">Commencer par le diagnostic</Link>
+        <Link to="/diagnostic" className="mt-6 inline-block rounded-md bg-primary px-6 py-3 font-medium text-primary-foreground">Commencer par le diagnostic</Link>
       </section>
     </>
   );

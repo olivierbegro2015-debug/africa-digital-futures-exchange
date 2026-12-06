@@ -35,7 +35,7 @@ function Services() {
             </ul>
           </section>
         ))}
-        <Link to="/diagnostic" className="mt-12 inline-block rounded-sm bg-primary px-6 py-3.5 font-semibold text-primary-foreground">Commencer par le diagnostic</Link>
+        <Link to="/diagnostic" className="mt-12 inline-block rounded-md bg-primary px-6 py-3.5 font-semibold text-primary-foreground">Commencer par le diagnostic</Link>
       </div>
     </>
   );
