@@ -10,33 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DiagnosticRouteImport } from './routes/diagnostic'
+import { Route as ParcoursRouteImport } from './routes/parcours'
+import { Route as TarifsRouteImport } from './routes/tarifs'
+import { Route as PaysIndexRouteImport } from './routes/pays/index'
+import { Route as PaysCodeRouteImport } from './routes/pays/$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DiagnosticRoute = DiagnosticRouteImport.update({
+  id: '/diagnostic',
+  path: '/diagnostic',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParcoursRoute = ParcoursRouteImport.update({
+  id: '/parcours',
+  path: '/parcours',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TarifsRoute = TarifsRouteImport.update({
+  id: '/tarifs',
+  path: '/tarifs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaysIndexRoute = PaysIndexRouteImport.update({
+  id: '/pays/',
+  path: '/pays/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaysCodeRoute = PaysCodeRouteImport.update({
+  id: '/pays/$code',
+  path: '/pays/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/diagnostic': typeof DiagnosticRoute
+  '/parcours': typeof ParcoursRoute
+  '/tarifs': typeof TarifsRoute
+  '/pays/$code': typeof PaysCodeRoute
+  '/pays/': typeof PaysIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/diagnostic': typeof DiagnosticRoute
+  '/parcours': typeof ParcoursRoute
+  '/tarifs': typeof TarifsRoute
+  '/pays/$code': typeof PaysCodeRoute
+  '/pays': typeof PaysIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/diagnostic': typeof DiagnosticRoute
+  '/parcours': typeof ParcoursRoute
+  '/tarifs': typeof TarifsRoute
+  '/pays/$code': typeof PaysCodeRoute
+  '/pays/': typeof PaysIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/diagnostic' | '/parcours' | '/tarifs' | '/pays/$code' | '/pays/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/diagnostic' | '/parcours' | '/tarifs' | '/pays/$code' | '/pays'
+  id:
+    | '__root__'
+    | '/'
+    | '/diagnostic'
+    | '/parcours'
+    | '/tarifs'
+    | '/pays/$code'
+    | '/pays/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DiagnosticRoute: typeof DiagnosticRoute
+  ParcoursRoute: typeof ParcoursRoute
+  TarifsRoute: typeof TarifsRoute
+  PaysCodeRoute: typeof PaysCodeRoute
+  PaysIndexRoute: typeof PaysIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +106,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/diagnostic': {
+      id: '/diagnostic'
+      path: '/diagnostic'
+      fullPath: '/diagnostic'
+      preLoaderRoute: typeof DiagnosticRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parcours': {
+      id: '/parcours'
+      path: '/parcours'
+      fullPath: '/parcours'
+      preLoaderRoute: typeof ParcoursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tarifs': {
+      id: '/tarifs'
+      path: '/tarifs'
+      fullPath: '/tarifs'
+      preLoaderRoute: typeof TarifsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pays/': {
+      id: '/pays/'
+      path: '/pays'
+      fullPath: '/pays/'
+      preLoaderRoute: typeof PaysIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pays/$code': {
+      id: '/pays/$code'
+      path: '/pays/$code'
+      fullPath: '/pays/$code'
+      preLoaderRoute: typeof PaysCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DiagnosticRoute: DiagnosticRoute,
+  ParcoursRoute: ParcoursRoute,
+  TarifsRoute: TarifsRoute,
+  PaysCodeRoute: PaysCodeRoute,
+  PaysIndexRoute: PaysIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

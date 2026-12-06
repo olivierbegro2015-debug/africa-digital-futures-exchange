@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Diagnostic orientation logic lives in `src/lib/diagnostic.ts` with tests in `src/test/diagnostic.test.ts`; keep it pure so rules stay testable.
+- Country packs are data in `src/lib/countries.ts`; never hard-code one country's rules in components (spec requires per-country packs).
+- Shared header/footer live in `src/components/site-chrome.tsx`, rendered once in `__root.tsx`.
