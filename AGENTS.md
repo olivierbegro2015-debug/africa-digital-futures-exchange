@@ -38,4 +38,4 @@ use the editor.
 - Country page headlines use the country's first official language via `src/lib/country-copy.ts`.
 - Client accounts: pages under `src/routes/_authenticated/` (ssr:false gate); data read/written from the browser with RLS. Case status moves only via DB triggers (owners cannot update `cases`), keeping automation server-side.
 - Case documents live in private bucket `case-documents` under `<user_id>/<case_id>/`.
-- Staff back-office at `/back-office` (roles in `user_roles`, `is_staff()`); staff change status/review docs only via `staff_set_case_status` / `staff_review_document` RPCs, whose transition map is mirrored in `src/lib/cases.ts` — keep both in sync.
+- Staff back-office at `/back-office` (roles in `user_roles`, `is_staff()`); staff change status/review docs only via `staff_set_case_status` / `staff_review_document` RPCs, whose transition map is mirrored in `src/lib/cases.ts` — keep both in sync. Team management (admins only) uses `admin_*` RPCs + `team_invites`; invites are granted by the auth.users insert trigger.

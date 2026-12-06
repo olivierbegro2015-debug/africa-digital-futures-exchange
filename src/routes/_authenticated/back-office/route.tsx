@@ -11,7 +11,10 @@ export const Route = createFileRoute("/_authenticated/back-office")({
   head: () => ({ meta: [{ title: "Back-office — E-DFE" }, { name: "robots", content: "noindex" }] }),
   component: () => (
     <div className="mx-auto max-w-7xl px-6 py-10">
-      <Link to="/back-office" className="text-xs font-semibold uppercase tracking-widest text-accent">Back-office équipe</Link>
+      <nav className="flex gap-5 text-xs font-semibold uppercase tracking-widest">
+        <Link to="/back-office" activeOptions={{ exact: true }} className="text-muted-foreground" activeProps={{ className: "text-accent!" }}>Dossiers</Link>
+        <Link to="/back-office/equipe" className="text-muted-foreground" activeProps={{ className: "text-accent!" }}>Équipe</Link>
+      </nav>
       <Outlet />
     </div>
   ),
