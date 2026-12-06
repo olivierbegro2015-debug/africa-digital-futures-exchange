@@ -18,3 +18,20 @@ export const statusLabel = (s: string) => statusLabels[s] ?? s;
 
 export const PENDING_KEY = "edfe.pendingDiagnostic";
 export type PendingDiagnostic = { country: string; outcome: string; answers: Record<string, unknown> };
+
+// Allowed staff transitions — must mirror public.staff_set_case_status (the DB enforces it).
+export const transitions: Record<string, string[]> = {
+  DOCUMENTS_PENDING: ["READY_FOR_REVIEW", "DATA_REQUIRED"],
+  DATA_REQUIRED: ["DOCUMENTS_PENDING", "READY_FOR_REVIEW"],
+  READY_FOR_REVIEW: ["IN_REVIEW", "DOCUMENTS_PENDING", "DATA_REQUIRED"],
+  IN_REVIEW: ["AWAITING_CLIENT_APPROVAL", "READY_TO_SUBMIT", "DOCUMENTS_PENDING", "DATA_REQUIRED"],
+  AWAITING_CLIENT_APPROVAL: ["READY_TO_SUBMIT", "IN_REVIEW"],
+  READY_TO_SUBMIT: ["SUBMITTED"],
+  SUBMITTED: ["ACKNOWLEDGED"],
+  ACKNOWLEDGED: ["UNDER_AUTHORITY_REVIEW"],
+  UNDER_AUTHORITY_REVIEW: ["OFFICIALLY_APPROVED", "DATA_REQUIRED"],
+  OFFICIALLY_APPROVED: ["DELIVERED"],
+};
+export const nextStatuses = (s: string) => transitions[s] ?? [];
+// Steps that need proof from the authority (deposit receipt, acknowledgment, official approval).
+export const noteRequired = (s: string) => ["SUBMITTED", "ACKNOWLEDGED", "OFFICIALLY_APPROVED"].includes(s);

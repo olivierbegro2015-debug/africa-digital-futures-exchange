@@ -23,7 +23,7 @@ function Dossier() {
     if (error) throw error; return data;
   } });
   const docsQ = useQuery({ queryKey: ["case", id, "docs"], queryFn: async () => {
-    const { data, error } = await supabase.from("case_documents").select("id, name, created_at").eq("case_id", id).order("created_at", { ascending: false });
+    const { data, error } = await supabase.from("case_documents").select("id, name, created_at, review_status, review_note").eq("case_id", id).order("created_at", { ascending: false });
     if (error) throw error; return data;
   } });
   const eventsQ = useQuery({ queryKey: ["case", id, "events"], queryFn: async () => {
@@ -92,7 +92,7 @@ function Dossier() {
           {upload.isPending ? <p className="mt-3 text-sm text-muted-foreground">Envoi en cours…</p> : null}
           {err ? <p className="mt-3 text-sm text-destructive" role="alert">{err}</p> : null}
           <ul className="mt-4 space-y-2">
-            {(docsQ.data ?? []).map((d) => <li key={d.id} className="flex items-center gap-2 text-sm"><FileText className="h-4 w-4 shrink-0 text-muted-foreground" /><span className="truncate">{d.name}</span></li>)}
+            {(docsQ.data ?? []).map((d) => <li key={d.id} className="flex items-center gap-2 text-sm"><FileText className="h-4 w-4 shrink-0 text-muted-foreground" /><span className="truncate">{d.name}</span>{d.review_status === "ACCEPTED" ? <span className="shrink-0 text-xs text-accent">Acceptée</span> : d.review_status === "REJECTED" ? <span className="shrink-0 text-xs text-destructive">Refusée{d.review_note ? ` : ${d.review_note}` : ""}</span> : null}</li>)}
           </ul>
         </div>
         <div className="rounded-lg border border-border bg-card p-6">

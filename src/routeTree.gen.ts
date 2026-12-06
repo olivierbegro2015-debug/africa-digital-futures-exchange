@@ -18,9 +18,12 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SankofaRouteImport } from './routes/sankofa'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TarifsRouteImport } from './routes/tarifs'
+import { Route as AuthenticatedBackOfficeRouteRouteImport } from './routes/_authenticated/back-office/route'
 import { Route as AuthenticatedEspaceRouteImport } from './routes/_authenticated/espace'
 import { Route as PaysIndexRouteImport } from './routes/pays/index'
 import { Route as PaysCodeRouteImport } from './routes/pays/$code'
+import { Route as AuthenticatedBackOfficeIndexRouteImport } from './routes/_authenticated/back-office/index'
+import { Route as AuthenticatedBackOfficeIdRouteImport } from './routes/_authenticated/back-office/$id'
 import { Route as AuthenticatedDossiersIdRouteImport } from './routes/_authenticated/dossiers.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -67,6 +70,12 @@ const TarifsRoute = TarifsRouteImport.update({
   path: '/tarifs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedBackOfficeRouteRoute =
+  AuthenticatedBackOfficeRouteRouteImport.update({
+    id: '/back-office',
+    path: '/back-office',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedEspaceRoute = AuthenticatedEspaceRouteImport.update({
   id: '/espace',
   path: '/espace',
@@ -82,6 +91,18 @@ const PaysCodeRoute = PaysCodeRouteImport.update({
   path: '/pays/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedBackOfficeIndexRoute =
+  AuthenticatedBackOfficeIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedBackOfficeRouteRoute,
+  } as any)
+const AuthenticatedBackOfficeIdRoute =
+  AuthenticatedBackOfficeIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedBackOfficeRouteRoute,
+  } as any)
 const AuthenticatedDossiersIdRoute = AuthenticatedDossiersIdRouteImport.update({
   id: '/dossiers/$id',
   path: '/dossiers/$id',
@@ -97,10 +118,13 @@ export interface FileRoutesByFullPath {
   '/sankofa': typeof SankofaRoute
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
+  '/back-office': typeof AuthenticatedBackOfficeRouteRouteWithChildren
   '/espace': typeof AuthenticatedEspaceRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays/': typeof PaysIndexRoute
+  '/back-office/$id': typeof AuthenticatedBackOfficeIdRoute
   '/dossiers/$id': typeof AuthenticatedDossiersIdRoute
+  '/back-office/': typeof AuthenticatedBackOfficeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -114,7 +138,9 @@ export interface FileRoutesByTo {
   '/espace': typeof AuthenticatedEspaceRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays': typeof PaysIndexRoute
+  '/back-office/$id': typeof AuthenticatedBackOfficeIdRoute
   '/dossiers/$id': typeof AuthenticatedDossiersIdRoute
+  '/back-office': typeof AuthenticatedBackOfficeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -127,10 +153,13 @@ export interface FileRoutesById {
   '/sankofa': typeof SankofaRoute
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
+  '/_authenticated/back-office': typeof AuthenticatedBackOfficeRouteRouteWithChildren
   '/_authenticated/espace': typeof AuthenticatedEspaceRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays/': typeof PaysIndexRoute
+  '/_authenticated/back-office/$id': typeof AuthenticatedBackOfficeIdRoute
   '/_authenticated/dossiers/$id': typeof AuthenticatedDossiersIdRoute
+  '/_authenticated/back-office/': typeof AuthenticatedBackOfficeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -143,10 +172,13 @@ export interface FileRouteTypes {
     | '/sankofa'
     | '/services'
     | '/tarifs'
+    | '/back-office'
     | '/espace'
     | '/pays/$code'
     | '/pays/'
+    | '/back-office/$id'
     | '/dossiers/$id'
+    | '/back-office/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -160,7 +192,9 @@ export interface FileRouteTypes {
     | '/espace'
     | '/pays/$code'
     | '/pays'
+    | '/back-office/$id'
     | '/dossiers/$id'
+    | '/back-office'
   id:
     | '__root__'
     | '/'
@@ -172,10 +206,13 @@ export interface FileRouteTypes {
     | '/sankofa'
     | '/services'
     | '/tarifs'
+    | '/_authenticated/back-office'
     | '/_authenticated/espace'
     | '/pays/$code'
     | '/pays/'
+    | '/_authenticated/back-office/$id'
     | '/_authenticated/dossiers/$id'
+    | '/_authenticated/back-office/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -257,6 +294,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TarifsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/back-office': {
+      id: '/_authenticated/back-office'
+      path: '/back-office'
+      fullPath: '/back-office'
+      preLoaderRoute: typeof AuthenticatedBackOfficeRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/espace': {
       id: '/_authenticated/espace'
       path: '/espace'
@@ -278,6 +322,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PaysCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/back-office/': {
+      id: '/_authenticated/back-office/'
+      path: '/'
+      fullPath: '/back-office/'
+      preLoaderRoute: typeof AuthenticatedBackOfficeIndexRouteImport
+      parentRoute: typeof AuthenticatedBackOfficeRouteRoute
+    }
+    '/_authenticated/back-office/$id': {
+      id: '/_authenticated/back-office/$id'
+      path: '/$id'
+      fullPath: '/back-office/$id'
+      preLoaderRoute: typeof AuthenticatedBackOfficeIdRouteImport
+      parentRoute: typeof AuthenticatedBackOfficeRouteRoute
+    }
     '/_authenticated/dossiers/$id': {
       id: '/_authenticated/dossiers/$id'
       path: '/dossiers/$id'
@@ -288,12 +346,31 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedBackOfficeRouteRouteChildren {
+  AuthenticatedBackOfficeIdRoute: typeof AuthenticatedBackOfficeIdRoute
+  AuthenticatedBackOfficeIndexRoute: typeof AuthenticatedBackOfficeIndexRoute
+}
+
+const AuthenticatedBackOfficeRouteRouteChildren: AuthenticatedBackOfficeRouteRouteChildren =
+  {
+    AuthenticatedBackOfficeIdRoute: AuthenticatedBackOfficeIdRoute,
+    AuthenticatedBackOfficeIndexRoute: AuthenticatedBackOfficeIndexRoute,
+  }
+
+const AuthenticatedBackOfficeRouteRouteWithChildren =
+  AuthenticatedBackOfficeRouteRoute._addFileChildren(
+    AuthenticatedBackOfficeRouteRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBackOfficeRouteRoute: typeof AuthenticatedBackOfficeRouteRouteWithChildren
   AuthenticatedEspaceRoute: typeof AuthenticatedEspaceRoute
   AuthenticatedDossiersIdRoute: typeof AuthenticatedDossiersIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBackOfficeRouteRoute:
+    AuthenticatedBackOfficeRouteRouteWithChildren,
   AuthenticatedEspaceRoute: AuthenticatedEspaceRoute,
   AuthenticatedDossiersIdRoute: AuthenticatedDossiersIdRoute,
 }

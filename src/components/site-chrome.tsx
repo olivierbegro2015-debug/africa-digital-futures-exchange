@@ -1,6 +1,7 @@
 import { Link, useParams } from "@tanstack/react-router";
 import { findCountry } from "@/lib/countries";
 import { useSession } from "@/hooks/use-session";
+import { useIsStaff } from "@/hooks/use-is-staff";
 
 const nav = [
   { to: "/services", label: "Services" },
@@ -15,6 +16,7 @@ export function SiteHeader() {
   const { code } = useParams({ strict: false });
   const country = code ? findCountry(code) : undefined;
   const session = useSession();
+  const staff = useIsStaff(session?.user.id);
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background">
       <div className="hidden bg-hero text-ink-foreground md:block">
@@ -41,7 +43,10 @@ export function SiteHeader() {
         </nav>
         <div className="flex shrink-0 gap-2">
           {session ? (
+            <>
+            {staff ? <Link to="/back-office" className="hidden rounded-md border border-primary px-4 py-2.5 text-sm font-semibold text-primary sm:inline-block">Back-office</Link> : null}
             <Link to="/espace" className="rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground">Mon espace</Link>
+            </>
           ) : (
             <>
               <Link to="/auth" className="hidden rounded-md border border-primary px-4 py-2.5 text-sm font-semibold text-primary sm:inline-block">Se connecter</Link>
