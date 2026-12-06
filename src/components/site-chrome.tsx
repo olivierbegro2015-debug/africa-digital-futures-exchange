@@ -74,7 +74,7 @@ export function SiteHeader() {
 // LEGALIS AFRICA contact details (same as SANKOFA ONE's footer).
 const CONTACT = {
   phone: "+225 07 77 34 61 36", phoneHref: "tel:+2250777346136",
-  whatsapp: "+225 07 01 96 99 65", whatsappHref: "https://wa.me/2250701969965",
+  whatsapp: "+225 07 77 34 61 36", whatsappHref: "https://wa.me/2250777346136",
   email: "olivier.begro@legalisafrica1.com",
   seat: "Grand-Bassam, quartier Mockeyville, Îlot 100, Lot 35, Côte d’Ivoire",
 };
