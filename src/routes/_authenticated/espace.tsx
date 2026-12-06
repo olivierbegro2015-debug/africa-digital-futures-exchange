@@ -48,7 +48,9 @@ function Espace() {
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Espace client</p>
           <h1 className="mt-2 text-4xl font-bold text-primary">Mes dossiers</h1>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
+          <Link to="/entreprises" className="rounded-md border border-border px-5 py-3 font-medium">Mes entreprises</Link>
+          <Link to="/coffre" className="rounded-md border border-border px-5 py-3 font-medium">Coffre-fort</Link>
           <Link to="/diagnostic" className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 font-semibold text-accent-foreground"><Plus className="h-4 w-4" />Nouveau dossier</Link>
           <button onClick={async () => { await qc.cancelQueries(); qc.clear(); await supabase.auth.signOut(); navigate({ to: "/auth", replace: true }); }} className="rounded-md border border-border px-5 py-3 font-medium">Se déconnecter</button>
         </div>

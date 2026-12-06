@@ -143,11 +143,13 @@ export type Database = {
       cases: {
         Row: {
           assigned_to: string | null
+          company_id: string | null
           company_name: string | null
           country_code: string
           created_at: string
           diagnostic: NonNullable<Json>
           id: string
+          kind: string
           legal_form: string | null
           outcome: string | null
           procedure: string
@@ -158,11 +160,13 @@ export type Database = {
         ComputedFields: never
         Insert: {
           assigned_to?: string | null
+          company_id?: string | null
           company_name?: string | null
           country_code: string
           created_at?: string
           diagnostic?: NonNullable<Json>
           id?: string
+          kind?: string
           legal_form?: string | null
           outcome?: string | null
           procedure: string
@@ -172,16 +176,63 @@ export type Database = {
         }
         Update: {
           assigned_to?: string | null
+          company_id?: string | null
           company_name?: string | null
           country_code?: string
           created_at?: string
           diagnostic?: NonNullable<Json>
           id?: string
+          kind?: string
           legal_form?: string | null
           outcome?: string | null
           procedure?: string
           status?: string
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cases_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      companies: {
+        Row: {
+          activity: string | null
+          address: string | null
+          country_code: string
+          created_at: string
+          id: string
+          legal_form: string | null
+          name: string
+          tax_id: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          activity?: string | null
+          address?: string | null
+          country_code: string
+          created_at?: string
+          id?: string
+          legal_form?: string | null
+          name: string
+          tax_id?: string | null
+          user_id?: string
+        }
+        Update: {
+          activity?: string | null
+          address?: string | null
+          country_code?: string
+          created_at?: string
+          id?: string
+          legal_form?: string | null
+          name?: string
+          tax_id?: string | null
           user_id?: string
         }
         Relationships: []
@@ -225,6 +276,45 @@ export type Database = {
           validated_by?: string | null
         }
         Relationships: []
+      }
+      fiscal_passports: {
+        Row: {
+          company_id: string
+          created_at: string
+          expires_at: string
+          id: string
+          revoked: boolean
+          token: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          revoked?: boolean
+          token?: string
+          user_id?: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          revoked?: boolean
+          token?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fiscal_passports_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {

@@ -7,3 +7,6 @@
 - [x] Signature simple intégrée du mandat client (avant dépôt)
 - [ ] E-mails clients — attend le domaine d’expédition
 - [ ] Synchro SANKOFA ONE — attend la clé d’accès
+- [x] V3.0 : DJELI, modifications fiscales, coffre-fort + passeport, plusieurs entreprises
+- [ ] V3.0 : autres modules (WhatsApp, Government Connect, KYB, partenaires, API B2B, abonnements…) — à prioriser avec le client
+- [ ] Tarifs V3.0 et abonnements sur la page Tarifs — à confirmer par le client

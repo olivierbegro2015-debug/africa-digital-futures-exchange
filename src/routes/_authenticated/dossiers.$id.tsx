@@ -10,6 +10,7 @@ import { analyzeDocument, type AiCheck } from "@/lib/doc-ai.functions";
 import { legalForms, missingDocuments, requiredDocuments, type LegalForm } from "@/lib/requirements";
 import { nextDeadlines } from "@/lib/tax-calendar";
 import { SignaturePad } from "@/components/signature-pad";
+import { changeDocuments, kindLabel, type ChangeKind } from "@/lib/lifecycle";
 
 export const Route = createFileRoute("/_authenticated/dossiers/$id")({
   head: () => ({ meta: [{ title: "Mon dossier — E-DFE" }, { name: "description", content: "Pièces et suivi du dossier." }, { property: "og:title", content: "Mon dossier — E-DFE" }, { property: "og:description", content: "Suivi du dossier." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -94,7 +95,8 @@ function Dossier() {
   if (!c) return <div className="mx-auto max-w-7xl px-6 py-12"><p>Dossier introuvable.</p><Link to="/espace" className="underline">Mes dossiers</Link></div>;
   const country = findCountry(c.country_code);
   const form = (c.legal_form ?? null) as LegalForm | null;
-  const required = country && form ? requiredDocuments(country, form) : [];
+  const isChange = c.kind !== "REGISTRATION";
+  const required = country ? (isChange ? changeDocuments(country, c.kind as ChangeKind) : form ? requiredDocuments(country, form) : []) : [];
   const docs = docsQ.data ?? [];
   const missing = missingDocuments(required, docs.filter((d) => d.review_status !== "REJECTED").map((d) => d.doc_type));
   const registered = c.status === "OFFICIALLY_APPROVED" || c.status === "DELIVERED";
@@ -105,7 +107,8 @@ function Dossier() {
     <section className="mx-auto max-w-7xl px-6 py-12">
       <Link to="/espace" className="text-sm text-muted-foreground underline">Mes dossiers</Link>
       <h1 className="mt-4 text-4xl font-bold text-primary">{country?.flag} {country?.brand} — {country?.name}</h1>
-      <p className="mt-2 text-muted-foreground">{c.procedure}</p>
+      <p className="mt-2 text-muted-foreground">{c.procedure}{c.company_name ? <> · <span translate="no">{c.company_name}</span></> : null}</p>
+      <button onClick={() => window.print()} className="mt-3 text-sm text-primary underline print:hidden">Imprimer le rapport du dossier</button>
 
       <div className="mt-8 rounded-lg border border-border bg-card p-6">
         <p className="font-semibold text-primary">Progression</p>
@@ -139,12 +142,12 @@ function Dossier() {
 
       <div className="mt-6 rounded-lg border border-border bg-card p-6">
         <p className="font-semibold text-primary">Pièces exigées pour votre entreprise</p>
-        <label className="mt-3 block text-sm">Forme de l’entreprise
+        {isChange ? <p className="mt-1 text-sm text-muted-foreground">{kindLabel(c.kind)}</p> : <label className="mt-3 block text-sm">Forme de l’entreprise
           <select value={form ?? ""} onChange={(e) => e.target.value && setForm.mutate(e.target.value)} disabled={setForm.isPending} className="mt-1 block w-full max-w-sm rounded-md border border-input bg-background px-3 py-2">
             <option value="">Choisir…</option>
             {legalForms.map((f) => <option key={f.code} value={f.code}>{f.label}</option>)}
           </select>
-        </label>
+        </label>}
         {required.length ? (
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {required.map((d) => { const ok = !missing.some((m) => m.key === d.key); return (

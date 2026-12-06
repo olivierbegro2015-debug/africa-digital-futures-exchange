@@ -44,3 +44,6 @@ use the editor.
 - AI document reading: `analyzeDocument` in `src/lib/doc-ai.functions.ts` stores a proposal in `case_documents.ai_check`; it never accepts/rejects (staff decide).
 - Client e-signature: in-app pad (`src/components/signature-pad.tsx`) → `case_signatures` + PNG in case-documents; `client_approve_case` refuses without a signature.
 - Per-country client journey (steps, manual/auto actor, indicative delays): data in `src/lib/journeys.ts`, rendered on /pays/$code when present.
+- Companies (`companies`) own cases via `cases.company_id`; `cases.kind` = REGISTRATION or a change kind from `src/lib/lifecycle.ts` (docs per kind there).
+- Fiscal passport: `fiscal_passports` tokens; public `/passeport/$token` reads via `getPassport` (admin client, summary only, never files).
+- DJELI assistant: `src/components/djeli.tsx` in __root, `askDjeli` server fn (signed-in only); proposes, never decides.

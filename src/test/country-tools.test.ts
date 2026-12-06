@@ -30,3 +30,13 @@ describe("tax calendar", () => {
     expect(d.some((x) => x.date.toISOString().slice(0, 10) === "2026-04-30")).toBe(true);
   });
 });
+
+import { changeDocuments } from "@/lib/lifecycle";
+describe("fiscal changes", () => {
+  it("every change asks for the current tax certificate", () => {
+    expect(changeDocuments(ci, "ADDRESS")[0]?.key).toBe("tax_certificate");
+  });
+  it("cessation in OHADA country needs RCCM removal", () => {
+    expect(changeDocuments(ci, "CEASE").some((d) => d.label === "Radiation RCCM")).toBe(true);
+  });
+});

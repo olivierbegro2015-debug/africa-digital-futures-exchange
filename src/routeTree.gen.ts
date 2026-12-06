@@ -19,7 +19,10 @@ import { Route as SankofaRouteImport } from './routes/sankofa'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TarifsRouteImport } from './routes/tarifs'
 import { Route as AuthenticatedBackOfficeRouteRouteImport } from './routes/_authenticated/back-office/route'
+import { Route as AuthenticatedCoffreRouteImport } from './routes/_authenticated/coffre'
+import { Route as AuthenticatedEntreprisesRouteImport } from './routes/_authenticated/entreprises'
 import { Route as AuthenticatedEspaceRouteImport } from './routes/_authenticated/espace'
+import { Route as PasseportTokenRouteImport } from './routes/passeport.$token'
 import { Route as PaysIndexRouteImport } from './routes/pays/index'
 import { Route as PaysCodeRouteImport } from './routes/pays/$code'
 import { Route as AuthenticatedBackOfficeIndexRouteImport } from './routes/_authenticated/back-office/index'
@@ -79,10 +82,26 @@ const AuthenticatedBackOfficeRouteRoute =
     path: '/back-office',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedCoffreRoute = AuthenticatedCoffreRouteImport.update({
+  id: '/coffre',
+  path: '/coffre',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedEntreprisesRoute =
+  AuthenticatedEntreprisesRouteImport.update({
+    id: '/entreprises',
+    path: '/entreprises',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedEspaceRoute = AuthenticatedEspaceRouteImport.update({
   id: '/espace',
   path: '/espace',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const PasseportTokenRoute = PasseportTokenRouteImport.update({
+  id: '/passeport/$token',
+  path: '/passeport/$token',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PaysIndexRoute = PaysIndexRouteImport.update({
   id: '/pays/',
@@ -140,7 +159,10 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
   '/back-office': typeof AuthenticatedBackOfficeRouteRouteWithChildren
+  '/coffre': typeof AuthenticatedCoffreRoute
+  '/entreprises': typeof AuthenticatedEntreprisesRoute
   '/espace': typeof AuthenticatedEspaceRoute
+  '/passeport/$token': typeof PasseportTokenRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays/': typeof PaysIndexRoute
   '/back-office/$id': typeof AuthenticatedBackOfficeIdRoute
@@ -159,7 +181,10 @@ export interface FileRoutesByTo {
   '/sankofa': typeof SankofaRoute
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
+  '/coffre': typeof AuthenticatedCoffreRoute
+  '/entreprises': typeof AuthenticatedEntreprisesRoute
   '/espace': typeof AuthenticatedEspaceRoute
+  '/passeport/$token': typeof PasseportTokenRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays': typeof PaysIndexRoute
   '/back-office/$id': typeof AuthenticatedBackOfficeIdRoute
@@ -181,7 +206,10 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
   '/_authenticated/back-office': typeof AuthenticatedBackOfficeRouteRouteWithChildren
+  '/_authenticated/coffre': typeof AuthenticatedCoffreRoute
+  '/_authenticated/entreprises': typeof AuthenticatedEntreprisesRoute
   '/_authenticated/espace': typeof AuthenticatedEspaceRoute
+  '/passeport/$token': typeof PasseportTokenRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays/': typeof PaysIndexRoute
   '/_authenticated/back-office/$id': typeof AuthenticatedBackOfficeIdRoute
@@ -203,7 +231,10 @@ export interface FileRouteTypes {
     | '/services'
     | '/tarifs'
     | '/back-office'
+    | '/coffre'
+    | '/entreprises'
     | '/espace'
+    | '/passeport/$token'
     | '/pays/$code'
     | '/pays/'
     | '/back-office/$id'
@@ -222,7 +253,10 @@ export interface FileRouteTypes {
     | '/sankofa'
     | '/services'
     | '/tarifs'
+    | '/coffre'
+    | '/entreprises'
     | '/espace'
+    | '/passeport/$token'
     | '/pays/$code'
     | '/pays'
     | '/back-office/$id'
@@ -243,7 +277,10 @@ export interface FileRouteTypes {
     | '/services'
     | '/tarifs'
     | '/_authenticated/back-office'
+    | '/_authenticated/coffre'
+    | '/_authenticated/entreprises'
     | '/_authenticated/espace'
+    | '/passeport/$token'
     | '/pays/$code'
     | '/pays/'
     | '/_authenticated/back-office/$id'
@@ -264,6 +301,7 @@ export interface RootRouteChildren {
   SankofaRoute: typeof SankofaRoute
   ServicesRoute: typeof ServicesRoute
   TarifsRoute: typeof TarifsRoute
+  PasseportTokenRoute: typeof PasseportTokenRoute
   PaysCodeRoute: typeof PaysCodeRoute
   PaysIndexRoute: typeof PaysIndexRoute
 }
@@ -340,12 +378,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBackOfficeRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/coffre': {
+      id: '/_authenticated/coffre'
+      path: '/coffre'
+      fullPath: '/coffre'
+      preLoaderRoute: typeof AuthenticatedCoffreRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/entreprises': {
+      id: '/_authenticated/entreprises'
+      path: '/entreprises'
+      fullPath: '/entreprises'
+      preLoaderRoute: typeof AuthenticatedEntreprisesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/espace': {
       id: '/_authenticated/espace'
       path: '/espace'
       fullPath: '/espace'
       preLoaderRoute: typeof AuthenticatedEspaceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/passeport/$token': {
+      id: '/passeport/$token'
+      path: '/passeport/$token'
+      fullPath: '/passeport/$token'
+      preLoaderRoute: typeof PasseportTokenRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/pays/': {
       id: '/pays/'
@@ -443,6 +502,8 @@ const AuthenticatedBackOfficeRouteRouteWithChildren =
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedBackOfficeRouteRoute: typeof AuthenticatedBackOfficeRouteRouteWithChildren
+  AuthenticatedCoffreRoute: typeof AuthenticatedCoffreRoute
+  AuthenticatedEntreprisesRoute: typeof AuthenticatedEntreprisesRoute
   AuthenticatedEspaceRoute: typeof AuthenticatedEspaceRoute
   AuthenticatedDossiersIdRoute: typeof AuthenticatedDossiersIdRoute
 }
@@ -450,6 +511,8 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBackOfficeRouteRoute:
     AuthenticatedBackOfficeRouteRouteWithChildren,
+  AuthenticatedCoffreRoute: AuthenticatedCoffreRoute,
+  AuthenticatedEntreprisesRoute: AuthenticatedEntreprisesRoute,
   AuthenticatedEspaceRoute: AuthenticatedEspaceRoute,
   AuthenticatedDossiersIdRoute: AuthenticatedDossiersIdRoute,
 }
@@ -467,6 +530,7 @@ const rootRouteChildren: RootRouteChildren = {
   SankofaRoute: SankofaRoute,
   ServicesRoute: ServicesRoute,
   TarifsRoute: TarifsRoute,
+  PasseportTokenRoute: PasseportTokenRoute,
   PaysCodeRoute: PaysCodeRoute,
   PaysIndexRoute: PaysIndexRoute,
 }

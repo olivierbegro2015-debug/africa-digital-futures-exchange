@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
+import { Djeli } from "@/components/djeli";
 import { useDomTranslation } from "@/lib/dom-translate";
 import { useUiLang } from "@/lib/ui-lang";
 import { supabase } from "@/integrations/supabase/client";
@@ -145,6 +146,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <SiteFooter />
+      <Djeli />
     </QueryClientProvider>
   );
 }
