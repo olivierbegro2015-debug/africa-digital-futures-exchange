@@ -87,6 +87,10 @@ function Detail() {
                   <span className="shrink-0 text-xs font-semibold">{reviewLabel[d.review_status] ?? d.review_status}</span>
                 </div>
                 {d.review_note ? <p className="mt-2 text-xs text-muted-foreground">Motif : {d.review_note}</p> : null}
+                {(() => { const ai = d.ai_check as { status: string; summary: string; fields: { label: string; value: string }[] } | null; return ai ? (
+                  <div className="mt-2 rounded bg-muted p-2 text-xs"><p><span className="font-semibold">Lecture IA ({ai.status}) :</span> <span translate="no">{ai.summary}</span></p>
+                    {ai.fields.length ? <ul className="mt-1" translate="no">{ai.fields.map((f) => <li key={f.label}>{f.label} : {f.value}</li>)}</ul> : null}</div>
+                ) : null; })()}
                 <div className="mt-3 flex flex-wrap gap-2">
                   <input aria-label={`Motif pour ${d.name}`} placeholder="Motif (obligatoire si refus)" value={docNotes[d.id] ?? ""} onChange={(e) => setDocNotes({ ...docNotes, [d.id]: e.target.value })} className="min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-1.5 text-sm" />
                   <button onClick={() => review.mutate({ doc: d.id, decision: "ACCEPTED" })} className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground">Accepter</button>

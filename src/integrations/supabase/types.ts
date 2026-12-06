@@ -16,8 +16,10 @@ export type Database = {
     Tables: {
       case_documents: {
         Row: {
+          ai_check: Json | null
           case_id: string
           created_at: string
+          doc_type: string | null
           id: string
           name: string
           review_note: string | null
@@ -28,8 +30,10 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          ai_check?: Json | null
           case_id: string
           created_at?: string
+          doc_type?: string | null
           id?: string
           name: string
           review_note?: string | null
@@ -39,8 +43,10 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          ai_check?: Json | null
           case_id?: string
           created_at?: string
+          doc_type?: string | null
           id?: string
           name?: string
           review_note?: string | null
@@ -100,6 +106,7 @@ export type Database = {
           created_at: string
           diagnostic: NonNullable<Json>
           id: string
+          legal_form: string | null
           outcome: string | null
           procedure: string
           status: string
@@ -114,6 +121,7 @@ export type Database = {
           created_at?: string
           diagnostic?: NonNullable<Json>
           id?: string
+          legal_form?: string | null
           outcome?: string | null
           procedure: string
           status?: string
@@ -127,6 +135,7 @@ export type Database = {
           created_at?: string
           diagnostic?: NonNullable<Json>
           id?: string
+          legal_form?: string | null
           outcome?: string | null
           procedure?: string
           status?: string
@@ -280,6 +289,10 @@ export type Database = {
         Returns: undefined
       }
       client_approve_case: { Args: { _case_id: string }; Returns: undefined }
+      client_set_legal_form: {
+        Args: { _case_id: string; _form: string }
+        Returns: undefined
+      }
       country_is_validated: { Args: { _code: string }; Returns: boolean }
       has_role: {
         Args: {
