@@ -25,7 +25,9 @@ import { Route as PaysCodeRouteImport } from './routes/pays/$code'
 import { Route as AuthenticatedBackOfficeIndexRouteImport } from './routes/_authenticated/back-office/index'
 import { Route as AuthenticatedBackOfficeIdRouteImport } from './routes/_authenticated/back-office/$id'
 import { Route as AuthenticatedBackOfficeEquipeRouteImport } from './routes/_authenticated/back-office/equipe'
+import { Route as AuthenticatedBackOfficePaysRouteImport } from './routes/_authenticated/back-office/pays'
 import { Route as AuthenticatedDossiersIdRouteImport } from './routes/_authenticated/dossiers.$id'
+import { Route as AuthenticatedBackOfficePaysCodeRouteImport } from './routes/_authenticated/back-office/pays.$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -110,11 +112,23 @@ const AuthenticatedBackOfficeEquipeRoute =
     path: '/equipe',
     getParentRoute: () => AuthenticatedBackOfficeRouteRoute,
   } as any)
+const AuthenticatedBackOfficePaysRoute =
+  AuthenticatedBackOfficePaysRouteImport.update({
+    id: '/pays',
+    path: '/pays',
+    getParentRoute: () => AuthenticatedBackOfficeRouteRoute,
+  } as any)
 const AuthenticatedDossiersIdRoute = AuthenticatedDossiersIdRouteImport.update({
   id: '/dossiers/$id',
   path: '/dossiers/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedBackOfficePaysCodeRoute =
+  AuthenticatedBackOfficePaysCodeRouteImport.update({
+    id: '/$code',
+    path: '/$code',
+    getParentRoute: () => AuthenticatedBackOfficePaysRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -131,8 +145,10 @@ export interface FileRoutesByFullPath {
   '/pays/': typeof PaysIndexRoute
   '/back-office/$id': typeof AuthenticatedBackOfficeIdRoute
   '/back-office/equipe': typeof AuthenticatedBackOfficeEquipeRoute
+  '/back-office/pays': typeof AuthenticatedBackOfficePaysRouteWithChildren
   '/dossiers/$id': typeof AuthenticatedDossiersIdRoute
   '/back-office/': typeof AuthenticatedBackOfficeIndexRoute
+  '/back-office/pays/$code': typeof AuthenticatedBackOfficePaysCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -148,8 +164,10 @@ export interface FileRoutesByTo {
   '/pays': typeof PaysIndexRoute
   '/back-office/$id': typeof AuthenticatedBackOfficeIdRoute
   '/back-office/equipe': typeof AuthenticatedBackOfficeEquipeRoute
+  '/back-office/pays': typeof AuthenticatedBackOfficePaysRouteWithChildren
   '/dossiers/$id': typeof AuthenticatedDossiersIdRoute
   '/back-office': typeof AuthenticatedBackOfficeIndexRoute
+  '/back-office/pays/$code': typeof AuthenticatedBackOfficePaysCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -168,8 +186,10 @@ export interface FileRoutesById {
   '/pays/': typeof PaysIndexRoute
   '/_authenticated/back-office/$id': typeof AuthenticatedBackOfficeIdRoute
   '/_authenticated/back-office/equipe': typeof AuthenticatedBackOfficeEquipeRoute
+  '/_authenticated/back-office/pays': typeof AuthenticatedBackOfficePaysRouteWithChildren
   '/_authenticated/dossiers/$id': typeof AuthenticatedDossiersIdRoute
   '/_authenticated/back-office/': typeof AuthenticatedBackOfficeIndexRoute
+  '/_authenticated/back-office/pays/$code': typeof AuthenticatedBackOfficePaysCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -188,8 +208,10 @@ export interface FileRouteTypes {
     | '/pays/'
     | '/back-office/$id'
     | '/back-office/equipe'
+    | '/back-office/pays'
     | '/dossiers/$id'
     | '/back-office/'
+    | '/back-office/pays/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -205,8 +227,10 @@ export interface FileRouteTypes {
     | '/pays'
     | '/back-office/$id'
     | '/back-office/equipe'
+    | '/back-office/pays'
     | '/dossiers/$id'
     | '/back-office'
+    | '/back-office/pays/$code'
   id:
     | '__root__'
     | '/'
@@ -224,8 +248,10 @@ export interface FileRouteTypes {
     | '/pays/'
     | '/_authenticated/back-office/$id'
     | '/_authenticated/back-office/equipe'
+    | '/_authenticated/back-office/pays'
     | '/_authenticated/dossiers/$id'
     | '/_authenticated/back-office/'
+    | '/_authenticated/back-office/pays/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -356,6 +382,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBackOfficeEquipeRouteImport
       parentRoute: typeof AuthenticatedBackOfficeRouteRoute
     }
+    '/_authenticated/back-office/pays': {
+      id: '/_authenticated/back-office/pays'
+      path: '/pays'
+      fullPath: '/back-office/pays'
+      preLoaderRoute: typeof AuthenticatedBackOfficePaysRouteImport
+      parentRoute: typeof AuthenticatedBackOfficeRouteRoute
+    }
     '/_authenticated/dossiers/$id': {
       id: '/_authenticated/dossiers/$id'
       path: '/dossiers/$id'
@@ -363,12 +396,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDossiersIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/back-office/pays/$code': {
+      id: '/_authenticated/back-office/pays/$code'
+      path: '/$code'
+      fullPath: '/back-office/pays/$code'
+      preLoaderRoute: typeof AuthenticatedBackOfficePaysCodeRouteImport
+      parentRoute: typeof AuthenticatedBackOfficePaysRoute
+    }
   }
 }
+
+interface AuthenticatedBackOfficePaysRouteChildren {
+  AuthenticatedBackOfficePaysCodeRoute: typeof AuthenticatedBackOfficePaysCodeRoute
+}
+
+const AuthenticatedBackOfficePaysRouteChildren: AuthenticatedBackOfficePaysRouteChildren =
+  {
+    AuthenticatedBackOfficePaysCodeRoute: AuthenticatedBackOfficePaysCodeRoute,
+  }
+
+const AuthenticatedBackOfficePaysRouteWithChildren =
+  AuthenticatedBackOfficePaysRoute._addFileChildren(
+    AuthenticatedBackOfficePaysRouteChildren,
+  )
 
 interface AuthenticatedBackOfficeRouteRouteChildren {
   AuthenticatedBackOfficeIdRoute: typeof AuthenticatedBackOfficeIdRoute
   AuthenticatedBackOfficeEquipeRoute: typeof AuthenticatedBackOfficeEquipeRoute
+  AuthenticatedBackOfficePaysRoute: typeof AuthenticatedBackOfficePaysRouteWithChildren
   AuthenticatedBackOfficeIndexRoute: typeof AuthenticatedBackOfficeIndexRoute
 }
 
@@ -376,6 +431,8 @@ const AuthenticatedBackOfficeRouteRouteChildren: AuthenticatedBackOfficeRouteRou
   {
     AuthenticatedBackOfficeIdRoute: AuthenticatedBackOfficeIdRoute,
     AuthenticatedBackOfficeEquipeRoute: AuthenticatedBackOfficeEquipeRoute,
+    AuthenticatedBackOfficePaysRoute:
+      AuthenticatedBackOfficePaysRouteWithChildren,
     AuthenticatedBackOfficeIndexRoute: AuthenticatedBackOfficeIndexRoute,
   }
 

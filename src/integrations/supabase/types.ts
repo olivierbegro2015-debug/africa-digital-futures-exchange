@@ -132,6 +132,46 @@ export type Database = {
         }
         Relationships: []
       }
+      country_validations: {
+        Row: {
+          checklist: NonNullable<Json>
+          country_code: string
+          notes: string | null
+          specialist_contact: string | null
+          specialist_name: string | null
+          status: string
+          submitted_at: string | null
+          updated_at: string
+          validated_at: string | null
+          validated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          checklist?: NonNullable<Json>
+          country_code: string
+          notes?: string | null
+          specialist_contact?: string | null
+          specialist_name?: string | null
+          status?: string
+          submitted_at?: string | null
+          updated_at?: string
+          validated_at?: string | null
+          validated_by?: string | null
+        }
+        Update: {
+          checklist?: NonNullable<Json>
+          country_code?: string
+          notes?: string | null
+          specialist_contact?: string | null
+          specialist_name?: string | null
+          status?: string
+          submitted_at?: string | null
+          updated_at?: string
+          validated_at?: string | null
+          validated_by?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           company_name: string | null
@@ -210,6 +250,10 @@ export type Database = {
     }
     Functions: {
       admin_cancel_invite: { Args: { _email: string }; Returns: undefined }
+      admin_decide_country_validation: {
+        Args: { _approve: boolean; _code: string; _total: number }
+        Returns: undefined
+      }
       admin_invite_member: {
         Args: { _email: string; _role: Database["public"]["Enums"]["app_role"] }
         Returns: string
@@ -232,6 +276,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      country_is_validated: { Args: { _code: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -242,6 +287,17 @@ export type Database = {
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       staff_review_document: {
         Args: { _decision: string; _doc_id: string; _note: string }
+        Returns: undefined
+      }
+      staff_save_country_validation: {
+        Args: {
+          _checklist: Json
+          _code: string
+          _contact: string
+          _notes: string
+          _specialist: string
+          _submit: boolean
+        }
         Returns: undefined
       }
       staff_set_case_status: {

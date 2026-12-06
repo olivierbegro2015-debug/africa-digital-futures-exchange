@@ -1,4 +1,5 @@
 import { Link, useParams } from "@tanstack/react-router";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import { findCountry } from "@/lib/countries";
 import { useSession } from "@/hooks/use-session";
 import { useIsStaff } from "@/hooks/use-is-staff";
@@ -68,36 +69,53 @@ export function SiteHeader() {
   );
 }
 
-const footerCols = [
-  { title: "Services", links: [["/services", "Toutes nos expertises"], ["/diagnostic", "Diagnostic gratuit"], ["/parcours", "Suivi de dossier"]] },
-  { title: "Couverture", links: [["/pays", "54 pays africains"], ["/sankofa", "Synchronisation SANKOFA ONE"]] },
-  { title: "Cabinet", links: [["/tarifs", "Tarifs et transparence"]] },
+// LEGALIS AFRICA contact details (same as SANKOFA ONE's footer).
+const CONTACT = {
+  phone: "+225 07 77 34 61 36", phoneHref: "tel:+2250777346136",
+  whatsapp: "+225 07 01 96 99 65", whatsappHref: "https://wa.me/2250701969965",
+  email: "olivier.begro@legalisafrica1.com",
+  seat: "Grand-Bassam, quartier Mockeyville, Îlot 100, Lot 35, Côte d’Ivoire",
+};
+const footerLinks = [
+  ["/services", "Nos services"], ["/diagnostic", "Diagnostic gratuit"], ["/parcours", "Parcours & suivi"],
+  ["/pays", "54 pays africains"], ["/tarifs", "Tarifs et transparence"], ["/sankofa", "Écosystème SANKOFA ONE"],
 ] as const;
 
 export function SiteFooter() {
   return (
     <footer className="mt-24 bg-ink text-ink-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-4">
-        <div>
-          <p className="font-display text-2xl">E‑DFE</p>
-          <p className="mt-1 text-sm opacity-70">E-IFU · E-NINEA · E-NIF · E-TIN · E-KRA-PIN…</p>
-          <p className="mt-3 text-sm opacity-70">Une initiative LEGALIS AFRICA.</p>
-        </div>
-        {footerCols.map((col) => (
-          <div key={col.title}>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{col.title}</p>
-            <ul className="mt-4 space-y-2 text-sm">
-              {col.links.map(([to, label]) => <li key={to}><Link to={to} className="opacity-80 hover:opacity-100">{label}</Link></li>)}
-            </ul>
+      <div aria-hidden className="h-3 bg-[repeating-linear-gradient(90deg,var(--accent)_0_14px,transparent_14px_20px,var(--accent)_20px_24px,transparent_24px_34px)]" />
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <section>
+          <h3 className="text-lg font-semibold text-accent">Contact</h3>
+          <p className="mt-2 text-sm opacity-80">Équipe LEGALIS AFRICA, joignable depuis tous les pays</p>
+          <a href={CONTACT.phoneHref} className="mt-4 flex items-start gap-2 text-sm hover:text-accent"><Phone className="mt-0.5 h-4 w-4 shrink-0" /><span>Téléphone<br /><b>{CONTACT.phone}</b></span></a>
+          <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-start gap-2 text-sm hover:text-accent"><MessageCircle className="mt-0.5 h-4 w-4 shrink-0" /><span>WhatsApp Business<br /><b>{CONTACT.whatsapp}</b></span></a>
+          <a href={`mailto:${CONTACT.email}`} className="mt-3 flex items-center gap-2 text-sm hover:text-accent"><Mail className="h-4 w-4 shrink-0" /><span className="break-all">{CONTACT.email}</span></a>
+          <p className="mt-3 text-sm opacity-80">{CONTACT.seat}</p>
+        </section>
+        <section>
+          <h3 className="text-lg font-semibold text-accent">Suivez-nous</h3>
+          <div className="mt-4 flex gap-3">
+            <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="grid h-11 w-11 place-items-center rounded-full border border-accent text-accent hover:bg-accent hover:text-accent-foreground"><MessageCircle className="h-5 w-5" /></a>
+            <a href={`mailto:${CONTACT.email}`} aria-label="E-mail" className="grid h-11 w-11 place-items-center rounded-full border border-accent text-accent hover:bg-accent hover:text-accent-foreground"><Mail className="h-5 w-5" /></a>
           </div>
-        ))}
+          <p className="mt-5 text-sm opacity-80">E-DFE · E-IFU · E-NINEA · E-NIF · E-TIN · E-KRA-PIN…</p>
+        </section>
+        <section>
+          <h3 className="text-lg font-semibold text-accent">Informations</h3>
+          <ul className="mt-4 space-y-2 text-sm">
+            {footerLinks.map(([to, label]) => <li key={to}><Link to={to} className="opacity-85 hover:text-accent hover:opacity-100">{label}</Link></li>)}
+          </ul>
+        </section>
+        <section>
+          <h3 className="text-lg font-semibold text-accent">Engagement</h3>
+          <p className="mt-4 text-sm opacity-80">
+            Service privé de préparation et de suivi. Nous ne délivrons aucun acte fiscal officiel et n’affichons jamais une décision administrative sans preuve de l’administration compétente.
+          </p>
+        </section>
       </div>
-      <div className="border-t border-ink-foreground/15">
-        <p className="mx-auto max-w-7xl px-6 py-6 text-xs opacity-60">
-          Ce site est un service privé de LEGALIS AFRICA de préparation et de suivi. Il ne délivre pas d’acte fiscal officiel, ne crée aucun identifiant fiscal
-          et n’affiche jamais une décision administrative sans preuve de l’administration compétente.
-        </p>
-      </div>
+      <p className="border-t border-accent/40 px-6 py-4 text-center text-sm">LEGALIS AFRICA · Écosystème SANKOFA ONE · FISCALIS 360 · © {new Date().getFullYear()}</p>
     </footer>
   );
 }

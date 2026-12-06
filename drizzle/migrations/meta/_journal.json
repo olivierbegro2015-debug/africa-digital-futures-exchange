@@ -36,6 +36,20 @@
       "when": 1796597971510,
       "tag": "0004_auto_advance_on_review",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796598167538,
+      "tag": "0005_country_validations",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796598180800,
+      "tag": "0006_country_validation_checklist_min",
+      "breakpoints": true
     }
   ]
 }

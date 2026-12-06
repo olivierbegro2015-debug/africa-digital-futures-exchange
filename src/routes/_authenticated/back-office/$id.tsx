@@ -54,7 +54,7 @@ function Detail() {
       if (error) throw error;
     },
     onSuccess: () => { setErr(null); setNext(""); setNote(""); refresh(); },
-    onError: () => setErr("Changement refusé : étape non autorisée ou référence officielle manquante."),
+    onError: () => setErr("Changement refusé : étape non autorisée, référence officielle manquante, ou règles du pays pas encore validées (onglet Pays)."),
   });
 
   const c = caseQ.data;

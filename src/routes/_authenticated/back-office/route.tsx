@@ -13,6 +13,7 @@ export const Route = createFileRoute("/_authenticated/back-office")({
     <div className="mx-auto max-w-7xl px-6 py-10">
       <nav className="flex gap-5 text-xs font-semibold uppercase tracking-widest">
         <Link to="/back-office" activeOptions={{ exact: true }} className="text-muted-foreground" activeProps={{ className: "text-accent!" }}>Dossiers</Link>
+        <Link to="/back-office/pays" className="text-muted-foreground" activeProps={{ className: "text-accent!" }}>Pays</Link>
         <Link to="/back-office/equipe" className="text-muted-foreground" activeProps={{ className: "text-accent!" }}>Équipe</Link>
       </nav>
       <Outlet />

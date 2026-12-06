@@ -50,3 +50,5 @@ export function countryStatusLabel(s: string, c?: StepCountry) {
   };
   return map[s] ?? statusLabel(s);
 }
+
+export const validationLabel = (s: string) => ({ DRAFT: "À vérifier", SUBMITTED: "Soumis", VALIDATED: "Validé" } as Record<string, string>)[s] ?? s;
