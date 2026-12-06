@@ -56,9 +56,9 @@ function Index() {
 
       <section className="relative z-10 mx-auto -mt-8 max-w-6xl px-6">
         <div className="grid items-center gap-6 rounded-xl bg-card p-6 shadow-xl ring-1 ring-border md:grid-cols-[auto_1fr_1fr_auto]">
-          <p className="font-semibold text-primary">Connecté à nos<br />plateformes partenaires</p>
-          <Partner name="SANKOFA ONE" sub="Identité d’entreprise et conformité" />
-          <Partner name="FISCALIS 360" sub="Gestion et suivi fiscal unifiés" />
+          <p className="font-semibold text-primary">Plateformes<br />partenaires</p>
+          <Partner name="SANKOFA ONE" sub="Guichet numérique de l’entrepreneur africain" />
+          <Partner name="LEGALIS AFRICA" sub="Cabinet digital juridique, fiscal et comptable" />
           <Link to="/sankofa" className="rounded-lg bg-accent/20 px-4 py-3 text-sm font-semibold text-primary">Un écosystème intégré →</Link>
         </div>
       </section>
@@ -105,8 +105,8 @@ function Index() {
           <h2 className="text-2xl text-primary">Intégrations natives</h2>
           <p className="mt-1 text-muted-foreground">Une plateforme connectée à l’écosystème fiscal africain.</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <Partner name="SANKOFA ONE" sub="Identification, profil entreprise et conformité unifiée" boxed />
-            <Partner name="FISCALIS 360" sub="Gestion, déclaration et suivi fiscal global" boxed />
+            <Partner name="SANKOFA ONE" sub="Guichet numérique de l’entrepreneur africain" boxed />
+            <Partner name="LEGALIS AFRICA" sub="Cabinet digital juridique, fiscal et comptable" boxed />
           </div>
         </div>
       </section>

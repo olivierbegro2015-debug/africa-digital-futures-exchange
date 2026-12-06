@@ -3,6 +3,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Check, RefreshCw } from "lucide-react";
 import { findCountry, goLive } from "@/lib/countries";
 import { countryCopy } from "@/lib/country-copy";
+import { useUiLang } from "@/lib/ui-lang";
 import { heroFor } from "@/lib/heroes";
 import { services } from "@/lib/services";
 import { getSankofaCountry } from "@/lib/sankofa.functions";
@@ -43,11 +44,12 @@ export const Route = createFileRoute("/pays/$code")({
 function CountryHome() {
   const { country: c } = Route.useLoaderData();
   const { data: sk } = useSuspenseQuery(sankofaCountry(c.code));
-  const t = countryCopy(c);
+  const lang = useUiLang();
+  const t = countryCopy(c, lang);
   const hero = heroFor(c.code);
   return (
     <>
-      <section className="relative overflow-hidden bg-ink text-ink-foreground" dir={c.ui === "ar" ? "rtl" : "ltr"}>
+      <section className="relative overflow-hidden bg-ink text-ink-foreground" dir={lang === "ar" ? "rtl" : "ltr"}>
         {hero ? <img src={hero} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover opacity-45" /> : null}
         <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/20" />
         <div className="relative mx-auto max-w-7xl px-6 py-24 md:py-32">

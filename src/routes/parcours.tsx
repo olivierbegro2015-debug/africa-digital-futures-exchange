@@ -27,7 +27,7 @@ const steps = [
   "Référence de dépôt et instruction",
   "Compléments, décision et réception officielle",
   "Vérification, classement et restitution",
-  "Activation optionnelle de FISCALIS 360",
+  "Activation optionnelle des services SANKOFA ONE",
 ];
 
 const phases = [

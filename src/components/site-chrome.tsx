@@ -4,6 +4,7 @@ import { findCountry } from "@/lib/countries";
 import { useSession } from "@/hooks/use-session";
 import { useIsStaff } from "@/hooks/use-is-staff";
 import { CountrySwitcher } from "@/components/country-switcher";
+import { LangSwitcher } from "@/components/lang-switcher";
 
 const nav = [
   { to: "/services", label: "Services" },
@@ -23,8 +24,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-30 border-b border-border bg-background">
       <div className="hidden bg-hero text-ink-foreground md:block">
         <div className="mx-auto flex max-w-7xl justify-between px-6 py-1.5 text-xs opacity-80">
-          <span>LEGALIS AFRICA · Cabinet juridique, fiscal et comptable</span>
-          <span>Écosystème SANKOFA ONE · FISCALIS 360</span>
+          <span>LEGALIS AFRICA · Cabinet digital juridique, fiscal et comptable</span>
+          <span>Plateforme partenaire SANKOFA ONE · Guichet numérique de l’entrepreneur africain</span>
         </div>
       </div>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
@@ -44,6 +45,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex shrink-0 gap-2">
+          <LangSwitcher />
           <CountrySwitcher current={country?.code} />
           {session ? (
             <>
@@ -115,7 +117,7 @@ export function SiteFooter() {
           </p>
         </section>
       </div>
-      <p className="border-t border-accent/40 px-6 py-4 text-center text-sm">LEGALIS AFRICA · Écosystème SANKOFA ONE · FISCALIS 360 · © {new Date().getFullYear()}</p>
+      <p className="border-t border-accent/40 px-6 py-4 text-center text-sm">LEGALIS AFRICA · SANKOFA ONE · © {new Date().getFullYear()}</p>
     </footer>
   );
 }

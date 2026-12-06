@@ -38,7 +38,7 @@ function Tarifs() {
         ))}
       </section>
       <section className="mx-auto max-w-7xl px-6 pt-10">
-        <p className="text-sm text-muted-foreground">Les offres post-immatriculation SANKOFA ONE et FISCALIS 360 restent optionnelles : aucun abonnement imposé, et la remise d’un original dû n’en dépend jamais.</p>
+        <p className="text-sm text-muted-foreground">Les offres post-immatriculation SANKOFA ONE restent optionnelles : aucun abonnement imposé, et la remise d’un original dû n’en dépend jamais.</p>
         <Link to="/diagnostic" className="mt-6 inline-block rounded-md bg-primary px-6 py-3 font-medium text-primary-foreground">Commencer par le diagnostic</Link>
       </section>
     </>

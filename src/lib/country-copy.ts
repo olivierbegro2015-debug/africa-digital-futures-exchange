@@ -9,4 +9,4 @@ const copy: Record<UiLang, { kicker: (c: Country) => string; title: (c: Country)
   ar: { kicker: (c) => `${c.name} · ${c.authority}`, title: (c) => `رقمكم الضريبي ${c.taxId}، يُعدّ ويُتابَع حتى استلام الأصل.`, lead: (c) => `${c.procedure}: تشخيص، وثائق، استمارات، إيداع عبر القنوات المرخّصة وتسليم الوثائق الصادرة.`, cta: "ابدأ التشخيص", second: "خدماتنا" },
 };
 
-export const countryCopy = (c: Country) => copy[c.ui];
+export const countryCopy = (c: Country, lang: UiLang = c.ui) => copy[lang];
