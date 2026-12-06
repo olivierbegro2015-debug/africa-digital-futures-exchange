@@ -55,6 +55,11 @@ function Dossier() {
     }
   };
 
+  const approve = useMutation({
+    mutationFn: async () => { const { error } = await supabase.rpc("client_approve_case", { _case_id: id }); if (error) throw error; },
+    onSuccess: () => { setErr(null); qc.invalidateQueries({ queryKey: ["case", id] }); qc.invalidateQueries({ queryKey: ["cases"] }); },
+    onError: () => setErr("Votre accord n’a pas pu être enregistré. Réessayez."),
+  });
   const c = caseQ.data;
   if (caseQ.isPending) return <p className="mx-auto max-w-7xl px-6 py-12 text-muted-foreground">Chargement…</p>;
   if (!c) return <div className="mx-auto max-w-7xl px-6 py-12"><p>Dossier introuvable.</p><Link to="/espace" className="underline">Mes dossiers</Link></div>;
@@ -78,6 +83,14 @@ function Dossier() {
           ))}
         </ol>
       </div>
+
+      {c.status === "AWAITING_CLIENT_APPROVAL" ? (
+        <div className="mt-6 rounded-lg border border-accent bg-accent/10 p-6">
+          <p className="font-semibold text-primary">Votre accord est nécessaire</p>
+          <p className="mt-1 text-sm text-muted-foreground">Notre équipe a contrôlé votre dossier. Donnez votre accord pour que nous le déposions auprès de la {country?.authority}.</p>
+          <button onClick={() => approve.mutate()} disabled={approve.isPending} className="mt-4 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground disabled:opacity-50">Je donne mon accord</button>
+        </div>
+      ) : null}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <div className="rounded-lg border border-border bg-card p-6">

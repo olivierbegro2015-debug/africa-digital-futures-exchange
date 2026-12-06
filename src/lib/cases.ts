@@ -52,3 +52,12 @@ export function countryStatusLabel(s: string, c?: StepCountry) {
 }
 
 export const validationLabel = (s: string) => ({ DRAFT: "À vérifier", SUBMITTED: "Soumis", VALIDATED: "Validé" } as Record<string, string>)[s] ?? s;
+
+// A case waiting on the team for more than SLA_DAYS without any change is flagged as late.
+export const SLA_DAYS = 5;
+const waitingOnClient = ["DOCUMENTS_PENDING", "DATA_REQUIRED", "AWAITING_CLIENT_APPROVAL"];
+const finalStates = ["DELIVERED"];
+export function isLate(status: string, updatedAt: string, now = Date.now()) {
+  if (waitingOnClient.includes(status) || finalStates.includes(status)) return false;
+  return now - new Date(updatedAt).getTime() > SLA_DAYS * 86_400_000;
+}

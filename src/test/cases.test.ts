@@ -22,3 +22,11 @@ describe("country step wording", () => {
     expect(countryStatusLabel("OFFICIALLY_APPROVED", bj)).toContain("IFU");
   });
 });
+
+import { isLate } from "@/lib/cases";
+describe("late cases", () => {
+  const now = new Date("2026-12-10T00:00:00Z").getTime();
+  it("flags team-side cases idle more than 5 days", () => expect(isLate("IN_REVIEW", "2026-12-04T00:00:00Z", now)).toBe(true));
+  it("not late within 5 days", () => expect(isLate("IN_REVIEW", "2026-12-06T00:00:00Z", now)).toBe(false));
+  it("never late while waiting on the client", () => expect(isLate("DOCUMENTS_PENDING", "2026-11-01T00:00:00Z", now)).toBe(false));
+});

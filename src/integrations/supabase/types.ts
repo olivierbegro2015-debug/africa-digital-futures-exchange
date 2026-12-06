@@ -94,6 +94,7 @@ export type Database = {
       }
       cases: {
         Row: {
+          assigned_to: string | null
           company_name: string | null
           country_code: string
           created_at: string
@@ -107,6 +108,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          assigned_to?: string | null
           company_name?: string | null
           country_code: string
           created_at?: string
@@ -119,6 +121,7 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          assigned_to?: string | null
           company_name?: string | null
           country_code?: string
           created_at?: string
@@ -276,6 +279,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      client_approve_case: { Args: { _case_id: string }; Returns: undefined }
       country_is_validated: { Args: { _code: string }; Returns: boolean }
       has_role: {
         Args: {
@@ -285,6 +289,7 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      staff_claim_case: { Args: { _case_id: string }; Returns: undefined }
       staff_review_document: {
         Args: { _decision: string; _doc_id: string; _note: string }
         Returns: undefined

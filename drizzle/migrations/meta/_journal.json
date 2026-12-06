@@ -50,6 +50,13 @@
       "when": 1796598180800,
       "tag": "0006_country_validation_checklist_min",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796598318838,
+      "tag": "0007_automation_assign_approve",
+      "breakpoints": true
     }
   ]
 }
