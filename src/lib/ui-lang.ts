@@ -2,8 +2,7 @@ import { useLocation } from "@tanstack/react-router";
 import { useSyncExternalStore } from "react";
 import { findCountry, type UiLang } from "./countries";
 
-// Interface language: the visitor's explicit choice wins; otherwise a country page opens in that
-// country's first official language (like SANKOFA ONE) and every other page in French.
+// Manual language choices remain available; selecting a country resets to its official UI language.
 export const UI_LANGS: { code: UiLang; label: string }[] = [
   { code: "fr", label: "Français" }, { code: "en", label: "English" }, { code: "pt", label: "Português" },
   { code: "es", label: "Español" }, { code: "ar", label: "العربية" },
@@ -16,6 +15,10 @@ const read = (): UiLang | null => {
   return UI_LANGS.some((l) => l.code === v) ? (v as UiLang) : null;
 };
 export function setUiLang(l: UiLang) { window.localStorage.setItem(KEY, l); listeners.forEach((f) => f()); }
+export function selectCountryLanguage(code: string): void {
+  const country = findCountry(code);
+  if (country) setUiLang(country.ui);
+}
 const subscribe = (f: () => void) => { listeners.add(f); return () => listeners.delete(f); };
 
 export function resolveLang(chosen: UiLang | null, pathname: string): UiLang {

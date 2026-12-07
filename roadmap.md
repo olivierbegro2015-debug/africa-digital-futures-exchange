@@ -23,6 +23,10 @@
 - [x] Tableau E-DFE retiré de l’accueil
 
 - [x] Accueil DGI CI + 29 autres accueils pays : palettes inspirées des sites fiscaux vérifiés (sans emblèmes officiels).
-- [ ] Couleurs des 24 autres administrations — attend une source fiscale accessible permettant de vérifier leur identité ; sites en erreur/bloqués ou ministère général écartés.
+- [ ] Couleurs des 24 autres administrations — attend des chartes officielles publiées ou une confirmation documentée des administrations ; les sites accessibles ne suffisent pas à valider les codes couleur.
+- [x] Revérifier les 24 pays ; aucune nouvelle palette appliquée sans charte graphique validable (constats dans `docs/tax-branding-review.md`).
+- [x] Sélecteur pays : drapeaux en images pour les 54 pays.
 
 - [x] Photo sous l’accueil : homme souriant tenant son document fiscal, déjà présente et conservée sur tous les accueils.
+
+- [x] Sélection pays : appliquer automatiquement sa langue officielle, même après un choix manuel précédent.

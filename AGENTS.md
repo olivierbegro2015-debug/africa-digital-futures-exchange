@@ -31,6 +31,7 @@ use the editor.
 
 ## Project rules
 - Public authority-inspired themes are scoped to home routes through `src/lib/tax-branding.ts` and semantic CSS tokens; record verified source URLs/dates there, never guess a missing authority palette or imply official affiliation.
+- Country selector flags use CDN-backed SVG pointers resolved by `src/lib/flags.ts` instead of emoji so they display consistently across devices.
 - Diagnostic orientation logic lives in `src/lib/diagnostic.ts` with tests in `src/test/diagnostic.test.ts`; keep it pure so rules stay testable.
 - Country packs are data in `src/lib/countries.ts`; never hard-code one country's rules in components (spec requires per-country packs).
 - Shared header/footer live in `src/components/site-chrome.tsx`, rendered once in `__root.tsx`.
@@ -40,7 +41,7 @@ use the editor.
 - Client accounts: pages under `src/routes/_authenticated/` (ssr:false gate); data read/written from the browser with RLS. Case status moves only via DB triggers (owners cannot update `cases`), keeping automation server-side.
 - Case documents live in private bucket `case-documents` under `<user_id>/<case_id>/`.
 - Staff back-office at `/back-office` (roles in `user_roles`, `is_staff()`); staff change status/review docs only via `staff_set_case_status` / `staff_review_document` RPCs, whose transition map is mirrored in `src/lib/cases.ts` — keep both in sync. Country-specific step wording: `countryStatusLabel` in `src/lib/cases.ts` (from country packs). Doc review auto-moves case status via trigger `advance_case_on_review`. Country rule validation: `country_validations` + `staff_save_country_validation`/`admin_decide_country_validation`; trigger blocks SUBMITTED+ for non-validated countries. Cases auto-assign to least-loaded staff (trigger `auto_assign_case`); client approval via `client_approve_case`; late-case rule `isLate` in cases.ts. Team management (admins only) uses `admin_*` RPCs + `team_invites`; invites are granted by the auth.users insert trigger.
-- UI languages (fr default, en/pt/es/ar): `src/lib/ui-lang.ts` picks the language (visitor choice, else country's official language on /pays/*); `src/lib/dom-translate.ts` swaps French text using `src/lib/i18n/ui.*.json`. After adding French UI text, run `bun scripts/i18n-extract.ts` to translate new strings. Mark user data with translate="no".
+- UI languages (fr default, en/pt/es/ar): `src/lib/ui-lang.ts` picks the language; country selector calls `selectCountryLanguage` to replace any prior manual choice, keeping navigation aligned with the selected country's supported official language. `src/lib/dom-translate.ts` swaps French text using `src/lib/i18n/ui.*.json`. After adding French UI text, run `bun scripts/i18n-extract.ts` to translate new strings. Mark user data with translate="no".
 - Required documents per country/legal form: `src/lib/requirements.ts`; tax deadlines: `src/lib/tax-calendar.ts` (pure, tested in src/test/country-tools.test.ts).
 - AI document reading: `analyzeDocument` in `src/lib/doc-ai.functions.ts` stores a proposal in `case_documents.ai_check`; it never accepts/rejects (staff decide).
 - Client e-signature: in-app pad (`src/components/signature-pad.tsx`) → `case_signatures` + PNG in case-documents; `client_approve_case` refuses without a signature.
