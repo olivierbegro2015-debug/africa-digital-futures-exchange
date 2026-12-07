@@ -4,6 +4,7 @@ import { Download, FileDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { entityType, fieldLabels, fieldsOf, formsFor, type FieldKey } from "@/lib/official-forms";
 import { fillOfficialForm } from "@/lib/form-fill";
+import { Button } from "@/components/ui/button";
 
 type Props = { caseId: string; countryCode: string; legalForm: string | null; companyName: string | null; authority?: string };
 
@@ -58,6 +59,7 @@ export function OfficialFormsPanel({ caseId, countryCode, legalForm, companyName
     <div className="mt-6 rounded-lg border border-border bg-card p-6">
       <p className="font-semibold text-primary">{fillable ? "Formulaires officiels — remplissage automatique" : "Formulaires officiels"}</p>
       {fillable ? <p className="mt-1 text-sm text-muted-foreground">Renseignez ces informations une fois : elles sont reportées sur l’imprimé officiel de {authority ?? "l’administration"}. Vérifiez le document avant signature et dépôt.</p> : null}
+      {fillable?.note ? <p className="mt-3 text-sm text-muted-foreground">{fillable.note}</p> : null}
       {fillable ? (
         <>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -68,8 +70,8 @@ export function OfficialFormsPanel({ caseId, countryCode, legalForm, companyName
             ))}
           </div>
           <div className="mt-5 flex flex-wrap gap-3">
-            <button onClick={() => save.mutate()} disabled={save.isPending} className="rounded-md border border-primary px-4 py-2.5 text-sm font-semibold text-primary">Enregistrer</button>
-            <button onClick={download} className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground"><FileDown className="h-4 w-4" />Télécharger « {fillable.title} » pré-rempli</button>
+            <Button onClick={() => save.mutate()} disabled={save.isPending} variant="outline">Enregistrer</Button>
+            <Button onClick={download} disabled={save.isPending || q.isPending || q.isError} className="h-auto whitespace-normal bg-accent py-2.5 text-accent-foreground"><FileDown className="h-4 w-4 shrink-0" />Télécharger « {fillable.title} » pré-rempli</Button>
           </div>
           {msg ? <p className="mt-3 text-sm text-muted-foreground">{msg}</p> : null}
         </>

@@ -4,7 +4,9 @@ import type { FieldKey, OfficialForm } from "./official-forms";
 export async function fillOfficialForm(form: OfficialForm, values: Partial<Record<FieldKey, string>>): Promise<Blob> {
   if (!form.fill) throw new Error("not fillable");
   const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
-  const bytes = await (await fetch(form.fill.url)).arrayBuffer();
+   const response = await fetch(form.fill.url);
+   if (!response.ok) throw new Error("official form unavailable");
+   const bytes = await response.arrayBuffer();
   const doc = await PDFDocument.load(bytes);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const pages = doc.getPages();
@@ -14,9 +16,11 @@ export async function fillOfficialForm(form: OfficialForm, values: Partial<Recor
     // Standard fonts only cover WinAnsi: drop characters they cannot draw.
     let text = raw.replace(/[’‘]/g, "'").replace(/[^\x20-\x7E\u00A0-\u00FF]/g, "");
     if (spot.boxes) {
-      const chars = [...raw.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7E]/g, "")].slice(0, spot.boxes.length);
+      const boxes = spot.boxes;
+      const chars = [...raw.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7E]/g, "")].slice(0, boxes.length);
       chars.forEach((ch, i) => {
-        if (ch !== " ") pages[spot.page]?.drawText(ch, { x: spot.boxes![i]! - font.widthOfTextAtSize(ch, 8) / 2, y: spot.y, size: 8, font, color: rgb(0.05, 0.12, 0.35) });
+        const x = boxes[i];
+        if (ch !== " " && x !== undefined) pages[spot.page]?.drawText(ch, { x: x - font.widthOfTextAtSize(ch, 8) / 2, y: spot.y, size: 8, font, color: rgb(0.05, 0.12, 0.35) });
       });
       continue;
     }

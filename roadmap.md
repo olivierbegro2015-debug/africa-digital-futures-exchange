@@ -13,3 +13,4 @@
 - [x] Accueil + pages pays : photo document fiscal
 - [x] Formulaires officiels CI (DGI) + remplissage auto
 - [ ] Formulaires des autres pays : CM rempli auto ; SN BJ TG ML BF NE MA en liens officiels ; reste à trouver
+- [ ] Ajouter d’autres formulaires officiels avec source vérifiée et contrôler le PDF pré-rempli.

@@ -3,11 +3,14 @@
 import pm from "@/assets/forms/ci-dfe-pm.pdf.asset.json";
 import pp from "@/assets/forms/ci-dfe-pp.pdf.asset.json";
 import cmPm from "@/assets/forms/cm-id04-pm.pdf.asset.json";
+import scPm from "@/assets/forms/sc-company.pdf.asset.json";
+import scPp from "@/assets/forms/sc-individual.pdf.asset.json";
 
 export type FieldKey =
   | "raisonSociale" | "sigle" | "formeJuridique" | "adressePostale" | "telephone" | "email" | "rccm" | "rccmDate" | "rccmPar"
   | "ville" | "commune" | "quartier" | "rue" | "lot" | "ilot" | "activite" | "dirigeant" | "dirigeantQualite"
-  | "nomPrenoms" | "dateNaissance" | "lieuNaissance" | "nationalite" | "pieceIdentite";
+  | "nomPrenoms" | "dateNaissance" | "lieuNaissance" | "nationalite" | "pieceIdentite"
+  | "nom" | "prenoms" | "ile" | "district" | "registreEntreprise" | "dateConstitution";
 
 export const fieldLabels: Record<FieldKey, string> = {
   raisonSociale: "Raison sociale / nom commercial", sigle: "Sigle", formeJuridique: "Forme juridique", adressePostale: "Adresse postale (BP)",
@@ -15,11 +18,12 @@ export const fieldLabels: Record<FieldKey, string> = {
   ville: "Ville", commune: "Commune", quartier: "Quartier", rue: "Rue", lot: "Lot n°", ilot: "Îlot", activite: "Activité principale",
   dirigeant: "Dirigeant (nom et prénoms)", dirigeantQualite: "Qualité du dirigeant", nomPrenoms: "Nom et prénoms de l’exploitant",
   dateNaissance: "Date de naissance", lieuNaissance: "Lieu de naissance", nationalite: "Nationalité", pieceIdentite: "N° de pièce d’identité",
+  nom: "Nom de famille", prenoms: "Prénoms", ile: "Île", district: "District", registreEntreprise: "N° d’enregistrement de l’entreprise", dateConstitution: "Date de constitution (JJ/MM/AAAA)",
 };
 
 // boxes: centre x of each letter box, for forms filled "one capital letter per box".
 type Spot = { page: number; x: number; y: number; w: number; boxes?: number[] };
-export type OfficialForm = { id: string; title: string; source: string; fill?: { url: string; fields: Partial<Record<FieldKey, Spot>> }; for?: "PM" | "PP" };
+export type OfficialForm = { id: string; title: string; source: string; note?: string; verification?: { checkedOn: string; revision: string }; fill?: { url: string; fields: Partial<Record<FieldKey, Spot>> }; for?: "PM" | "PP" };
 
 const DGI = "https://www.dgi.gouv.ci/assets/documents/imprimes/";
 
@@ -102,6 +106,40 @@ officialForms["ma"] = { portal: "https://www.tax.gov.ma/wps/portal/DGI/Vos-impot
 ] };
 
 export function formsFor(code: string) { return officialForms[code]; }
+
+// SRC download catalogue checked on 2026-12-07. Coordinates verified on its linked PDFs.
+// Leave signature, official TIN, tax elections and conditional annexes untouched.
+officialForms["sc"] = {
+  portal: "https://src.gov.sc/download/",
+  forms: [
+    { id: "src-rc23-company", for: "PM", title: "Immatriculation fiscale des sociétés — SRC-RC23", source: "https://src.gov.sc/wp-content/uploads/2023/06/Company-Registration-Form-General.pdf",
+      note: "Le formulaire doit être complété en anglais. Le pré-remplissage couvre les informations de base : complétez les autres rubriques obligatoires, les annexes applicables et la signature avant dépôt. Un seul TIN par entité : n’en demandez pas un nouveau si vous en possédez déjà un.",
+      verification: { checkedOn: "2026-12-07", revision: "14/03/2023" },
+      fill: { url: scPm.url, fields: {
+        raisonSociale: { page: 0, x: 142, y: 461, w: 242 }, sigle: { page: 0, x: 422, y: 461, w: 158 },
+        registreEntreprise: { page: 0, x: 208, y: 436, w: 102 }, dateConstitution: { page: 0, x: 146, y: 407, w: 143 },
+        email: { page: 0, x: 124, y: 385, w: 165 }, telephone: { page: 0, x: 452, y: 386, w: 128 },
+        activite: { page: 0, x: 423, y: 341, w: 158 },
+        rue: { page: 1, x: 109, y: 729, w: 200 }, quartier: { page: 1, x: 109, y: 705, w: 200 },
+        district: { page: 1, x: 389, y: 705, w: 191 }, ile: { page: 1, x: 109, y: 681, w: 152 },
+        ville: { page: 1, x: 109, y: 578, w: 152 }, adressePostale: { page: 1, x: 109, y: 553, w: 152 },
+      } } },
+    { id: "src-rc23-individual", for: "PP", title: "Immatriculation fiscale des entrepreneurs individuels — SRC-RC23", source: "https://src.gov.sc/wp-content/uploads/2023/06/Individual-Registration-Form-General.pdf",
+      note: "Le formulaire doit être complété en anglais. Le pré-remplissage couvre les informations de base : complétez les autres rubriques obligatoires, les annexes applicables et la signature avant dépôt. Un seul TIN par personne : n’en demandez pas un nouveau si vous en possédez déjà un.",
+      verification: { checkedOn: "2026-12-07", revision: "31/05/2023" },
+      fill: { url: scPp.url, fields: {
+        nom: { page: 0, x: 86, y: 442, w: 180 }, prenoms: { page: 0, x: 329, y: 442, w: 251 },
+        dateNaissance: { page: 0, x: 123, y: 392, w: 75 }, nationalite: { page: 0, x: 102, y: 330, w: 107 },
+        pieceIdentite: { page: 0, x: 299, y: 309, w: 79 }, email: { page: 0, x: 123, y: 370, w: 165 },
+        telephone: { page: 0, x: 452, y: 371, w: 128 }, rue: { page: 0, x: 109, y: 248, w: 199 },
+        quartier: { page: 0, x: 109, y: 223, w: 199 }, district: { page: 0, x: 389, y: 223, w: 191 },
+        ile: { page: 0, x: 109, y: 200, w: 152 }, ville: { page: 0, x: 109, y: 98, w: 152 },
+        adressePostale: { page: 0, x: 109, y: 74, w: 152 },
+        raisonSociale: { page: 1, x: 142, y: 740, w: 204 }, registreEntreprise: { page: 1, x: 261, y: 718, w: 79 },
+        activite: { page: 1, x: 326, y: 674, w: 87 },
+      } } },
+  ],
+};
 
 /** Which DFE variant applies: individual entrepreneurs use the "personnes physiques" form. */
 export function entityType(legalForm: string | null | undefined): "PM" | "PP" {

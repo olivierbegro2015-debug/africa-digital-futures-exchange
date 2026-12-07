@@ -48,3 +48,4 @@ use the editor.
 - Fiscal passport: `fiscal_passports` tokens; public `/passeport/$token` reads via `getPassport` (admin client, summary only, never files).
 - DJELI assistant: `src/components/djeli.tsx` in __root, `askDjeli` server fn (signed-in only); proposes, never decides.
 - Official tax forms: catalog + field coordinates in `src/lib/official-forms.ts` (blank PDFs as CDN assets), filled in the browser by `src/lib/form-fill.ts` with pdf-lib; client values in `case_form_data`. Never invent a form: only real authority PDFs.
+- New official form packs record source verification dates and PDF revisions, with applicability notes where required; this keeps the published blank and its pre-fill scope traceable without claiming official acceptance.
