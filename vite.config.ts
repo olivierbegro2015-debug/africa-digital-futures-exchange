@@ -10,12 +10,40 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { loadEnv } from "vite";
 import path from "node:path";
+import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
   plugins: [{ name: "server-env", config: (_config, { mode }) => {
     // The shared config keeps its VITE_ injection; secrets remain server-only.
     Object.assign(process.env, loadEnv(mode, process.cwd(), ""));
-  } }],
+  } }, VitePWA({
+    strategies: "generateSW",
+    filename: "sw.js",
+    outDir: "dist/client",
+    registerType: "autoUpdate",
+    injectRegister: null,
+    devOptions: { enabled: false },
+    manifest: false,
+    includeAssets: ["favicon.ico", "icons/*.png", "manifest.webmanifest", "tutorials/*.vtt"],
+    workbox: {
+      navigateFallback: null,
+      globPatterns: ["**/*.{js,css,png,ico,webmanifest,vtt}"],
+      maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+      cleanupOutdatedCaches: true,
+      runtimeCaching: [
+        {
+          urlPattern: ({ url, request }) => request.mode === "navigate" && url.origin === self.location.origin && url.search === "" && /^(?:\/|\/(?:tarifs|tutoriels|parcours|services|pays)\/?|\/pays\/[a-z]{2})$/.test(url.pathname),
+          handler: "NetworkFirst",
+          options: { networkTimeoutSeconds: 3, cacheableResponse: { statuses: [200] } },
+        },
+        {
+          urlPattern: ({ url }) => url.origin === self.location.origin && /^\/assets\/.+[-.][a-zA-Z0-9_-]{8,}\.(?:js|css|png)$/.test(url.pathname),
+          handler: "CacheFirst",
+          options: { cacheName: "edfe-hashed-assets", cacheableResponse: { statuses: [200] } },
+        },
+      ],
+    },
+  })],
   vite: { resolve: { alias: [
     { find: "entities/lib/decode.js", replacement: path.resolve(process.cwd(), "node_modules/entities/lib/decode.js") },
     { find: "entities/lib/encode.js", replacement: path.resolve(process.cwd(), "node_modules/entities/lib/encode.js") },

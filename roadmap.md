@@ -13,7 +13,7 @@
 - [ ] Synchro SANKOFA ONE — attend la clé d’accès
 - [x] V3.0 : DJELI, modifications fiscales, coffre-fort + passeport, plusieurs entreprises
 - [ ] V3.0 : autres modules (WhatsApp, Government Connect, KYB, partenaires, API B2B, abonnements…) — à prioriser avec le client
-- [ ] Tarifs V3.0 et abonnements sur la page Tarifs — à confirmer par le client
+- [ ] Nouvelle grille du fichier du 7 décembre : actualiser Tarifs (actes, abonnements, packs, partenaires, API et institutions), conserver les montants et vérifier mobile/ordinateur ; activation et paiement non inclus.
 - [x] Accueil + pages pays : photo document fiscal
 - [x] Formulaires officiels CI (DGI) + remplissage auto
 - [ ] Formulaires des autres pays : CM, SC, BW et MU (personnes physiques uniquement) remplis auto ; SN BJ TG ML BF NE MA en liens officiels ; extension restante bloquée jusqu’à obtention de PDF officiels accessibles et vérifiables (Namibie : téléchargements refusés, HTTP 403 ; Lesotho : le lien « Business Taxpayer Registration Form » du site RSL renvoie une déclaration d’impôt, et le formulaire individuel exclut les entrepreneurs ; Malawi : seul un formulaire de mise à jour KYC est publié ; Eswatini : immatriculation en ligne, le seul PDF trouvé est une demande d’accès e-Tax hébergée hors du site officiel).
@@ -36,3 +36,11 @@
 - [x] Sélection pays : appliquer automatiquement sa langue officielle, même après un choix manuel précédent.
 - [x] Pays multilingues : choix explicite parmi les langues disponibles, correction du repli de Madagascar ; 32 tests réussis et sélection vérifiée sur mobile/ordinateur.
 - [x] Préciser les automatisations actives et les limites : contrôle humain, preuve officielle, configurations de paiement/e-mails/SANKOFA encore attendues.
+
+- [ ] Retirer la mention Edit with Lovable via le réglage de publication.
+- [ ] Accès mobile installable et consultation hors connexion des pages publiques, sans mettre en cache les dossiers privés.
+- [ ] Google Play + App Store — souhait confirmé ; publication bloquée par la nécessité d’un projet mobile distinct, des comptes éditeur et de la validation des stores (ce projet reste une application web).
+- [ ] Accès WhatsApp — conserver le lien Business existant et faciliter le partage sans automatisation non demandée.
+- [ ] USSD — aucun contrat opérateur selon le propriétaire ; attend un prestataire, un code attribué et un accès technique, aucune session téléphonique simulée.
+
+- [ ] CI : vérifier l’exigence de plan cadastral/de localisation pour la DFE, puis préparer la localisation par carte et pièces sans fabriquer de document cadastral officiel.

@@ -1,93 +1,124 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { ArrowRight, Check, ChevronDown, MessageCircle } from "lucide-react";
 import { PageIntro } from "@/components/site-chrome";
+import { Button } from "@/components/ui/button";
+import { actGroups, subscriptionPlans, packs, partnerPlans, whiteLabelPlan, apiServices, apiPlans, institutionPlans, formatFcfa } from "@/lib/pricing";
 
 export const Route = createFileRoute("/tarifs")({
-  head: () => ({
-    meta: [
-      { title: "Tarifs et offres — E-DFE" },
-      { name: "description", content: "Diagnostic gratuit, prestation de préparation et de suivi, offres partenaires et entreprises. Frais officiels toujours séparés." },
-      { property: "og:title", content: "Tarifs et offres — E-DFE" },
-      { property: "og:description", content: "Nos prestations, toujours séparées des frais administratifs officiels." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => ({ meta: [
+    { title: "Tarifs E-DFE — Actes, abonnements et partenaires | LEGALIS AFRICA" },
+    { name: "description", content: "Grille proposée E-DFE en FCFA : diagnostic gratuit, préparation numérique dès 2 000 FCFA et abonnements dès 500 FCFA par mois. Frais officiels séparés." },
+    { property: "og:title", content: "Tarifs E-DFE — LEGALIS AFRICA" },
+    { property: "og:description", content: "Prestations à l’acte, abonnements, packs et offres professionnelles : montants proposés, hors frais officiels." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: Tarifs,
 });
 
-const offers = [
-  { name: "Diagnostic", price: "Gratuit", text: "Orientation vers la bonne démarche, y compris vers le canal officiel quand c’est le plus simple." },
-  { name: "Préparation & suivi", price: "Prix par dossier", text: "Collecte, contrôle des pièces, formulaires, précontrôle humain, dépôt assisté, suivi et remise de l’original." },
-  { name: "Dossier complexe", price: "Sur devis", text: "Entreprise étrangère, régularisation, historique ambigu : périmètre et exclusions écrits." },
-  { name: "Partenaires & API", price: "Sur contrat", text: "Guichet partenaire, portefeuille de dossiers, intégration ou marque blanche." },
-];
-
-const services = [
-  { name: "Diagnostic", price: "Gratuit" },
-  { name: "Profil fiscal numérique", price: "Gratuit" },
-  { name: "Passeport fiscal basique", price: "Gratuit" },
-  { name: "Immatriculation simple", price: "10 000 FCFA" },
-  { name: "Immatriculation complexe", price: "25 000 FCFA" },
-  { name: "Modification simple", price: "10 000 FCFA" },
-  { name: "Modification complexe", price: "25 000 FCFA" },
-  { name: "Attestation", price: "Dès 5 000 FCFA" },
-  { name: "Cessation", price: "Dès 25 000 FCFA" },
-  { name: "Pack informel", price: "Dès 5 000 FCFA" },
-  { name: "Consultation", price: "Dès 15 000 FCFA" },
-];
-
-const plans = [
-  { name: "FREE", price: "0 FCFA", unit: "/ mois" },
-  { name: "ESSENTIAL", price: "2 500 FCFA", unit: "/ mois" },
-  { name: "BUSINESS", price: "10 000 FCFA", unit: "/ mois" },
-  { name: "PARTNER", price: "Dès 50 000 FCFA", unit: "/ mois" },
-  { name: "ENTERPRISE / GOVERNMENT", price: "Sur devis", unit: "" },
-];
+function PriceRows({ rows }: { rows: { name: string; price: number }[] }) {
+  return <dl className="mt-4 divide-y divide-border">{rows.map((row) => <div key={row.name} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 py-3 text-sm sm:text-base">
+    <dt className="min-w-0">{row.name}</dt><dd className="whitespace-nowrap font-semibold text-primary" translate="no">{row.price === 0 ? "0 FCFA" : formatFcfa(row.price)}</dd>
+  </div>)}</dl>;
+}
 
 function Tarifs() {
-  return (
-    <>
-      <PageIntro eyebrow="Tarifs" title="Nos prestations, jamais mélangées aux frais officiels.">
-        Taxes applicables et frais administratifs sont affichés à part, selon les informations officielles vérifiées.
-      </PageIntro>
-      <section className="mx-auto grid max-w-7xl gap-4 px-6 pt-12 sm:grid-cols-2 lg:grid-cols-4">
-        {offers.map((o) => (
-          <div key={o.name} className="flex flex-col rounded-md border border-border bg-card p-6">
-            <h2 className="text-xl font-semibold">{o.name}</h2>
-            <p className="mt-2 font-display text-2xl text-primary">{o.price}</p>
-            <p className="mt-3 text-sm text-muted-foreground">{o.text}</p>
+  const [annual, setAnnual] = useState(false);
+  return <>
+    <PageIntro eyebrow="Tarifs E-DFE" title="Votre démarche, au juste prix.">Sans frais d’inscription ni abonnement obligatoire. Les honoraires privés sont toujours séparés des frais officiels.</PageIntro>
+
+    <section className="mx-auto max-w-7xl px-6 pt-8">
+      <div className="border-l-4 border-accent bg-secondary px-5 py-4 text-sm leading-relaxed">
+        <p className="font-semibold text-primary">Grille proposée · Côte d’Ivoire · FCFA</p>
+        <p className="mt-1 text-muted-foreground">Montants indicatifs. Disponibilité, périmètre, taxes applicables et conditions à confirmer avant engagement. Les capacités d’abonnement et intégrations ci-dessous sont proposées, pas activées par cette grille. Les tarifs des autres pays seront confirmés localement.</p>
+      </div>
+    </section>
+
+    <section className="mx-auto max-w-7xl px-6 py-12">
+      <h2 className="text-3xl font-semibold text-primary">Prestations à l’acte</h2>
+      <p className="mt-2 text-muted-foreground">Préparation numérique ou accompagnement privé, selon votre besoin. Aucun acte officiel n’est délivré par E-DFE.</p>
+      <div className="mt-6 divide-y divide-border border-y border-border">
+        {actGroups.map((group, index) => <details key={group.name} open={index === 0} className="group py-5">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-semibold text-primary">{group.name}<ChevronDown className="h-5 w-5 shrink-0 transition group-open:rotate-180" /></summary>
+          <PriceRows rows={group.items} />
+        </details>)}
+      </div>
+    </section>
+
+    <section className="border-y border-border bg-secondary">
+      <div className="mx-auto max-w-7xl px-6 py-12">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div><h2 className="text-3xl font-semibold text-primary">Abonnements proposés</h2><p className="mt-2 text-muted-foreground">À l’année : dix mensualités. Aucune obligation pour effectuer une démarche.</p></div>
+          <div role="group" aria-label="Périodicité des tarifs" className="flex gap-1 rounded-md border border-border bg-card p-1">
+            <Button size="sm" variant={annual ? "ghost" : "default"} aria-pressed={!annual} onClick={() => setAnnual(false)}>Mensuel</Button>
+            <Button size="sm" variant={annual ? "default" : "ghost"} aria-pressed={annual} onClick={() => setAnnual(true)}>Annuel</Button>
           </div>
-        ))}
-      </section>
-      <section className="mx-auto max-w-7xl px-6 pt-14">
-        <h2 className="text-2xl font-semibold">Prestations à l’acte</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Honoraires indicatifs LEGALIS AFRICA, hors frais administratifs officiels.</p>
-        <div className="mt-5 divide-y divide-border rounded-md border border-border bg-card">
-          {services.map((s) => (
-            <div key={s.name} className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 px-5 py-3">
-              <span className="min-w-0">{s.name}</span>
-              <span className="shrink-0 font-semibold text-primary">{s.price}</span>
-            </div>
-          ))}
         </div>
-      </section>
-      <section className="mx-auto max-w-7xl px-6 pt-14">
-        <h2 className="text-2xl font-semibold">Abonnements</h2>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {plans.map((p) => (
-            <div key={p.name} className="rounded-md border border-border bg-card p-5">
-              <h3 className="text-sm font-semibold tracking-wide">{p.name}</h3>
-              <p className="mt-2 font-display text-xl text-primary">{p.price}</p>
-              {p.unit ? <p className="text-sm text-muted-foreground">{p.unit.replace("/ ", "par ")}</p> : null}
-            </div>
-          ))}
+        <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          {subscriptionPlans.map((plan) => <article key={plan.name} aria-label={plan.name} className="flex min-w-0 flex-col rounded-md border border-border bg-card p-5">
+            <h3 className="text-base font-semibold text-primary" translate="no">{plan.name}</h3>
+            <p className="mt-2 min-h-10 text-sm text-muted-foreground">{plan.audience}</p>
+            <p className="mt-4 whitespace-nowrap font-display text-2xl font-semibold text-primary" translate="no">{formatFcfa(annual ? plan.annual : plan.monthly)}</p>
+            <p className="text-sm text-muted-foreground">{annual ? "par an" : "par mois"}</p>
+            <p className="mt-4 border-t border-border pt-4 text-xs font-semibold text-muted-foreground">Périmètre proposé</p>
+            <ul className="mt-3 space-y-3 text-sm">
+              <li><span>Coffre-fort :</span> <span translate="no">{plan.storage}</span></li>
+              {plan.features.map((feature) => <li key={feature} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>{feature}</span></li>)}
+              {plan.users ? <li><span translate="no">{plan.users}</span> utilisateurs</li> : null}
+              {plan.entities ? <li><span translate="no">{plan.entities}</span> entités juridiques</li> : null}
+              {plan.documents > 0 ? <li><span translate="no">{plan.documents}</span> demandes documentaires standard par an</li> : null}
+            </ul>
+            <p className="mt-auto pt-5 text-sm font-semibold text-primary"><span translate="no">{plan.discount} %</span> de réduction sur les prestations éligibles</p>
+          </article>)}
         </div>
-        <p className="mt-4 text-sm text-muted-foreground">Si l’accompagnement fiscal a déjà été réglé via SANKOFA ONE, il n’est pas facturé une seconde fois.</p>
-      </section>
-      <section className="mx-auto max-w-7xl px-6 pt-10">
-        <p className="text-sm text-muted-foreground">Les offres post-immatriculation SANKOFA ONE restent optionnelles : aucun abonnement imposé, et la remise d’un original dû n’en dépend jamais.</p>
-        <Link to="/diagnostic" className="mt-6 inline-block rounded-md bg-primary px-6 py-3 font-medium text-primary-foreground">Commencer par le diagnostic</Link>
-      </section>
-    </>
-  );
+        <p className="mt-5 text-sm text-muted-foreground">Demandes incluses : traitements numériques standardisés, hors interventions humaines complexes, déplacements et débours. Quotas IA et prestations éligibles à confirmer. Les services essentiels ne nécessitent pas de crédits IA obligatoires.</p>
+      </div>
+    </section>
+
+    <section className="mx-auto max-w-7xl px-6 py-12">
+      <h2 className="text-3xl font-semibold text-primary">Packs sans abonnement</h2>
+      <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{packs.map((pack) => <article key={pack.name} className="rounded-md border border-border p-5">
+        <h3 className="text-base font-semibold text-primary">{pack.name}</h3><p className="mt-3 font-display text-2xl font-semibold text-primary" translate="no">{formatFcfa(pack.price)}</p><p className="mt-3 text-sm text-muted-foreground">{pack.description}</p>
+      </article>)}</div>
+    </section>
+
+    <section className="border-y border-border bg-secondary">
+      <div className="mx-auto max-w-7xl px-6 py-12">
+        <h2 className="text-3xl font-semibold text-primary">Professionnels & partenaires</h2>
+        <p className="mt-2 text-muted-foreground">Offres proposées aux cabinets, centres de gestion et réseaux d’accompagnement. Mise en service sur contrat.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{partnerPlans.map((plan) => <article key={plan.name} className="min-w-0 rounded-md border border-border bg-card p-5">
+          <h3 className="text-lg font-semibold text-primary" translate="no">{plan.name}</h3>
+          <p className="mt-3 whitespace-nowrap font-display text-2xl font-semibold text-primary" translate="no">{formatFcfa(annual ? plan.annual : plan.monthly)}</p><p className="text-sm text-muted-foreground">{annual ? "par an" : "par mois"}</p>
+          <ul className="mt-5 space-y-2 border-t border-border pt-4 text-sm">
+            <li><span translate="no">{plan.companies}</span> entreprises gérées</li><li><span translate="no">{plan.users}</span> collaborateurs</li><li>Coffre-fort : <span translate="no">{plan.storage}</span></li>
+            <li>Traitement groupé : {plan.batch ? "Oui" : "Non"}</li><li>Reporting professionnel : {plan.report}</li><li>Accès API : {plan.api}</li><li><span translate="no">{plan.discount} %</span> de remise sur les prestations numériques</li>
+          </ul>
+        </article>)}</div>
+        <div className="mt-6 flex flex-wrap justify-between gap-4 border-t border-border pt-5"><div><h3 className="text-xl font-semibold text-primary">Marque blanche</h3><p className="mt-1 text-sm text-muted-foreground">Périmètre technique et capacités sur contrat.</p></div><div><p className="font-display text-2xl font-semibold text-primary" translate="no">{formatFcfa(annual ? whiteLabelPlan.annual : whiteLabelPlan.monthly)}</p><p className="text-sm text-muted-foreground">{annual ? "par an" : "par mois"}</p></div></div>
+      </div>
+    </section>
+
+    <section className="mx-auto max-w-7xl px-6 py-12">
+      <h2 className="text-3xl font-semibold text-primary">API commerciales</h2>
+      <p className="mt-2 text-muted-foreground">Tarification proposée, intégration sur contrat. Aucun accès aux données de l’administration sans habilitation.</p>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{apiPlans.map((plan) => <article key={plan.name} className="rounded-md border border-border p-5"><h3 className="text-lg font-semibold text-primary" translate="no">{plan.name}</h3><p className="mt-3 whitespace-nowrap font-display text-2xl font-semibold text-primary" translate="no">{formatFcfa(plan.monthly)}</p><p className="text-sm text-muted-foreground">par mois</p><p className="mt-4 text-sm">Crédits de consommation inclus : <span className="font-semibold" translate="no">{formatFcfa(plan.credits)}</span></p></article>)}</div>
+      <details className="group mt-7 border-y border-border py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-semibold text-primary">Tarifs unitaires API<ChevronDown className="h-5 w-5 shrink-0 transition group-open:rotate-180" /></summary><PriceRows rows={apiServices} /><p className="mt-4 text-sm text-muted-foreground">Consommation prépayée selon ces tarifs unitaires. L’extraction OCR est facturée par page.</p></details>
+    </section>
+
+    <section className="border-y border-border bg-secondary">
+      <div className="mx-auto max-w-7xl px-6 py-12">
+        <h2 className="text-3xl font-semibold text-primary">Programmes institutionnels</h2><p className="mt-2 text-muted-foreground">Licences proposées pour les programmes de formalisation. Aucun partenariat public n’est présumé.</p>
+        <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label="Tarifs institutionnels par volume">
+          <table className="w-full min-w-[560px] text-left text-sm"><thead className="border-b-2 border-border"><tr><th scope="col" className="px-3 py-4 font-semibold">Bénéficiaires</th><th scope="col" className="px-3 py-4 font-semibold">Par bénéficiaire</th><th scope="col" className="px-3 py-4 text-right font-semibold">Montant total</th></tr></thead><tbody className="divide-y divide-border">{institutionPlans.map((plan) => <tr key={plan.beneficiaries}><th scope="row" className="whitespace-nowrap px-3 py-4 font-medium" translate="no">{new Intl.NumberFormat("fr-FR").format(plan.beneficiaries)}</th><td className="whitespace-nowrap px-3 py-4" translate="no">{formatFcfa(plan.unitPrice)}</td><td className="whitespace-nowrap px-3 py-4 text-right font-semibold text-primary" translate="no">{formatFcfa(plan.total)}</td></tr>)}</tbody></table>
+        </div><p className="mt-5 text-sm text-muted-foreground">Parcours numérique standard : inscription, diagnostic, constitution du dossier, passeport fiscal et suivi documentaire. Accompagnement physique et opérations manuelles facturés séparément.</p>
+      </div>
+    </section>
+
+    <section className="mx-auto max-w-7xl px-6 py-12">
+      <h2 className="text-2xl font-semibold text-primary">Des frais transparents, sans doublon</h2>
+      <div className="mt-4 space-y-3 text-sm text-muted-foreground"><p>Si une prestation SANKOFA ONE comprend déjà la préparation de la DFE, E-DFE ne la refacture pas. Les interventions professionnelles de LEGALIS AFRICA sont distinctes.</p><p>La remise d’un original dû ne dépend jamais d’un abonnement. La décision et la délivrance officielles restent du ressort de l’administration.</p><p>Prix et conditions à confirmer avant chaque commande. Paiement intégré non disponible à ce stade ; modalités d’encaissement à convenir avec l’équipe.</p></div>
+      <div className="mt-6 flex flex-wrap gap-3"><Button asChild><Link to="/diagnostic">Diagnostic gratuit<ArrowRight className="h-4 w-4" /></Link></Button><Button asChild variant="outline"><a href="https://wa.me/2250777346136" target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" />Confirmer une offre</a></Button></div>
+    </section>
+  </>;
 }

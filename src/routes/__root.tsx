@@ -19,6 +19,7 @@ import { useDomTranslation } from "@/lib/dom-translate";
 import { useUiLang } from "@/lib/ui-lang";
 import { supabase } from "@/integrations/supabase/client";
 import { taxThemeForPath } from "@/lib/tax-branding";
+import { AppAccess } from "@/components/app-access";
 
 function NotFoundComponent() {
   return (
@@ -88,6 +89,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#075d30" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: "E-DFE" },
       { title: "E-DFE — Immatriculation fiscale accompagnée" },
       { name: "description", content: "Préparez, transmettez et suivez votre déclaration fiscale d’existence, de façon traçable, avec LEGALIS AFRICA." },
       { name: "author", content: "LEGALIS AFRICA" },
@@ -106,6 +110,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icons/edfe-180.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -134,6 +140,9 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
+    void import("@/lib/pwa-register").then((module) => module.prepareOfflinePage()).catch(() => {});
+  }, [pathname]);
+  useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       router.invalidate();
@@ -150,6 +159,7 @@ function RootComponent() {
       <main>
         <Outlet />
       </main>
+      <AppAccess />
       <SiteFooter />
       <Djeli />
       </div>
