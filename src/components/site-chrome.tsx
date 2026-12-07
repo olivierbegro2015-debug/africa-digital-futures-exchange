@@ -13,6 +13,7 @@ const nav = [
   { to: "/pays", label: "54 pays" },
   { to: "/sankofa", label: "SANKOFA ONE" },
   { to: "/tarifs", label: "Tarifs" },
+  { to: "/tutoriels", label: "Tutoriels" },
 ] as const;
 
 export function SiteHeader() {
@@ -37,7 +38,7 @@ export function SiteHeader() {
         ) : (
           <Link to="/" className="font-display text-2xl font-semibold text-primary">E‑DFE</Link>
         )}
-        <nav className="hidden gap-5 whitespace-nowrap text-sm font-medium xl:flex">
+        <nav className="hidden gap-5 whitespace-nowrap text-sm font-medium 2xl:flex">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} className="border-b-2 border-transparent py-1 text-foreground/80 hover:text-primary" activeProps={{ className: "border-accent! text-primary" }}>
               {n.label}
@@ -60,7 +61,7 @@ export function SiteHeader() {
           )}
         </div>
       </div>
-      <nav className="flex gap-5 overflow-x-auto px-6 pb-3 text-sm xl:hidden">
+      <nav className="flex gap-5 overflow-x-auto px-6 pb-3 text-sm 2xl:hidden">
         {nav.map((n) => (
           <Link key={n.to} to={n.to} className="shrink-0 text-muted-foreground" activeProps={{ className: "text-primary font-semibold" }}>
             {n.label}
@@ -81,6 +82,7 @@ const CONTACT = {
 const footerLinks = [
   ["/services", "Nos services"], ["/diagnostic", "Diagnostic gratuit"], ["/parcours", "Parcours & suivi"],
   ["/pays", "54 pays africains"], ["/tarifs", "Tarifs et transparence"], ["/sankofa", "Écosystème SANKOFA ONE"],
+  ["/tutoriels", "Tutoriels vidéo & guides Word"],
 ] as const;
 
 export function SiteFooter() {

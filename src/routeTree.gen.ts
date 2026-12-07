@@ -18,6 +18,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SankofaRouteImport } from './routes/sankofa'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TarifsRouteImport } from './routes/tarifs'
+import { Route as TutorielsRouteImport } from './routes/tutoriels'
 import { Route as AuthenticatedAdministrationRouteImport } from './routes/_authenticated/administration'
 import { Route as AuthenticatedBackOfficeRouteRouteImport } from './routes/_authenticated/back-office/route'
 import { Route as AuthenticatedCoffreRouteImport } from './routes/_authenticated/coffre'
@@ -76,6 +77,11 @@ const ServicesRoute = ServicesRouteImport.update({
 const TarifsRoute = TarifsRouteImport.update({
   id: '/tarifs',
   path: '/tarifs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorielsRoute = TutorielsRouteImport.update({
+  id: '/tutoriels',
+  path: '/tutoriels',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdministrationRoute =
@@ -172,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/sankofa': typeof SankofaRoute
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
+  '/tutoriels': typeof TutorielsRoute
   '/back-office': typeof AuthenticatedBackOfficeRouteRouteWithChildren
   '/administration': typeof AuthenticatedAdministrationRoute
   '/coffre': typeof AuthenticatedCoffreRoute
@@ -197,6 +204,7 @@ export interface FileRoutesByTo {
   '/sankofa': typeof SankofaRoute
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
+  '/tutoriels': typeof TutorielsRoute
   '/administration': typeof AuthenticatedAdministrationRoute
   '/coffre': typeof AuthenticatedCoffreRoute
   '/entreprises': typeof AuthenticatedEntreprisesRoute
@@ -223,6 +231,7 @@ export interface FileRoutesById {
   '/sankofa': typeof SankofaRoute
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
+  '/tutoriels': typeof TutorielsRoute
   '/_authenticated/back-office': typeof AuthenticatedBackOfficeRouteRouteWithChildren
   '/_authenticated/administration': typeof AuthenticatedAdministrationRoute
   '/_authenticated/coffre': typeof AuthenticatedCoffreRoute
@@ -250,6 +259,7 @@ export interface FileRouteTypes {
     | '/sankofa'
     | '/services'
     | '/tarifs'
+    | '/tutoriels'
     | '/back-office'
     | '/administration'
     | '/coffre'
@@ -275,6 +285,7 @@ export interface FileRouteTypes {
     | '/sankofa'
     | '/services'
     | '/tarifs'
+    | '/tutoriels'
     | '/administration'
     | '/coffre'
     | '/entreprises'
@@ -300,6 +311,7 @@ export interface FileRouteTypes {
     | '/sankofa'
     | '/services'
     | '/tarifs'
+    | '/tutoriels'
     | '/_authenticated/back-office'
     | '/_authenticated/administration'
     | '/_authenticated/coffre'
@@ -327,6 +339,7 @@ export interface RootRouteChildren {
   SankofaRoute: typeof SankofaRoute
   ServicesRoute: typeof ServicesRoute
   TarifsRoute: typeof TarifsRoute
+  TutorielsRoute: typeof TutorielsRoute
   PasseportTokenRoute: typeof PasseportTokenRoute
   PaysCodeRoute: typeof PaysCodeRoute
   PaysIndexRoute: typeof PaysIndexRoute
@@ -396,6 +409,13 @@ declare module '@tanstack/react-router' {
       path: '/tarifs'
       fullPath: '/tarifs'
       preLoaderRoute: typeof TarifsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutoriels': {
+      id: '/tutoriels'
+      path: '/tutoriels'
+      fullPath: '/tutoriels'
+      preLoaderRoute: typeof TutorielsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/administration': {
@@ -573,6 +593,7 @@ const rootRouteChildren: RootRouteChildren = {
   SankofaRoute: SankofaRoute,
   ServicesRoute: ServicesRoute,
   TarifsRoute: TarifsRoute,
+  TutorielsRoute: TutorielsRoute,
   PasseportTokenRoute: PasseportTokenRoute,
   PaysCodeRoute: PaysCodeRoute,
   PaysIndexRoute: PaysIndexRoute,

@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Tutorial instructions live in tutorial-guide.json; Word generation and the public help page share it to avoid divergent guidance. Tutorial media uses CDN pointers and caption files, never client records.
 - Public authority-inspired themes are scoped to home routes through `src/lib/tax-branding.ts` and semantic CSS tokens; record verified source URLs/dates there, never guess a missing authority palette or imply official affiliation.
 - Country selector flags use CDN-backed SVG pointers resolved by `src/lib/flags.ts` instead of emoji so they display consistently across devices.
 - Diagnostic orientation logic lives in `src/lib/diagnostic.ts` with tests in `src/test/diagnostic.test.ts`; keep it pure so rules stay testable.
