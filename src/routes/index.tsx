@@ -1,6 +1,6 @@
 import { DfeHolder } from "@/components/dfe-holder";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BarChart3, Bell, CheckCircle2, ChevronDown, FileText, FolderOpen, Headphones, LayoutDashboard, Lock, PlayCircle, Send, ShieldCheck, UploadCloud, UserPlus, Zap } from "lucide-react";
+import { ArrowRight, BarChart3, CheckCircle2, ChevronDown, FileText, Headphones, Lock, PlayCircle, Send, ShieldCheck, UploadCloud, UserPlus, Zap } from "lucide-react";
 import { services } from "@/lib/services";
 
 export const Route = createFileRoute("/")({
@@ -36,10 +36,10 @@ function Index() {
   return (
     <>
       <section className="bg-hero text-ink-foreground">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-[1fr_1.1fr]">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:py-24">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/25 px-3 py-1 text-xs"><Zap className="h-3.5 w-3.5 text-gold" />Plateforme fiscale intelligente pour l’Afrique</span>
-            <h1 className="mt-6 text-4xl leading-[1.08] md:text-6xl">Votre déclaration fiscale d’existence, <span className="text-gold">simplifiée</span> et <span className="text-gold">sécurisée</span></h1>
+            <h1 className="mt-6 max-w-4xl text-4xl leading-[1.08] md:text-6xl">Votre déclaration fiscale d’existence, <span className="text-gold">simplifiée</span> et <span className="text-gold">sécurisée</span></h1>
             <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 text-sm">
               {[[ShieldCheck, "Conforme", "Réglementations locales"], [Zap, "Rapide", "De bout en bout"], [Lock, "Sécurisé", "Données protégées"]].map(([I, t, d]) => {
                 const Icon = I as typeof Zap;
@@ -51,7 +51,6 @@ function Index() {
               <Link to="/parcours" className="inline-flex items-center gap-2 rounded-md border border-ink-foreground/40 px-6 py-3.5 font-semibold hover:bg-ink-foreground/10"><PlayCircle className="h-4 w-4" />Voir le parcours</Link>
             </div>
           </div>
-          <DashboardPreview />
         </div>
       </section>
 
@@ -156,34 +155,3 @@ function Partner({ name, sub, boxed }: { name: string; sub: string; boxed?: bool
   );
 }
 
-// Illustrative preview of the client space (sample figures, not live data).
-function DashboardPreview() {
-  const nav = [[LayoutDashboard, "Tableau de bord"], [FolderOpen, "Mes dossiers"], [FileText, "Documents"], [Bell, "Suivi & notifications"], [Lock, "Archives sécurisées"]] as const;
-  return (
-    <div aria-hidden className="hidden rounded-2xl bg-card p-3 text-foreground shadow-2xl ring-1 ring-ink-foreground/20 lg:block" style={{ transform: "perspective(1400px) rotateY(-6deg)" }}>
-      <div className="grid grid-cols-[150px_1fr] gap-3">
-        <div className="bg-hero rounded-xl p-3 text-xs text-ink-foreground">
-          <p className="mb-4 font-extrabold">E‑DFE</p>
-          {nav.map(([I, t], i) => <p key={t} className={i === 0 ? "mb-1 flex items-center gap-2 rounded-md bg-accent px-2 py-1.5 font-semibold text-accent-foreground" : "mb-1 flex items-center gap-2 px-2 py-1.5 opacity-80"}><I className="h-3.5 w-3.5" />{t}</p>)}
-        </div>
-        <div className="space-y-3 p-1">
-          <div><p className="text-xs text-muted-foreground">Bonjour,</p><p className="font-bold text-primary">Votre entreprise</p></div>
-          <div className="grid grid-cols-4 gap-2">
-            {[["5", "En cours"], ["12", "Validés"], ["2", "En attente"], ["0", "Urgent"]].map(([n, l]) => <div key={l} className="rounded-lg p-2 ring-1 ring-border"><p className="text-lg font-bold text-primary">{n}</p><p className="text-[10px] text-muted-foreground">{l}</p></div>)}
-          </div>
-          <div className="rounded-lg p-3 ring-1 ring-border">
-            <div className="flex justify-between text-xs"><span className="font-semibold">Progression du dossier</span><span className="font-bold">75 %</span></div>
-            <div className="mt-2 h-1.5 rounded-full bg-muted"><div className="h-1.5 w-3/4 rounded-full bg-accent" /></div>
-            <div className="mt-2 flex justify-between text-[10px] text-muted-foreground"><span>Préparation</span><span>Pièces</span><span>Transmission</span><span>Validation</span></div>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <div className="flex flex-col items-center rounded-lg border-2 border-dashed border-border p-3 text-center text-[10px] text-muted-foreground"><UploadCloud className="h-5 w-5 text-primary" />Glissez-déposez vos fichiers</div>
-            <div className="space-y-1 rounded-lg p-3 text-[10px] ring-1 ring-border">
-              {["Onboarding & profil", "Formulaire adaptatif", "Déclaration & transmission", "Suivi & validation"].map((t, i) => <p key={t} className="flex items-center gap-1">{i < 2 ? <CheckCircle2 className="h-3 w-3 text-accent" /> : <span className="h-3 w-3 rounded-full ring-1 ring-border" />}{t}</p>)}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}

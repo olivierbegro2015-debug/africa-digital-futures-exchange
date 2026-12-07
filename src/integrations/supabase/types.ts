@@ -186,6 +186,11 @@ export type Database = {
           official_tax_id: string | null
           outcome: string | null
           procedure: string
+          rccm_document_id: string | null
+          rccm_note: string | null
+          rccm_number: string | null
+          rccm_status: string
+          rccm_verified_at: string | null
           status: string
           updated_at: string
           user_id: string
@@ -206,6 +211,11 @@ export type Database = {
           official_tax_id?: string | null
           outcome?: string | null
           procedure: string
+          rccm_document_id?: string | null
+          rccm_note?: string | null
+          rccm_number?: string | null
+          rccm_status?: string
+          rccm_verified_at?: string | null
           status?: string
           updated_at?: string
           user_id?: string
@@ -225,6 +235,11 @@ export type Database = {
           official_tax_id?: string | null
           outcome?: string | null
           procedure?: string
+          rccm_document_id?: string | null
+          rccm_note?: string | null
+          rccm_number?: string | null
+          rccm_status?: string
+          rccm_verified_at?: string | null
           status?: string
           updated_at?: string
           user_id?: string
@@ -235,6 +250,13 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cases_rccm_document_id_fkey"
+            columns: ["rccm_document_id"]
+            isOneToOne: false
+            referencedRelation: "case_documents"
             referencedColumns: ["id"]
           },
         ]
@@ -504,6 +526,11 @@ export type Database = {
           official_tax_id: string | null
           outcome: string | null
           procedure: string
+          rccm_document_id: string | null
+          rccm_note: string | null
+          rccm_number: string | null
+          rccm_status: string
+          rccm_verified_at: string | null
           status: string
           updated_at: string
           user_id: string
@@ -528,6 +555,10 @@ export type Database = {
       client_approve_case: { Args: { _case_id: string }; Returns: undefined }
       client_set_legal_form: {
         Args: { _case_id: string; _form: string }
+        Returns: undefined
+      }
+      client_set_rccm: {
+        Args: { _case_id: string; _doc_id: string; _number: string }
         Returns: undefined
       }
       country_is_validated: { Args: { _code: string }; Returns: boolean }
@@ -561,6 +592,10 @@ export type Database = {
       }
       staff_set_case_status: {
         Args: { _case_id: string; _note: string; _status: string }
+        Returns: undefined
+      }
+      staff_verify_rccm: {
+        Args: { _approve: boolean; _case_id: string; _note: string }
         Returns: undefined
       }
     }

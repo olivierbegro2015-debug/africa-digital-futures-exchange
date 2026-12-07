@@ -12,7 +12,7 @@ function Liste() {
   const [mine, setMine] = useState(false);
   const me = useQuery({ queryKey: ["me"], queryFn: async () => (await supabase.auth.getUser()).data.user?.id ?? null });
   const q = useQuery({ queryKey: ["staff", "cases"], queryFn: async () => {
-    const { data, error } = await supabase.from("cases").select("id, country_code, procedure, company_name, status, updated_at, assigned_to, case_documents(review_status)").order("updated_at", { ascending: false });
+    const { data, error } = await supabase.from("cases").select("id, country_code, procedure, company_name, status, updated_at, assigned_to, case_documents!case_documents_case_id_fkey(review_status)").order("updated_at", { ascending: false });
     if (error) throw error; return data;
   } });
   const all = q.data ?? [];

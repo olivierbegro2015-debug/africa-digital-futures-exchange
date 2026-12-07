@@ -67,3 +67,5 @@ export function isLate(status: string, updatedAt: string, now = Date.now()) {
   if (waitingOnClient.includes(status) || finalStates.includes(status)) return false;
   return now - new Date(updatedAt).getTime() > SLA_DAYS * 86_400_000;
 }
+
+export const rccmLabel = (s: string) => ({ MISSING: "À fournir", PENDING: "À vérifier", VERIFIED: "Vérifié", REJECTED: "Refusé" } as Record<string, string>)[s] ?? s;

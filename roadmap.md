@@ -19,3 +19,5 @@
 
 - [x] Espace « administration fiscale » par pays (guichet /administration)
 - [x] Parcours DFE CI testé de bout en bout (barre de progression corrigée)
+- [x] Police classique (Source Serif 4) pour logo et titres
+- [x] Tableau E-DFE retiré de l’accueil

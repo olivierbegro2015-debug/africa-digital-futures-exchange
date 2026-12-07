@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { RccmStep } from "@/components/rccm-step";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { FileText } from "lucide-react";
@@ -79,6 +80,7 @@ function Detail() {
       <p className="mt-2 text-sm">{c.assigned_to === me.data ? "Dossier attribué à vous." : c.assigned_to ? "Dossier attribué à un autre membre de l’équipe." : "Dossier non attribué (attribution automatique dès qu’il est prêt pour contrôle)."}
         {c.assigned_to !== me.data ? <button onClick={() => claim.mutate()} className="ml-3 rounded-md border border-primary px-3 py-1 text-xs font-semibold text-primary">Prendre en charge</button> : null}</p>
       {err ? <p className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive" role="alert">{err}</p> : null}
+      <RccmStep c={c} docs={docsQ.data ?? []} mode="staff" />
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="rounded-lg border border-border bg-card p-6">

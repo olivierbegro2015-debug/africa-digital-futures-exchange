@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, Circle, FileText, UploadCloud } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
+import { RccmStep } from "@/components/rccm-step";
 import { countryStatusLabel, progressStep, statusOrder } from "@/lib/cases";
 import { useServerFn } from "@tanstack/react-start";
 import { analyzeDocument, type AiCheck } from "@/lib/doc-ai.functions";
@@ -36,7 +37,7 @@ function Dossier() {
     if (error) throw error; return data;
   } });
   const docsQ = useQuery({ queryKey: ["case", id, "docs"], queryFn: async () => {
-    const { data, error } = await supabase.from("case_documents").select("id, name, created_at, review_status, review_note, doc_type, ai_check").eq("case_id", id).order("created_at", { ascending: false });
+    const { data, error } = await supabase.from("case_documents").select("id, name, storage_path, created_at, review_status, review_note, doc_type, ai_check").eq("case_id", id).order("created_at", { ascending: false });
     if (error) throw error; return data;
   } });
   const eventsQ = useQuery({ queryKey: ["case", id, "events"], queryFn: async () => {
@@ -125,6 +126,7 @@ function Dossier() {
         </ol>
       </div>
 
+      <RccmStep c={c} docs={docs} mode="client" />
       <OfficialFormsPanel caseId={c.id} countryCode={c.country_code} legalForm={c.legal_form} companyName={c.company_name} {...(country ? { authority: country.authority } : {})} />
 
       {c.status === "AWAITING_CLIENT_APPROVAL" ? (
