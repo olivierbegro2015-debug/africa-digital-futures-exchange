@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Connexion WhatsApp Business pour les échanges utilisateurs/équipe : attend la connexion Meta ; réception durable sécurisée, suivi des messages et essais à réaliser après autorisation.
 - [x] Tutoriels E-DFE de LEGALIS AFRICA : trois vidéos narrées en français, sous-titres et guides Word FR/EN/PT/ES/AR ; page publique /tutoriels, lecture et téléchargements contrôlés sur ordinateur et mobiles. Mise en ligne de cette page après publication.
 - [x] Domaine dfe.legalisafrica1.com : DNS et propriété confirmés par Lovable ; accueil HTTPS public contrôlé (200), domaine principal et visibilité publique confirmés.
 - [x] Google Search Console : code Google et sitemap de 61 pages publiques contrôlés en ligne ; propriété vérifiée et ajoutée, présence confirmée par une nouvelle liste Google, sitemap transmis avec succès. Les rapports et l’indexation restent soumis au traitement de Google.
