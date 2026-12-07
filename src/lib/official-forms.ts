@@ -2,6 +2,7 @@
 // so the client data is written onto the authority's own form; nothing here is invented.
 import pm from "@/assets/forms/ci-dfe-pm.pdf.asset.json";
 import pp from "@/assets/forms/ci-dfe-pp.pdf.asset.json";
+import cmPm from "@/assets/forms/cm-id04-pm.pdf.asset.json";
 
 export type FieldKey =
   | "raisonSociale" | "sigle" | "formeJuridique" | "adressePostale" | "telephone" | "email" | "rccm" | "rccmDate" | "rccmPar"
@@ -16,7 +17,8 @@ export const fieldLabels: Record<FieldKey, string> = {
   dateNaissance: "Date de naissance", lieuNaissance: "Lieu de naissance", nationalite: "Nationalité", pieceIdentite: "N° de pièce d’identité",
 };
 
-type Spot = { page: number; x: number; y: number; w: number };
+// boxes: centre x of each letter box, for forms filled "one capital letter per box".
+type Spot = { page: number; x: number; y: number; w: number; boxes?: number[] };
 export type OfficialForm = { id: string; title: string; source: string; fill?: { url: string; fields: Partial<Record<FieldKey, Spot>> }; for?: "PM" | "PP" };
 
 const DGI = "https://www.dgi.gouv.ci/assets/documents/imprimes/";
@@ -54,6 +56,50 @@ export const officialForms: Record<string, { portal: string; forms: OfficialForm
     ],
   },
 };
+
+officialForms["cm"] = {
+  portal: "https://www.impots.cm/fr/immatriculation",
+  forms: [
+    { id: "id04-pm", for: "PM", title: "Demande d’immatriculation des personnes morales (ID 04)", source: "https://www.impots.cm/sites/default/files/documents/FICHE%5FDDE%5FIMMA%5FPERS%5FMORALES.pdf", fill: { url: cmPm.url, fields: {
+        raisonSociale: { page: 0, x: 225.1, y: 622, w: 0, boxes: [225.1, 240.1, 253.9, 267.5, 281.5, 295.2, 308.6, 322.4, 336.5, 350.6, 364.9, 378.5, 392.0, 406.1, 420.8, 434.8, 448.4, 462.6, 476.8, 490.9, 504.6, 518.2, 532.2, 546.8] },
+        sigle: { page: 0, x: 173.0, y: 603, w: 0, boxes: [173.0, 187.0, 200.8, 215.0, 228.5, 241.5, 254.6, 268.6, 283.0, 296.2, 309.4, 323.2, 337.8, 352.4, 366.2, 379.5, 393.5, 408.0, 422.5, 436.9, 450.5, 464.5, 478.8, 511.8, 523.6, 535.9, 548.6] },
+        rccm: { page: 0, x: 358.4, y: 488, w: 0, boxes: [358.4, 372.1, 386.4, 400.1, 413.8, 427.9, 441.9, 455.4, 469.1, 483.4, 498.2, 513.2] },
+        rccmPar: { page: 0, x: 210.5, y: 437, w: 0, boxes: [210.5, 225.0, 239.4, 254.0, 267.6, 281.2, 295.2, 309.0, 322.5, 336.0, 349.8, 364.1, 378.5, 392.6, 406.8, 420.4, 434.5, 448.5, 462.4, 476.6, 490.9, 505.0, 518.8, 532.6, 546.8] },
+        adressePostale: { page: 0, x: 108.1, y: 308, w: 0, boxes: [108.1, 121.9, 136.0, 150.1, 164.4] },
+        quartier: { page: 0, x: 301.1, y: 308, w: 0, boxes: [301.1, 314.9, 329.0, 343.1, 357.4, 371.1] },
+        telephone: { page: 0, x: 75.6, y: 290, w: 0, boxes: [75.6, 89.2, 103.4, 117.6, 131.8, 145.4, 159.0, 173.0, 187.4] },
+        email: { page: 0, x: 248.2, y: 267, w: 0, boxes: [248.2, 262.0, 275.4, 289.1, 303.4, 317.5, 331.6, 345.4, 359.0, 373.0, 387.5, 401.6, 415.4, 429.5, 443.6, 457.9, 471.5, 485.1, 499.2, 512.9, 526.0, 539.0] },
+        ville: { page: 0, x: 105.6, y: 183, w: 0, boxes: [105.6, 119.2, 133.4, 147.6, 161.8, 175.4, 189.0, 203.0, 217.4, 230.6, 242.9, 257.0] },
+        commune: { page: 0, x: 382.1, y: 183, w: 0, boxes: [382.1, 395.8, 409.9, 424.1, 438.4, 452.1, 465.8, 479.8, 494.0, 507.1, 519.4, 533.5] },
+        rue: { page: 0, x: 150.6, y: 148, w: 0, boxes: [150.6, 164.2, 178.4, 192.6, 206.8, 220.4, 234.1, 248.1, 262.4, 275.6, 287.9, 302.0, 317.0, 331.2] },
+        activite: { page: 0, x: 192, y: 385, w: 365 }, dirigeant: { page: 0, x: 222, y: 26, w: 180 },
+    } } },
+    { id: "atom", title: "Immatriculation en ligne (portail DGI)", source: "https://www.impots.cm/fr/document/immatriculation-en-ligne" },
+  ],
+};
+
+// Countries whose authority registers online or publishes only guidance (no blank form to fill): link the official source.
+officialForms["sn"] = { portal: "https://www.dgid.sn/fiches/declaration-existence", forms: [
+  { id: "de-fiche", title: "Déclaration d’existence — fiche officielle DGID (lettre au centre des services fiscaux)", source: "https://www.dgid.sn/storage/fiches/declaration-existence.pdf" },
+] };
+officialForms["bj"] = { portal: "https://ifu.impots.bj/", forms: [
+  { id: "ifu-online", title: "Demande d’IFU en ligne (DGI Bénin)", source: "https://ifu.impots.bj/demande-ifu" },
+] };
+officialForms["tg"] = { portal: "https://nif.otr.tg/create", forms: [
+  { id: "nif-online", title: "Immatriculation NIF en ligne (OTR)", source: "https://nif.otr.tg/create" },
+] };
+officialForms["ml"] = { portal: "https://www.dgi.gouv.ml/obtenir-un-nif/", forms: [
+  { id: "nif-guide", title: "Obtenir un NIF — démarche officielle DGI Mali", source: "https://www.dgi.gouv.ml/obtenir-un-nif/" },
+] };
+officialForms["bf"] = { portal: "https://dgi.bf/imprimes/", forms: [
+  { id: "imprimes", title: "Imprimés officiels DGI Burkina Faso", source: "https://dgi.bf/imprimes/" },
+] };
+officialForms["ne"] = { portal: "https://impots.gouv.ne/index.php/imprimes-et-declarations", forms: [
+  { id: "imprimes", title: "Imprimés et déclarations DGI Niger", source: "https://impots.gouv.ne/index.php/imprimes-et-declarations" },
+] };
+officialForms["ma"] = { portal: "https://www.tax.gov.ma/wps/portal/DGI/Vos-impots-procedures/Formulaires-fiscaux", forms: [
+  { id: "formulaires", title: "Formulaires fiscaux DGI Maroc", source: "https://www.tax.gov.ma/wps/portal/DGI/Vos-impots-procedures/Formulaires-fiscaux" },
+] };
 
 export function formsFor(code: string) { return officialForms[code]; }
 

@@ -13,6 +13,13 @@ export async function fillOfficialForm(form: OfficialForm, values: Partial<Recor
     if (!raw || !spot) continue;
     // Standard fonts only cover WinAnsi: drop characters they cannot draw.
     let text = raw.replace(/[’‘]/g, "'").replace(/[^\x20-\x7E\u00A0-\u00FF]/g, "");
+    if (spot.boxes) {
+      const chars = [...raw.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7E]/g, "")].slice(0, spot.boxes.length);
+      chars.forEach((ch, i) => {
+        if (ch !== " ") pages[spot.page]?.drawText(ch, { x: spot.boxes![i]! - font.widthOfTextAtSize(ch, 8) / 2, y: spot.y, size: 8, font, color: rgb(0.05, 0.12, 0.35) });
+      });
+      continue;
+    }
     let size = 8.5;
     while (size > 5.5 && font.widthOfTextAtSize(text, size) > spot.w) size -= 0.5;
     while (text.length > 1 && font.widthOfTextAtSize(text, size) > spot.w) text = text.slice(0, -1);

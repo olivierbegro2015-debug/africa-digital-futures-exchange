@@ -12,4 +12,4 @@
 - [ ] Tarifs V3.0 et abonnements sur la page Tarifs — à confirmer par le client
 - [x] Accueil + pages pays : photo document fiscal
 - [x] Formulaires officiels CI (DGI) + remplissage auto
-- [ ] Formulaires officiels des autres pays : en attente des liens officiels (comme pour la DGI CI)
+- [ ] Formulaires des autres pays : CM rempli auto ; SN BJ TG ML BF NE MA en liens officiels ; reste à trouver

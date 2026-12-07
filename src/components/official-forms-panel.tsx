@@ -56,8 +56,8 @@ export function OfficialFormsPanel({ caseId, countryCode, legalForm, companyName
 
   return (
     <div className="mt-6 rounded-lg border border-border bg-card p-6">
-      <p className="font-semibold text-primary">Formulaires officiels — remplissage automatique</p>
-      <p className="mt-1 text-sm text-muted-foreground">Renseignez ces informations une fois : elles sont reportées sur l’imprimé officiel de {authority ?? "l’administration"}. Vérifiez le document avant signature et dépôt.</p>
+      <p className="font-semibold text-primary">{fillable ? "Formulaires officiels — remplissage automatique" : "Formulaires officiels"}</p>
+      {fillable ? <p className="mt-1 text-sm text-muted-foreground">Renseignez ces informations une fois : elles sont reportées sur l’imprimé officiel de {authority ?? "l’administration"}. Vérifiez le document avant signature et dépôt.</p> : null}
       {fillable ? (
         <>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -74,7 +74,7 @@ export function OfficialFormsPanel({ caseId, countryCode, legalForm, companyName
           {msg ? <p className="mt-3 text-sm text-muted-foreground">{msg}</p> : null}
         </>
       ) : null}
-      <p className="mt-6 text-sm font-semibold">Autres imprimés officiels</p>
+      <p className="mt-6 text-sm font-semibold">{fillable ? "Autres imprimés officiels" : "Démarche et imprimés officiels"}</p>
       <ul className="mt-2 grid gap-2 sm:grid-cols-2">
         {forms.filter((f) => f !== fillable).map((f) => (
           <li key={f.id}><a href={f.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-primary underline"><Download className="h-4 w-4 shrink-0" />{f.title}</a></li>
