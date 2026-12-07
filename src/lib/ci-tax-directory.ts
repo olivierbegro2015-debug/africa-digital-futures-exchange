@@ -31,4 +31,15 @@ export function searchCiTaxOffices(query: string) {
   const normalized=(value:string)=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'-]/g,' ');
   const input=normalized(query.trim()).slice(0,120);
   return ciTaxDirectory.flatMap(entry=>entry.offices.map(name=>({name,region:entry.region,page:entry.page}))).filter(office=>!input || normalized(`${office.name} ${office.region}`).includes(input));
-}
+}// Territorial verification against DGI sources available on 2026-12-07: no published commune/quarter → centre map.
+export type CiZoneStatus = 'LOCALITE_NOMMEE' | 'NON_CONFIRMABLE';
+export const ciTerritorialReview: { zone: string; status: CiZoneStatus; reason: string }[] = [
+  { zone:'Abidjan — communes à plusieurs centres (Cocody/II Plateaux/Riviera, Yopougon, Plateau, Adjamé, Abobo, Treichville, Koumassi, Marcory)', status:'NON_CONFIRMABLE', reason:'Plusieurs CDI dans la même commune ; la DGI ne publie pas les limites par quartier.' },
+  { zone:'Abidjan — Zone 4 et Biéttry', status:'NON_CONFIRMABLE', reason:'Centres nommés par quartier, sans périmètre officiel publié.' },
+  { zone:'Korhogo', status:'NON_CONFIRMABLE', reason:'Le CDI de la direction régionale n’est pas nommé dans l’organigramme.' },
+  { zone:'Dabou, Odienné et localités servies seulement par un SAID/SAI', status:'NON_CONFIRMABLE', reason:'Aucun CDI listé ; la compétence SAID/SAI pour la DFE reste à confirmer par la DGI.' },
+  { zone:'Communes absentes de l’organigramme (ex. Bingerville, Soubré, Bouna rural)', status:'NON_CONFIRMABLE', reason:'Aucun service portant leur nom ; rattachement inconnu.' },
+  { zone:'Grandes et moyennes entreprises (DGE, DME) et régimes spéciaux', status:'NON_CONFIRMABLE', reason:'Le rattachement dépend du chiffre d’affaires ou du régime, pas seulement du siège.' },
+  { zone:'Villes dont un service porte le nom (ex. Abengourou, Bouaké, Daloa, Man, San-Pédro, Yamoussoukro, Gagnoa, Divo)', status:'LOCALITE_NOMMEE', reason:'Correspondance de nom seulement ; à confirmer par le centre avant dépôt.' },
+];
+export function ciZoneConfirmable(): boolean { return false; }
