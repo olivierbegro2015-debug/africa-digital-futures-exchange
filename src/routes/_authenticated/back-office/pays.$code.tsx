@@ -5,7 +5,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { findCountry, goLive } from "@/lib/countries";
 import { validationLabel } from "@/lib/cases";
 
-export const Route = createFileRoute("/_authenticated/back-office/pays/$code")({ component: Fiche });
+export const Route = createFileRoute("/_authenticated/back-office/pays/$code")({
+  head: ({ params }) => ({ meta: [{ title: `Validation ${params.code.toUpperCase()} — E-DFE` }, { name: "description", content: "Fiche privée de vérification du parcours fiscal local." }, { property: "og:title", content: `Validation ${params.code.toUpperCase()} — E-DFE` }, { property: "og:description", content: "Contrôle des sources et de la procédure par l’équipe habilitée." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
+  component: Fiche,
+});
 
 function Fiche() {
   const { code } = Route.useParams();

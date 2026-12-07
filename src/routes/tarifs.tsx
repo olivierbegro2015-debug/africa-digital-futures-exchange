@@ -4,6 +4,7 @@ import { ArrowRight, Check, ChevronDown, MessageCircle } from "lucide-react";
 import { PageIntro } from "@/components/site-chrome";
 import { Button } from "@/components/ui/button";
 import { actGroups, subscriptionPlans, packs, partnerPlans, whiteLabelPlan, apiServices, apiPlans, institutionPlans, formatFcfa } from "@/lib/pricing";
+import { withUiTranslation } from "@/lib/dom-translate";
 
 export const Route = createFileRoute("/tarifs")({
   head: () => ({ meta: [
@@ -13,8 +14,8 @@ export const Route = createFileRoute("/tarifs")({
     { property: "og:description", content: "Prestations à l’acte, abonnements, packs et offres professionnelles : montants proposés, hors frais officiels." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
-  ] }),
-  component: Tarifs,
+  ], links: [{ rel: "canonical", href: "https://dfe.legalisafrica1.com/tarifs" }] }),
+  component: withUiTranslation(Tarifs),
 });
 
 function PriceRows({ rows }: { rows: { name: string; price: number }[] }) {

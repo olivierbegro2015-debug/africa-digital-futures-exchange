@@ -6,6 +6,8 @@ import { nextQuestion, outcome, type Answers, type OutcomeId, type QuestionId } 
 import { PageIntro } from "@/components/site-chrome";
 import { countries, findCountry } from "@/lib/countries";
 import { Button } from "@/components/ui/button";
+import { canOpenRegistration, type DiagnosticHandoff } from "@/lib/diagnostic-handoff";
+import { withUiTranslation } from "@/lib/dom-translate";
 
 export const Route = createFileRoute("/diagnostic")({
   validateSearch: (search: Record<string, unknown>): { pays?: string } =>
@@ -19,8 +21,9 @@ export const Route = createFileRoute("/diagnostic")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://dfe.legalisafrica1.com/diagnostic" }],
   }),
-  component: Diagnostic,
+  component: withUiTranslation(Diagnostic),
 });
 
 type Opt = { label: string; value: Answers[QuestionId] };
@@ -39,7 +42,7 @@ const results: Record<OutcomeId, { title: string; text: string }> = {
   creation_first: { title: "La création de l’entreprise vient d’abord", text: "La formalité de création (CEPICI / RCCM) est préalable. Nous vous orientons vers elle, puis reprenons vos données pour la DFE." },
   existing_ncc: { title: "Vous êtes déjà immatriculé : pas de nouveau dépôt", text: "Avec un identifiant fiscal existant, nous proposons de retrouver votre DFE ou attestation, ou de mettre à jour vos informations — jamais une seconde immatriculation." },
   foreign_specialist: { title: "Un spécialiste prend votre dossier", text: "Les entreprises étrangères suivent le pack local avec un contrôle spécialisé des pièces et du représentant." },
-  sankofa_reuse: { title: "Vos données SANKOFA ONE sont réutilisées", text: "Nous vérifions d’abord si la transmission fiscale a déjà été faite lors de la création, puis préparons le reste sans ressaisie." },
+  sankofa_reuse: { title: "Vérifions votre dossier SANKOFA ONE", text: "L’équipe vérifie d’abord si la prestation fiscale est déjà incluse ou effectuée. La réutilisation de vos données nécessite votre accord et une connexion active ; elle n’est pas automatique à ce stade." },
   expert_check: { title: "Vérification experte recommandée", text: "Avec un RCCM mais une situation fiscale incertaine, un juriste contrôle votre historique avant tout dépôt, pour éviter un doublon." },
   initial_dfe: { title: "Préparation de votre DFE initiale", text: "Votre situation correspond à une première déclaration fiscale d’existence. Nous collectons vos informations et pièces, puis précontrôlons le dossier avant dépôt assisté." },
 };
@@ -51,6 +54,7 @@ function Diagnostic() {
   const [answers, setAnswers] = useState<Answers>(initial);
   const [picked, setPicked] = useState("ci");
   const [langFor, setLangFor] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState(false);
   // Answers live in component state, so switching the interface language keeps them.
   useEffect(() => {
     if (!pays || !findCountry(pays)) return;
@@ -67,6 +71,15 @@ function Diagnostic() {
   const q = nextQuestion(answers);
   const res = outcome(answers);
   const step = history.length + 1;
+  const openCase = () => {
+    if (!res || !answers.country || !canOpenRegistration(answers)) return;
+    try {
+      const pending: DiagnosticHandoff = { caseId: crypto.randomUUID(), country: answers.country.toLowerCase(), outcome: res, answers: { ...answers, country: answers.country } };
+      sessionStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+      setSaveError(false);
+      void navigate({ to: "/espace" });
+    } catch { setSaveError(true); }
+  };
 
   const answer = (id: QuestionId, value: Opt["value"]) => {
     setHistory((h) => [...h, answers]);
@@ -97,7 +110,7 @@ function Diagnostic() {
                   <select aria-label="Pays" value={picked} onChange={(e) => { setPicked(e.target.value); setLangFor(null); }} className="flex-1 rounded-md border border-input bg-background px-4 py-3">
                     {countries.map((c) => <option key={c.code} value={c.code}>{c.flag} {c.name} — {c.taxId}</option>)}
                   </select>
-                  <button onClick={() => chooseCountry(picked)} className="rounded-md bg-primary px-6 py-3 font-medium text-primary-foreground">Continuer</button>
+                  <Button onClick={() => chooseCountry(picked)} className="h-auto px-6 py-3">Continuer</Button>
                 </div>
               ) : null}
               {langChoices.length ? (
@@ -111,9 +124,9 @@ function Diagnostic() {
               {q === "country" || langChoices.length ? null : (
               <div className="mt-6 grid gap-3">
                 {questions[q].opts.map((o) => (
-                  <button key={o.label} onClick={() => answer(q, o.value)} className="rounded-md border border-border bg-background px-6 py-4 text-left font-medium hover:border-primary hover:bg-secondary">
+                  <Button variant="outline" key={o.label} onClick={() => answer(q, o.value)} className="h-auto justify-start whitespace-normal px-6 py-4 text-left">
                     {o.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
               )}
@@ -124,11 +137,15 @@ function Diagnostic() {
               {local ? <p className="mt-2 font-display text-lg text-primary">{local.brand} · {local.procedure}</p> : null}
               <h2 className="mt-2 text-3xl font-semibold">{results[res].title}</h2>
               <p className="mt-4 text-muted-foreground">{results[res].text}</p>
-              {local && !local.validated ? <p className="mt-3 text-sm text-muted-foreground">Procédure {local.taxId} indicative : un spécialiste local confirme chaque dossier.</p> : null}
+              {local && !local.validated ? <p role="status" className="mt-3 border-l-4 border-accent bg-secondary p-3 text-sm">Pays en cours de validation locale. Préparation indicative uniquement : aucun dépôt fiscal n’est disponible avant validation du pays.</p> : null}
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/parcours" className="rounded-md bg-primary px-6 py-3 font-medium text-primary-foreground">Voir les étapes du parcours</Link>
-                <button onClick={() => { setAnswers({}); setHistory([]); }} className="rounded-md border border-border px-6 py-3 font-medium">Recommencer</button>
+                <Button asChild variant="outline"><Link to="/tarifs">Voir les tarifs avant de continuer</Link></Button>
+                {canOpenRegistration(answers) ? <Button onClick={openCase}>Ouvrir mon dossier préparatoire</Button> : <Button asChild><a href="https://wa.me/2250777346136" target="_blank" rel="noopener noreferrer">Vérifier ma démarche avec l’équipe</a></Button>}
+                <Button asChild variant="outline"><Link to="/parcours">Voir les étapes du parcours</Link></Button>
+                <Button variant="ghost" onClick={() => { setAnswers({}); setHistory([]); setSaveError(false); }}>Recommencer</Button>
               </div>
+              <p className="mt-4 text-sm text-muted-foreground">Compte et diagnostic gratuits, sans abonnement obligatoire. L’ouverture du dossier ne déclenche aucun paiement ; les honoraires privés et frais officiels éventuels sont à confirmer séparément.</p>
+              {saveError ? <p role="alert" className="mt-3 text-sm text-destructive">Votre diagnostic n’a pas pu être conservé. Réessayez sans fermer cette page.</p> : null}
               <p className="mt-6 text-xs text-muted-foreground">Orientation indicative : elle ne constitue pas une décision fiscale officielle.</p>
             </>
           ) : null}

@@ -5,7 +5,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
 import { isLate, SLA_DAYS, statusLabel, statusLabels } from "@/lib/cases";
 
-export const Route = createFileRoute("/_authenticated/back-office/")({ component: Liste });
+export const Route = createFileRoute("/_authenticated/back-office/")({
+  head: () => ({ meta: [{ title: "Dossiers clients — Back-office E-DFE" }, { name: "description", content: "Liste privée des dossiers à contrôler par l’équipe." }, { property: "og:title", content: "Dossiers clients — Back-office E-DFE" }, { property: "og:description", content: "Contrôle et suivi réservés à l’équipe habilitée." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
+  component: Liste,
+});
 
 function Liste() {
   const [filter, setFilter] = useState("");

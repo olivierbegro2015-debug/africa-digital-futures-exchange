@@ -6,6 +6,7 @@ import { findCountry } from "@/lib/countries";
 import { legalForms } from "@/lib/requirements";
 import { kindLabel } from "@/lib/lifecycle";
 import { statusLabel } from "@/lib/cases";
+import { withUiTranslation } from "@/lib/dom-translate";
 
 const passportQuery = (token: string) => queryOptions({ queryKey: ["passport", token], queryFn: () => getPassport({ data: { token } }) });
 
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/passeport/$token")({
   loader: ({ context, params }) => /^[a-f0-9]{36}$/.test(params.token) ? context.queryClient.ensureQueryData(passportQuery(params.token)) : null,
   errorComponent: () => <p className="mx-auto max-w-3xl px-6 py-16">Ce passeport n’a pas pu être chargé.</p>,
   notFoundComponent: () => <p className="mx-auto max-w-3xl px-6 py-16">Passeport introuvable.</p>,
-  component: Passport,
+  component: withUiTranslation(Passport),
 });
 
 function Passport() {

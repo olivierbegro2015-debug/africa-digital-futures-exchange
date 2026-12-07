@@ -6,6 +6,7 @@ import { UI_LANGS, useUiLang } from '@/lib/ui-lang';
 import guides from '@/lib/tutorial-guide.json';
 import captions from '@/lib/tutorial-captions.json';
 import { tutorialGuides, tutorialVideos } from '@/lib/tutorials';
+import { withUiTranslation } from '@/lib/dom-translate';
 
 export const Route = createFileRoute('/tutoriels')({
   head: () => ({
@@ -19,7 +20,7 @@ export const Route = createFileRoute('/tutoriels')({
     ],
     links: [{ rel: 'canonical', href: 'https://dfe.legalisafrica1.com/tutoriels' }],
   }),
-  component: Tutorials,
+  component: withUiTranslation(Tutorials),
 });
 
 function Tutorials() {

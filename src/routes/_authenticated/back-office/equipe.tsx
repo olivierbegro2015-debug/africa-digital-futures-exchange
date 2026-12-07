@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { TaxAgentsAdmin } from "@/components/tax-agents-admin";
 
 export const Route = createFileRoute("/_authenticated/back-office/equipe")({
+  head: () => ({ meta: [{ title: "Gestion de l’équipe — Back-office E-DFE" }, { name: "description", content: "Gestion privée des membres par les administrateurs." }, { property: "og:title", content: "Gestion de l’équipe — Back-office E-DFE" }, { property: "og:description", content: "Membres et rôles de l’équipe habilitée." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   beforeLoad: async () => {
     const { data: u } = await supabase.auth.getUser();
     const { data } = await supabase.rpc("has_role", { _user_id: u.user?.id ?? "", _role: "admin" });

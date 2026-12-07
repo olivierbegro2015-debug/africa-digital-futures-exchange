@@ -10,6 +10,7 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 vi.mock("@/components/site-chrome", () => ({ PageIntro: () => null }));
 vi.mock("@/lib/cases", () => ({ PENDING_KEY: "test.pending" }));
+vi.mock("@/lib/dom-translate", () => ({ withUiTranslation: (component: ComponentType) => component }));
 import { Route } from "@/routes/diagnostic";
 
 const Diagnostic = Route.options.component as ComponentType;

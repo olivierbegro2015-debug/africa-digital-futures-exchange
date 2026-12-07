@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Lot prioritaire d’audit du 7 décembre : parcours diagnostic réparé, ouverture/relecture fictive, 42 contrôles publics 390/768/1440, traductions sans erreurs de chargement, coffre corrigé, SEO et promesses publiques clarifiés ; 214 tests réussis. Rapport docs/audit-edfe-2026-12-07.md ; aucune publication, migration, activation payante ni modification de droits.
+- [ ] Audit approfondi sécurité : analyse du code de la version enregistrée lancée ; résultats attendus avant toute conclusion sur la confidentialité et l’isolation complète.
+- [ ] Suites de l’audit : complétude documentaire/RCCM associations et rapprochement identifiant officiel entreprise/passeport — nécessitent validation des règles puis intervention coordonnée côté base ; aucune règle de production modifiée dans ce lot.
 - [ ] Connexion WhatsApp Business pour les échanges utilisateurs/équipe : attend la connexion Meta ; réception durable sécurisée, suivi des messages et essais à réaliser après autorisation.
 - [x] Tutoriels E-DFE de LEGALIS AFRICA : trois vidéos narrées en français, sous-titres et guides Word FR/EN/PT/ES/AR ; page publique /tutoriels, lecture et téléchargements contrôlés sur ordinateur et mobiles. Mise en ligne de cette page après publication.
 - [x] Domaine dfe.legalisafrica1.com : DNS et propriété confirmés par Lovable ; accueil HTTPS public contrôlé (200), domaine principal et visibilité publique confirmés.

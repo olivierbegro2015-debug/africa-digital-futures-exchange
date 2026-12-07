@@ -5,11 +5,12 @@ import { ArrowRight, Check, RefreshCw } from "lucide-react";
 import { findCountry, goLive } from "@/lib/countries";
 import { countryCopy } from "@/lib/country-copy";
 import { syncCountryLanguage, useUiLang } from "@/lib/ui-lang";
-import { useEffect } from "react";
+import { useEffect, type ReactElement } from "react";
 import { heroFor } from "@/lib/heroes";
 import { services } from "@/lib/services";
 import { actorLabel, journeyFor } from "@/lib/journeys";
 import { getSankofaCountry } from "@/lib/sankofa.functions";
+import { withUiTranslation } from "@/lib/dom-translate";
 
 const sankofaCountry = (code: string) =>
   queryOptions({ queryKey: ["sankofa", "country", code], queryFn: () => getSankofaCountry({ data: { code } }), staleTime: 3_600_000 });
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/pays/$code")({
   head: ({ loaderData }) => {
     const c = loaderData?.country;
     const title = c ? `${c.brand} ${c.name} — ${c.procedure}` : "Pays — E-DFE";
-    const desc = c ? `${c.procedure} (${c.taxId}) en ${c.name} : préparation, dépôt assisté et suivi, avec LEGALIS AFRICA.` : "Pays couverts.";
+    const desc = c ? `${c.procedure} (${c.taxId}) en ${c.name} : ${c.validated ? "préparation et suivi avec LEGALIS AFRICA" : "information indicative, validation locale requise avant dépôt"}.` : "Pays couverts.";
     const image = c ? heroFor(c.code) : null;
     return {
       meta: [
@@ -34,6 +35,7 @@ export const Route = createFileRoute("/pays/$code")({
         ...(image?.startsWith("https://") ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
         ...(c ? [] : [{ name: "robots", content: "noindex" }]),
       ],
+      ...(c ? { links: [{ rel: "canonical", href: `https://dfe.legalisafrica1.com/pays/${c.code}` }] } : {}),
     };
   },
   errorComponent: () => <p className="mx-auto max-w-7xl px-6 py-20">Cette page n’a pas pu se charger.</p>,
@@ -43,10 +45,10 @@ export const Route = createFileRoute("/pays/$code")({
       <Link to="/pays" className="mt-4 inline-block underline">Voir les 54 pays</Link>
     </div>
   ),
-  component: CountryHome,
+  component: withUiTranslation(CountryHome),
 });
 
-function CountryHome() {
+function CountryHome(): ReactElement {
   const { country: c } = Route.useLoaderData();
   const { data: sk } = useSuspenseQuery(sankofaCountry(c.code));
   const lang = useUiLang();
@@ -63,6 +65,7 @@ function CountryHome() {
           <p className="mt-6 font-display text-2xl font-semibold opacity-90">{c.brand}</p>
           <h1 className="mt-2 max-w-3xl text-5xl font-semibold leading-[1.05] md:text-6xl">{t.title(c)}</h1>
           <p className="mt-6 max-w-2xl text-lg opacity-85">{t.lead(c)}</p>
+          {!c.validated ? <p role="status" className="mt-5 max-w-2xl border-l-4 border-accent pl-4 text-sm">Information indicative · pays en cours de validation locale. Aucun dépôt fiscal disponible avant cette validation.</p> : null}
           <div className="mt-10 flex flex-wrap gap-4">
             <Link to="/diagnostic" search={{ pays: c.code }} className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3.5 font-semibold text-accent-foreground">{t.cta} <ArrowRight className="h-4 w-4" /></Link>
             <Link to="/services" className="rounded-md border border-ink-foreground/40 px-6 py-3.5 font-semibold hover:bg-ink-foreground/10">{t.second}</Link>
@@ -122,7 +125,7 @@ function CountryHome() {
       <section className="bg-secondary">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-2">
           <div>
-            <div className="flex items-center gap-2"><RefreshCw className="h-4 w-4 text-primary" /><p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Synchronisé avec SANKOFA ONE</p></div>
+            <div className="flex items-center gap-2"><RefreshCw className="h-4 w-4 text-primary" /><p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">{sk.ok ? "Catalogue SANKOFA ONE connecté" : "Connexion SANKOFA ONE à confirmer"}</p></div>
             <h2 className="mt-3 text-3xl font-semibold text-primary">Création d’entreprise en {c.name}</h2>
             {sk.ok ? (
               <>
@@ -141,7 +144,7 @@ function CountryHome() {
               </div>
             ) : null}
             <div className="mt-6 bg-background p-6 ring-1 ring-border">
-              <p className="font-semibold text-primary">Nos garanties en {c.name}</p>
+              <p className="font-semibold text-primary">Conditions de dépôt en {c.name}</p>
               <ul className="mt-3 space-y-2 text-sm">
                 {goLive.slice(0, 4).map((g) => <li key={g} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{g}</li>)}
               </ul>

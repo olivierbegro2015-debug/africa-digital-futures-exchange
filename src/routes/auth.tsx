@@ -4,6 +4,7 @@ import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
+import { withUiTranslation } from "@/lib/dom-translate";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -14,9 +15,10 @@ export const Route = createFileRoute("/auth")({
       { property: "og:description", content: "Votre espace client sécurisé." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
-  component: AuthPage,
+  component: withUiTranslation(AuthPage),
 });
 
 const G = () => (
@@ -60,13 +62,13 @@ function AuthPage() {
     <section className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-2">
       <div className="hidden rounded-lg bg-ink p-10 text-ink-foreground lg:block">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Espace client</p>
-        <h1 className="mt-4 text-4xl font-bold">Vos dossiers fiscaux, au même endroit.</h1>
+        <p className="mt-4 font-display text-4xl font-bold">Vos dossiers fiscaux, au même endroit.</p>
         <ul className="mt-8 space-y-3 opacity-85">
           <li>Diagnostic enregistré</li><li>Pièces déposées en sécurité</li><li>Suivi de chaque étape, daté</li><li>Originaux remis dans votre coffre</li>
         </ul>
       </div>
       <div className="mx-auto w-full max-w-md">
-        <h2 className="text-3xl font-bold text-primary">{mode === "up" ? "Créer un compte" : mode === "reset" ? "Mot de passe oublié" : "Se connecter"}</h2>
+        <h1 className="text-3xl font-bold text-primary">{mode === "up" ? "Créer un compte" : mode === "reset" ? "Mot de passe oublié" : "Se connecter"}</h1>
         {mode !== "reset" ? (
           <div className="mt-6 grid gap-3">
             <button type="button" onClick={() => social("google")} className="inline-flex h-11 items-center justify-center gap-2.5 rounded-md border border-[#747775] bg-white px-3 text-sm font-medium text-[#1F1F1F]"><G />Continue with Google</button>

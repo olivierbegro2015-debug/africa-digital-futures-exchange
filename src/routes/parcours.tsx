@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "@/components/site-chrome";
+import { withUiTranslation } from "@/lib/dom-translate";
 
 export const Route = createFileRoute("/parcours")({
   head: () => ({
@@ -11,8 +12,9 @@ export const Route = createFileRoute("/parcours")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://dfe.legalisafrica1.com/parcours" }],
   }),
-  component: Parcours,
+  component: withUiTranslation(Parcours),
 });
 
 const steps = [
@@ -31,7 +33,7 @@ const steps = [
 ];
 
 const phases = [
-  { name: "Préparation", owner: "Vous et LEGALIS AFRICA", items: [["Brouillon", "Dossier ouvert"], ["Informations requises", "Il nous manque des données"], ["Pièces attendues", "Documents à fournir"], ["Prêt pour contrôle", "Dossier complet"]] },
+  { name: "Préparation", owner: "Vous et LEGALIS AFRICA", items: [["Brouillon", "Dossier ouvert"], ["Informations requises", "Il nous manque des données"], ["Pièces attendues", "Documents à fournir"], ["Prêt pour contrôle", "Pièces déposées ; complétude à vérifier par l’équipe"]] },
   { name: "Contrôle", owner: "LEGALIS AFRICA", items: [["En contrôle", "Juriste-fiscaliste en revue"], ["En attente de votre accord", "Vous validez avant dépôt"], ["Prêt à déposer", "Accord reçu"]] },
   { name: "Administration", owner: "Administration compétente", items: [["Dépôt en cours", "Transmission lancée"], ["Déposé", "Dépôt effectué"], ["Accusé reçu", "Référence officielle obtenue"], ["En instruction", "Délais de l’administration"], ["Approuvé officiellement", "Uniquement sur décision vérifiée"]] },
   { name: "Restitution", owner: "LEGALIS AFRICA", items: [["Remis", "Original vérifié, archivé et remis"]] },
@@ -43,7 +45,7 @@ function Parcours() {
   return (
     <>
       <PageIntro eyebrow="Parcours E-DFE" title="Douze étapes, un dossier traçable de bout en bout.">
-        Les délais internes de LEGALIS AFRICA sont toujours affichés séparément de ceux de l’administration.
+        Diagnostic gratuit, prix à confirmer, compte, pièces et contrôle avant dépôt. Aucun paiement intégré à ce stade. Les délais internes sont distincts de ceux de l’administration.
       </PageIntro>
       <section className="mx-auto max-w-7xl px-6 pt-12">
         <ol className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">

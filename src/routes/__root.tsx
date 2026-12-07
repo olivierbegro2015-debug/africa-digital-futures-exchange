@@ -10,6 +10,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -27,16 +28,16 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Page introuvable</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          Cette page n’existe pas ou a été déplacée.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            Retour à l’accueil
           </Link>
         </div>
       </div>
@@ -55,26 +56,26 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          Cette page ne s’est pas chargée
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Une erreur est survenue. Vous pouvez réessayer ou revenir à l’accueil.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
+          <Button
             onClick={() => {
               router.invalidate();
               reset();
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
-          </button>
+            Réessayer
+          </Button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            Retour à l’accueil
           </a>
         </div>
       </div>
@@ -92,13 +93,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#075d30" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "E-DFE" },
-      { title: "E-DFE — Immatriculation fiscale accompagnée" },
-      { name: "description", content: "Préparez, transmettez et suivez votre déclaration fiscale d’existence, de façon traçable, avec LEGALIS AFRICA." },
+      { name: "apple-mobile-web-app-title", content: "E-DFE AFRICA" },
+      { title: "E-DFE AFRICA — Assistance DFE et identité fiscale numérique" },
+      { name: "description", content: "E-DFE AFRICA, assistance à la déclaration fiscale d’existence et à l’identité fiscale numérique avec LEGALIS AFRICA." },
       { name: "author", content: "LEGALIS AFRICA" },
       { name: "google-site-verification", content: "bWxKC722FYa7s-QUxj_DUJO4qIt_RRnkQZ3ik_3k3jg" },
-      { property: "og:title", content: "E-DFE — Immatriculation fiscale accompagnée" },
-      { property: "og:description", content: "Préparez, transmettez et suivez votre déclaration fiscale d’existence, de façon traçable, avec LEGALIS AFRICA." },
+      { property: "og:site_name", content: "E-DFE AFRICA" },
+      { property: "og:title", content: "E-DFE AFRICA — Assistance DFE et identité fiscale numérique" },
+      { property: "og:description", content: "Assistance privée à la déclaration fiscale d’existence et à l’identité fiscale numérique." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -136,8 +138,10 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  useDomTranslation(useUiLang());
+  const router = useRouter();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  // Public routes translate after their own hydration; private routes are client-rendered.
+  useDomTranslation(useUiLang(), /^\/(?:espace|entreprises|coffre|dossiers|administration|back-office)(?:\/|$)/.test(pathname));
   const countryContext = useCountryContext();
   useEffect(() => {
     const code = /^\/pays\/([a-z]{2})(?:\/|$)/.exec(pathname)?.[1];
@@ -145,7 +149,6 @@ function RootComponent() {
     else if (pathname === "/") setCountryContext("ci");
   }, [pathname]);
   const { queryClient } = Route.useRouteContext();
-  const router = useRouter();
   useEffect(() => {
     void import("@/lib/pwa-register").then((module) => module.prepareOfflinePage()).catch(() => {});
   }, [pathname]);

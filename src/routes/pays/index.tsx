@@ -2,19 +2,21 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageIntro } from "@/components/site-chrome";
 import { countries, regions } from "@/lib/countries";
+import { withUiTranslation } from "@/lib/dom-translate";
 
 export const Route = createFileRoute("/pays/")({
   head: () => ({
     meta: [
       { title: "54 pays africains — E-DFE" },
-      { name: "description", content: "E-DFE, E-IFU, E-NINEA, E-KRA PIN… le service d’immatriculation fiscale dans chacun des 54 pays africains." },
+      { name: "description", content: "54 pages d’information fiscale : Côte d’Ivoire validée, autres pays en cours de validation locale avant tout dépôt." },
       { property: "og:title", content: "54 pays africains — E-DFE" },
       { property: "og:description", content: "Un service par pays, nommé d’après sa démarche fiscale locale." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://dfe.legalisafrica1.com/pays" }],
   }),
-  component: Pays,
+  component: withUiTranslation(Pays),
 });
 
 function Pays() {
@@ -24,7 +26,7 @@ function Pays() {
   return (
     <>
       <PageIntro eyebrow="54 pays · 54 packs" title="Votre démarche fiscale, sous son nom local.">
-        DFE en Côte d’Ivoire, IFU au Bénin, NINEA au Sénégal, KRA PIN au Kenya… Chaque pays a son propre site et son propre pack réglementaire.
+        Côte d’Ivoire validée. Les autres pages sont informatives ; un spécialiste local doit confirmer le pays avant tout dépôt auprès de son administration.
       </PageIntro>
       <div className="mx-auto max-w-7xl px-6 pt-10">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un pays ou un identifiant (NIF, IFU, TIN…)" aria-label="Rechercher un pays" className="w-full rounded-md border border-input bg-card px-4 py-3 md:w-96" />
@@ -43,13 +45,16 @@ function Pays() {
                     <span className="text-xs text-muted-foreground">{c.ohada ? "OHADA" : c.region}</span>
                   </div>
                   <p className="mt-3 font-display text-lg font-semibold text-primary">{c.brand}</p>
+                  <p className="text-sm font-medium text-primary">{c.name}</p>
                   <p className="text-sm text-muted-foreground">{c.procedure}</p>
+                  <p className="mt-2 text-xs font-medium text-muted-foreground">{c.validated ? "Pays validé" : "Information · validation locale en attente"}</p>
                 </Link>
               ))}
             </div>
           </section>
         );
       })}
+      {list.length === 0 ? <p role="status" className="mx-auto max-w-7xl px-6 pt-10 text-muted-foreground">Aucun pays ne correspond à votre recherche.</p> : null}
     </>
   );
 }

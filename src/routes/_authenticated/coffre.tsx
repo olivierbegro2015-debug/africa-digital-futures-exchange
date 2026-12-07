@@ -5,6 +5,7 @@ import { FileText, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
 import { kindLabel } from "@/lib/lifecycle";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/coffre")({
   head: () => ({ meta: [{ title: "Coffre-fort — E-DFE" }, { name: "description", content: "Tous vos documents fiscaux, horodatés et réutilisables." }, { property: "og:title", content: "Coffre-fort — E-DFE" }, { property: "og:description", content: "Vos documents fiscaux." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -17,7 +18,7 @@ function Coffre() {
   const [err, setErr] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const docsQ = useQuery({ queryKey: ["vault"], queryFn: async () => {
-    const { data, error } = await supabase.from("case_documents").select("id, name, storage_path, created_at, review_status, case_id, cases(country_code, kind, company_name)").order("created_at", { ascending: false });
+    const { data, error } = await supabase.from("case_documents").select("id, name, storage_path, created_at, review_status, case_id, cases!case_documents_case_id_fkey(country_code, kind, company_name)").order("created_at", { ascending: false });
     if (error) throw error; return data;
   } });
   const sigQ = useQuery({ queryKey: ["vault", "sigs"], queryFn: async () => {
@@ -37,6 +38,7 @@ function Coffre() {
       <p className="mt-2 text-muted-foreground">Tous vos documents, horodatés et stockés de façon privée. Une pièce validée sert pour vos prochaines démarches.</p>
       <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Rechercher un document" placeholder="Rechercher un document…" className="mt-6 w-full max-w-md rounded-md border border-input bg-background px-3 py-2" />
       {err ? <p className="mt-3 text-sm text-destructive" role="alert">{err}</p> : null}
+      {docsQ.isError || sigQ.isError ? <div role="alert" className="mt-4"><p>Le coffre-fort n’a pas pu être chargé. Vos documents n’ont pas été supprimés.</p><Button variant="outline" className="mt-2" onClick={() => { void docsQ.refetch(); void sigQ.refetch(); }}>Réessayer</Button></div> : null}
       <ul className="mt-6 divide-y divide-border rounded-lg border border-border bg-card">
         {docs.map((d) => { const c = d.cases; const country = c ? findCountry(c.country_code) : undefined; return (
           <li key={d.id} className="grid gap-2 p-4 text-sm sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center">
@@ -51,7 +53,7 @@ function Coffre() {
             <span className="text-muted-foreground">{new Date(s.signed_at).toLocaleString("fr-FR")}</span>
           </li>
         ))}
-        {!docsQ.isPending && docs.length === 0 && !(sigQ.data ?? []).length ? <li className="p-6 text-muted-foreground">Aucun document pour l’instant.</li> : null}
+        {docsQ.isSuccess && sigQ.isSuccess && docs.length === 0 && !(sigQ.data ?? []).length ? <li className="p-6 text-muted-foreground">Aucun document pour l’instant.</li> : null}
       </ul>
     </section>
   );

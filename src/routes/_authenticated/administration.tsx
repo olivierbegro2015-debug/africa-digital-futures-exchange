@@ -28,18 +28,18 @@ function Desk() {
     if (error) throw error; return data;
   } });
   useEffect(() => { if (agent.data) setCountryContext(agent.data); }, [agent.data]);
-  if (agent.isPending) return <main className="mx-auto max-w-6xl px-6 py-12">Chargement…</main>;
+  if (agent.isPending) return <section className="mx-auto max-w-6xl px-6 py-12">Chargement…</section>;
   const country = agent.data ? findCountry(agent.data) : undefined;
   if (!country) return (
-    <main className="mx-auto max-w-3xl px-6 py-16">
+    <section className="mx-auto max-w-3xl px-6 py-16">
       <h1 className="text-3xl font-bold text-primary">Guichet administration fiscale</h1>
       <p className="mt-3 text-muted-foreground">Cet espace est réservé aux agents des administrations fiscales habilités par LEGALIS AFRICA. Votre compte n’est rattaché à aucune administration.</p>
-    </main>
+    </section>
   );
   const rows = cases.data ?? [];
   const s = authorityStats(rows);
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{country.flag} {country.name} · Guichet numérique</p>
       <h1 className="mt-2 text-3xl font-bold text-primary">{country.authority}</h1>
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -59,7 +59,7 @@ function Desk() {
         ))}
         {cases.isSuccess && rows.length === 0 ? <li className="rounded-lg border border-dashed border-border p-6 text-center text-muted-foreground">Aucun dossier déposé pour l’instant.</li> : null}
       </ul>
-    </main>
+    </section>
   );
 }
 

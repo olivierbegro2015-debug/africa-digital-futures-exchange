@@ -4,7 +4,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { countries } from "@/lib/countries";
 import { validationLabel } from "@/lib/cases";
 
-export const Route = createFileRoute("/_authenticated/back-office/pays")({ component: Pays });
+export const Route = createFileRoute("/_authenticated/back-office/pays")({
+  head: () => ({ meta: [{ title: "Validation des pays — Back-office E-DFE" }, { name: "description", content: "Vérification privée des procédures locales avant dépôt." }, { property: "og:title", content: "Validation des pays — Back-office E-DFE" }, { property: "og:description", content: "Procédures à valider par les spécialistes locaux." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
+  component: Pays,
+});
 
 function Pays() {
   const q = useQuery({ queryKey: ["staff", "validations"], queryFn: async () => {

@@ -4,36 +4,37 @@ import { ArrowRight, BarChart3, CheckCircle2, ChevronDown, FileText, Headphones,
 import { services } from "@/lib/services";
 import hero from "@/assets/heroes/ci.json";
 import { Button } from "@/components/ui/button";
+import { withUiTranslation } from "@/lib/dom-translate";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "E-DFE — Déclaration fiscale d’existence dans 54 pays africains" },
-      { name: "description", content: "Préparez, transmettez, suivez et récupérez vos dossiers d’immatriculation fiscale (DFE, IFU, NINEA, NIF, TIN…) avec LEGALIS AFRICA." },
-      { property: "og:title", content: "E-DFE — Votre déclaration fiscale d’existence, simplifiée et sécurisée" },
-      { property: "og:description", content: "Immatriculation fiscale dans 54 pays africains, synchronisée avec SANKOFA ONE." },
+      { title: "E-DFE AFRICA — Assistance DFE et identité fiscale numérique" },
+      { name: "description", content: "Diagnostic gratuit, préparation et suivi de dossiers DFE avec LEGALIS AFRICA. Côte d’Ivoire validée ; autres pays en validation locale." },
+      { property: "og:title", content: "E-DFE AFRICA — Assistance DFE et identité fiscale numérique" },
+      { property: "og:description", content: "Assistance privée à la déclaration fiscale d’existence, sans délivrance d’acte officiel par E-DFE." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: hero.url },
-      { name: "twitter:image", content: hero.url },
+      { property: "og:url", content: "https://dfe.legalisafrica1.com/" },
+      { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://dfe.legalisafrica1.com/" }],
   }),
-  component: Index,
+  component: withUiTranslation(Index),
 });
 
 const steps = [
-  { icon: UserPlus, t: "Créez votre compte", d: "Inscription rapide et sécurisée pour votre entreprise." },
-  { icon: FileText, t: "Préparez votre dossier", d: "Un parcours guidé avec des formulaires adaptatifs." },
-  { icon: Send, t: "Transmettez en ligne", d: "Envoi sécurisé à l’administration fiscale compétente." },
-  { icon: BarChart3, t: "Suivez et récupérez", d: "Suivi en temps réel et récupération de vos documents officiels." },
+  { icon: FileText, t: "Faites le diagnostic", d: "Gratuit : vérifier la bonne démarche et éviter un doublon." },
+  { icon: UserPlus, t: "Consultez les prix, puis créez votre compte", d: "Honoraires privés séparés des frais officiels éventuels." },
+  { icon: UploadCloud, t: "Déposez vos pièces", d: "Liste par pays et forme, puis contrôle par l’équipe." },
+  { icon: BarChart3, t: "Suivez votre dossier", d: "Statut administratif affiché seulement avec une preuve officielle." },
 ];
 
 const faq = [
   ["Qu’est-ce que la déclaration fiscale d’existence (DFE) ?", "C’est la démarche qui fait exister votre entreprise auprès de l’administration fiscale et lui attribue un identifiant. Son nom change selon le pays : DFE, IFU, NINEA, NIF, TIN, KRA PIN…"],
-  ["Dans quels pays la plateforme est-elle disponible ?", "Dans les 54 pays africains, chacun avec son propre site et son propre pack réglementaire."],
+  ["Dans quels pays la plateforme est-elle disponible ?", "La Côte d’Ivoire est le pays validé. Les 53 autres pages pays sont informatives et en cours de validation locale : aucun dépôt n’y est présenté comme opérationnel."],
   ["Quels types d’entreprises peuvent l’utiliser ?", "Entreprises en création, sociétés déjà immatriculées, entreprises étrangères, entrepreneurs individuels et partenaires (experts-comptables, guichets)."],
-  ["Mes données sont-elles sécurisées ?", "Oui : chaque client n’accède qu’à ses propres dossiers, les pièces sont stockées dans un espace privé et chaque action est tracée."],
-  ["Délivrez-vous l’acte officiel ?", "Non. La décision et l’identifiant appartiennent à l’administration : nous préparons, déposons par canal autorisé, suivons et vous remettons l’original délivré."],
+  ["Comment mes données sont-elles protégées ?", "Les pièces sont stockées dans un espace privé et l’accès aux dossiers est limité au client et aux personnes habilitées."],
+  ["Délivrez-vous l’acte officiel ?", "Non. E-DFE ne crée ni NCC ni DFE. La décision et l’identifiant appartiennent à l’administration ; un statut officiel n’est affiché qu’avec une preuve."],
 ];
 
 function Index() {
@@ -44,16 +45,16 @@ function Index() {
         <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/90 to-ink/55" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-12 md:py-20">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/25 px-3 py-1 text-xs"><Zap className="h-3.5 w-3.5 text-gold" />E-DFE · Service privé LEGALIS AFRICA</span>
-            <h1 className="mt-6 max-w-4xl text-4xl leading-[1.08] md:text-6xl">Votre déclaration fiscale d’existence, <span className="text-gold">simplifiée</span> et <span className="text-gold">sécurisée</span></h1>
+            <span className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/25 px-3 py-1 text-xs"><Zap className="h-3.5 w-3.5 text-gold" />E-DFE AFRICA · Service privé LEGALIS AFRICA</span>
+            <h1 className="mt-6 max-w-4xl text-4xl leading-[1.08] md:text-6xl">Assistance à la déclaration fiscale d’existence et à <span className="text-gold">l’identité fiscale numérique</span></h1>
             <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 text-sm">
-              {[[ShieldCheck, "Conforme", "Réglementations locales"], [Zap, "Rapide", "De bout en bout"], [Lock, "Sécurisé", "Données protégées"]].map(([I, t, d]) => {
+              {[[ShieldCheck, "Gratuit", "Diagnostic sans engagement"], [Zap, "Côte d’Ivoire", "Pays validé"], [Lock, "Privé", "Pièces protégées"]].map(([I, t, d]) => {
                 const Icon = I as typeof Zap;
                 return <div key={t as string} className="flex gap-2"><Icon className="h-5 w-5 shrink-0 text-gold" /><div><p className="font-semibold">{t as string}</p><p className="text-xs opacity-70">{d as string}</p></div></div>;
               })}
             </div>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Button asChild className="h-auto bg-accent px-6 py-3.5 font-bold text-accent-foreground hover:bg-accent/90"><Link to="/diagnostic">Commencer <ArrowRight className="h-4 w-4" /></Link></Button>
+              <Button asChild className="h-auto bg-accent px-6 py-3.5 font-bold text-accent-foreground hover:bg-accent/90"><Link to="/diagnostic">Faire le diagnostic gratuit <ArrowRight className="h-4 w-4" /></Link></Button>
               <Button asChild variant="outline" className="h-auto border-ink-foreground/40 bg-transparent px-6 py-3.5 text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"><Link to="/parcours"><PlayCircle className="h-4 w-4" />Voir le parcours</Link></Button>
             </div>
           </div>
@@ -65,7 +66,7 @@ function Index() {
           <p className="font-semibold text-primary">Plateformes<br />partenaires</p>
           <Partner name="SANKOFA ONE" sub="Guichet numérique de l’entrepreneur africain" />
           <Partner name="LEGALIS AFRICA" sub="Cabinet digital juridique, fiscal et comptable" />
-          <Link to="/sankofa" className="rounded-lg bg-accent/20 px-4 py-3 text-sm font-semibold text-primary">Un écosystème intégré →</Link>
+          <Link to="/sankofa" className="rounded-lg bg-accent/20 px-4 py-3 text-sm font-semibold text-primary">Voir l’état des connexions →</Link>
         </div>
       </section>
 
@@ -73,7 +74,7 @@ function Index() {
 
       <section className="mx-auto max-w-7xl px-6 py-20 text-center">
         <h2 className="text-3xl text-primary md:text-4xl">Comment ça marche ?</h2>
-        <p className="mt-3 text-muted-foreground">Un parcours simple, guidé et 100 % digital, de la préparation à l’obtention de vos attestations.</p>
+        <p className="mt-3 text-muted-foreground">Diagnostic, prix, compte, pièces, contrôle, puis suivi. Certaines étapes administratives restent manuelles.</p>
         <div className="mt-12 grid gap-6 text-left sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <div key={s.t} className="relative rounded-xl bg-card p-6 shadow-sm ring-1 ring-border">
@@ -87,8 +88,8 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-20 text-center">
-        <h2 className="text-3xl text-primary md:text-4xl">Des fonctionnalités puissantes, pensées <span className="text-gold">pour l’Afrique</span></h2>
-        <p className="mt-3 text-muted-foreground">Une plateforme complète qui automatise, sécurise et accélère votre conformité fiscale.</p>
+        <h2 className="text-3xl text-primary md:text-4xl">Des services pensés <span className="text-primary">pour l’Afrique</span></h2>
+        <p className="mt-3 text-muted-foreground">Préparation numérique, contrôle humain et traçabilité, selon les pays validés.</p>
         <div className="mt-12 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-6">
           {services.slice(0, 6).map((s) => (
             <Link key={s.id} to="/services" hash={s.id} className="rounded-xl bg-card p-5 shadow-sm ring-1 ring-border hover:ring-primary">
@@ -104,14 +105,14 @@ function Index() {
         <div className="bg-hero rounded-xl p-8 text-ink-foreground">
           <h2 className="text-2xl">Un parcours de confiance, de bout en bout</h2>
           <ul className="mt-6 space-y-3">
-            {["Conformité réglementaire par pays", "Contrôles et validations automatisés", "Traçabilité complète des actions", "Données chiffrées et hautement sécurisées", "Attestations officielles récupérables en ligne"].map((t) => (
+            {["Règles appliquées après validation locale", "Contrôle des pièces par l’équipe", "Historique des statuts", "Espace documentaire privé", "Original officiel remis seulement après délivrance prouvée"].map((t) => (
               <li key={t} className="flex gap-2"><CheckCircle2 className="h-5 w-5 shrink-0 text-gold" />{t}</li>
             ))}
           </ul>
         </div>
         <div className="rounded-xl bg-card p-8 ring-1 ring-border">
-          <h2 className="text-2xl text-primary">Intégrations natives</h2>
-          <p className="mt-1 text-muted-foreground">Une plateforme connectée à l’écosystème fiscal africain.</p>
+          <h2 className="text-2xl text-primary">Écosystème partenaire</h2>
+          <p className="mt-1 text-muted-foreground">Les échanges de données client dépendent de votre accord et d’une connexion active.</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Partner name="SANKOFA ONE" sub="Guichet numérique de l’entrepreneur africain" boxed />
             <Partner name="LEGALIS AFRICA" sub="Cabinet digital juridique, fiscal et comptable" boxed />
@@ -143,7 +144,7 @@ function Index() {
       <section className="mx-auto max-w-7xl px-6">
         <div className="bg-hero grid items-center gap-6 rounded-xl px-8 py-10 text-ink-foreground md:grid-cols-[1fr_1fr_auto]">
           <h2 className="text-3xl">Prêt à simplifier votre conformité fiscale <span className="text-gold">en Afrique</span> ?</h2>
-          <p className="opacity-80">Ouvrez votre dossier en quelques minutes et suivez chaque étape jusqu’à la remise de vos documents officiels.</p>
+          <p className="opacity-80">Commencez gratuitement, consultez les prix, puis ouvrez un dossier préparatoire si la démarche vous concerne.</p>
           <Link to="/diagnostic" className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3.5 font-bold text-accent-foreground">Commencer maintenant <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </section>
@@ -156,7 +157,7 @@ function Partner({ name, sub, boxed }: { name: string; sub: string; boxed?: bool
     <div className={boxed ? "rounded-lg p-4 ring-1 ring-border" : ""}>
       <p className="text-lg font-extrabold text-primary">{name}</p>
       <p className="text-xs text-muted-foreground">{sub}</p>
-      {boxed ? <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-accent/20 px-2 py-0.5 text-xs font-semibold text-primary"><CheckCircle2 className="h-3 w-3" />Intégré</span> : null}
+      {boxed ? <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-accent/20 px-2 py-0.5 text-xs font-semibold text-primary"><CheckCircle2 className="h-3 w-3" />Partenaire</span> : null}
     </div>
   );
 }

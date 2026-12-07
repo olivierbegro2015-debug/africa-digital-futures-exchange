@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageIntro } from "@/components/site-chrome";
 import { services } from "@/lib/services";
+import { withUiTranslation } from "@/lib/dom-translate";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -12,15 +13,16 @@ export const Route = createFileRoute("/services")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://dfe.legalisafrica1.com/services" }],
   }),
-  component: Services,
+  component: withUiTranslation(Services),
 });
 
 function Services() {
   return (
     <>
       <PageIntro eyebrow="Expertises" title="Tout le cycle de l’immatriculation fiscale, sous un même toit.">
-        Automatisation contrôlée, expertise humaine et traçabilité complète.
+        Assistance privée et contrôle humain. Les dépôts exigent un pays validé ; les connexions partenaires et services proposés ne sont pas tous activés.
       </PageIntro>
       <div className="mx-auto max-w-7xl px-6 pt-8">
         {services.map((s, i) => (

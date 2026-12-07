@@ -16,6 +16,7 @@ import { SignaturePad } from "@/components/signature-pad";
 import { changeDocuments, kindLabel, type ChangeKind } from "@/lib/lifecycle";
 import { LocationPanel } from "@/components/location-panel";
 import { setCountryContext } from "@/lib/country-context";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/dossiers/$id")({
   head: () => ({ meta: [{ title: "Mon dossier — E-DFE" }, { name: "description", content: "Pièces et suivi du dossier." }, { property: "og:title", content: "Mon dossier — E-DFE" }, { property: "og:description", content: "Suivi du dossier." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -98,6 +99,7 @@ function Dossier() {
   const c = caseQ.data;
   useEffect(() => { if (c?.country_code) setCountryContext(c.country_code); }, [c?.country_code]);
   if (caseQ.isPending) return <p className="mx-auto max-w-7xl px-6 py-12 text-muted-foreground">Chargement…</p>;
+  if (caseQ.isError) return <section role="alert" className="mx-auto max-w-7xl px-6 py-12"><p>Votre dossier n’a pas pu être chargé. Réessayez sans créer un nouveau dossier.</p><Button className="mt-3" onClick={() => caseQ.refetch()}>Réessayer</Button></section>;
   if (!c) return <div className="mx-auto max-w-7xl px-6 py-12"><p>Dossier introuvable.</p><Link to="/espace" className="underline">Mes dossiers</Link></div>;
   const country = findCountry(c.country_code);
   const form = (c.legal_form ?? null) as LegalForm | null;
@@ -114,6 +116,8 @@ function Dossier() {
       <Link to="/espace" className="text-sm text-muted-foreground underline">Mes dossiers</Link>
       <h1 className="mt-4 text-4xl font-bold text-primary">{country?.flag} {country?.brand} — {country?.name}</h1>
       <p className="mt-2 text-muted-foreground">{c.procedure}{c.company_name ? <> · <span translate="no">{c.company_name}</span></> : null}</p>
+      {country && !country.validated ? <p role="status" className="mt-4 border-l-4 border-accent bg-secondary p-3 text-sm">Dossier préparatoire uniquement. Le pays doit être validé localement avant tout dépôt fiscal.</p> : null}
+      {docsQ.isError || eventsQ.isError ? <div role="alert" className="mt-4"><p>Les pièces ou l’historique n’ont pas pu être chargés.</p><Button variant="outline" className="mt-2" onClick={() => { void docsQ.refetch(); void eventsQ.refetch(); }}>Réessayer</Button></div> : null}
       <button onClick={() => window.print()} className="mt-3 text-sm text-primary underline print:hidden">Imprimer le rapport du dossier</button>
       {c.official_tax_id ? <p className="mt-4 rounded-md bg-accent/15 p-3 text-sm">{country?.taxIdLong ?? "Numéro fiscal"} délivré par l’administration : <b translate="no">{c.official_tax_id}</b> — le document officiel est dans vos pièces.</p> : null}
       {c.status === "DATA_REQUIRED" && c.authority_note ? <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">L’administration fiscale demande un complément : <span translate="no">{c.authority_note}</span></p> : null}
@@ -129,6 +133,7 @@ function Dossier() {
           ))}
         </ol>
       </div>
+      {missing.length > 0 && ["READY_FOR_REVIEW", "IN_REVIEW"].includes(c.status) ? <p role="status" className="mt-4 border-l-4 border-accent bg-secondary p-3 text-sm">Le contrôle a commencé, mais des pièces restent manquantes. Ce statut ne signifie pas que le dossier est complet ni prêt à déposer.</p> : null}
 
       <RccmStep c={c} docs={docs} mode="client" />
       {c.country_code === "ci" && !isChange ? <LocationPanel caseId={c.id} companyName={c.company_name} stored={c.location_data} readOnly={registered} /> : null}
@@ -191,7 +196,7 @@ function Dossier() {
           {upload.isPending ? <p className="mt-3 text-sm text-muted-foreground">Envoi et lecture automatique en cours…</p> : null}
           {err ? <p className="mt-3 text-sm text-destructive" role="alert">{err}</p> : null}
           <ul className="mt-4 space-y-2">
-            {docs.map((d) => { const ai = d.ai_check as AiCheck | null; return <li key={d.id} className="text-sm"><div className="flex items-center gap-2"><FileText className="h-4 w-4 shrink-0 text-muted-foreground" /><span className="truncate">{d.name}</span>{d.review_status === "ACCEPTED" ? <span className="shrink-0 text-xs text-accent">Acceptée</span> : d.review_status === "REJECTED" ? <span className="shrink-0 text-xs text-destructive">Refusée{d.review_note ? ` : ${d.review_note}` : ""}</span> : null}</div>{ai && ai.status !== "manual" ? <p className={`ml-6 text-xs ${ai.status === "ok" ? "text-muted-foreground" : "text-destructive"}`}>Lecture automatique : {ai.status === "ok" ? "lisible" : ai.status === "unreadable" ? "illisible, merci de redéposer" : ai.status === "warning" ? "à vérifier" : "indisponible"} — <span translate="no">{ai.summary}</span></p> : null}</li>; })}
+            {docs.map((d) => { const ai = d.ai_check as AiCheck | null; return <li key={d.id} className="text-sm"><div className="flex flex-wrap items-start gap-2"><FileText className="h-4 w-4 shrink-0 text-muted-foreground" /><span className="min-w-0 flex-1 break-words" translate="no">{d.name}</span>{d.review_status === "ACCEPTED" ? <span className="text-xs text-primary">Acceptée</span> : d.review_status === "REJECTED" ? <span className="w-full break-words text-xs text-destructive">Refusée{d.review_note ? <> : <span translate="no">{d.review_note}</span></> : null}</span> : null}</div>{ai && ai.status !== "manual" ? <p className={`ml-6 text-xs ${ai.status === "ok" ? "text-muted-foreground" : "text-destructive"}`}>Lecture automatique : {ai.status === "ok" ? "lisible" : ai.status === "unreadable" ? "illisible, merci de redéposer" : ai.status === "warning" ? "à vérifier" : "indisponible"} — <span translate="no">{ai.summary}</span></p> : null}</li>; })}
           </ul>
           <p className="mt-3 text-xs text-muted-foreground">La lecture automatique est une aide : seule notre équipe accepte ou refuse une pièce.</p>
         </div>

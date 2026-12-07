@@ -1,10 +1,12 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FolderOpen, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
-import { PENDING_KEY, progressStep, statusLabel, statusOrder, type PendingDiagnostic } from "@/lib/cases";
+import { PENDING_KEY, progressStep, statusLabel, statusOrder } from "@/lib/cases";
+import { parseDiagnosticHandoff, type DiagnosticHandoff } from "@/lib/diagnostic-handoff";
+import { Button } from "@/components/ui/button";
 import type { Json } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/_authenticated/espace")({
@@ -31,24 +33,35 @@ function AgentLink() {
 function Espace() {
   const qc = useQueryClient();
   const navigate = useNavigate();
-  const { data: cases = [], isPending } = useQuery(casesQuery);
+  const casesQ = useQuery(casesQuery);
+  const { data: cases = [], isPending } = casesQ;
+  const [pending, setPending] = useState<DiagnosticHandoff | null>(null);
   const create = useMutation({
-    mutationFn: async (p: PendingDiagnostic) => {
+    mutationFn: async (p: DiagnosticHandoff) => {
       const c = findCountry(p.country);
-      const { data, error } = await supabase.from("cases").insert({ country_code: p.country.toLowerCase(), procedure: c?.procedure ?? "Immatriculation fiscale", outcome: p.outcome, diagnostic: p.answers as { [key: string]: Json } }).select("id").single();
+      // Reuse the same owner-scoped id after a lost response instead of opening a duplicate.
+      const existing = await supabase.from("cases").select("id").eq("id", p.caseId).maybeSingle();
+      if (existing.error) throw existing.error;
+      if (existing.data) return existing.data.id;
+      const { data, error } = await supabase.from("cases").insert({ id: p.caseId, country_code: p.country.toLowerCase(), procedure: c?.procedure ?? "Immatriculation fiscale", outcome: p.outcome, diagnostic: p.answers as { [key: string]: Json } }).select("id").single();
       if (error) throw error;
       return data.id;
     },
-    onSuccess: (id) => { qc.invalidateQueries({ queryKey: ["cases"] }); navigate({ to: "/dossiers/$id", params: { id } }); },
+    onSuccess: (id) => {
+      try { sessionStorage.removeItem(PENDING_KEY); } catch { /* The stable id prevents duplicate retries. */ }
+      setPending(null); qc.invalidateQueries({ queryKey: ["cases"] }); navigate({ to: "/dossiers/$id", params: { id } });
+    },
   });
   const done = useRef(false);
   useEffect(() => {
     if (done.current) return;
     done.current = true;
-    const raw = sessionStorage.getItem(PENDING_KEY);
-    if (!raw) return;
-    sessionStorage.removeItem(PENDING_KEY);
-    try { create.mutate(JSON.parse(raw) as PendingDiagnostic); } catch { /* ignore malformed */ }
+    try {
+      const raw = sessionStorage.getItem(PENDING_KEY);
+      const value = raw ? parseDiagnosticHandoff(raw) : null;
+      if (!value) return;
+      setPending(value); create.mutate(value);
+    } catch { /* Storage is optional; the diagnostic remains on its original page. */ }
   }, [create]);
 
   return (
@@ -72,11 +85,12 @@ function Espace() {
         <Stat n={cases.filter((c) => c.status === "DELIVERED").length} l="Remis" />
       </div>
       {create.isPending ? <p className="mt-8 text-muted-foreground">Ouverture de votre dossier…</p> : null}
-      {isPending ? <p className="mt-8 text-muted-foreground">Chargement…</p> : cases.length === 0 ? (
+      {create.isError && pending ? <div role="alert" className="mt-6 border-l-4 border-destructive bg-secondary p-4"><p>L’ouverture du dossier a échoué. Votre diagnostic est conservé pour réessayer.</p><Button className="mt-3" onClick={() => create.mutate(pending)}>Réessayer l’ouverture</Button></div> : null}
+      {casesQ.isError ? <div role="alert" className="mt-8"><p>Vos dossiers n’ont pas pu être chargés.</p><Button variant="outline" className="mt-3" onClick={() => casesQ.refetch()}>Réessayer</Button></div> : isPending ? <p className="mt-8 text-muted-foreground">Chargement…</p> : cases.length === 0 ? (
         <div className="mt-8 rounded-lg border border-dashed border-border p-10 text-center">
           <FolderOpen className="mx-auto h-8 w-8 text-muted-foreground" />
           <p className="mt-3 font-medium">Aucun dossier pour l’instant</p>
-          <p className="text-sm text-muted-foreground">Faites le diagnostic : il ouvre votre dossier automatiquement.</p>
+          <p className="text-sm text-muted-foreground">Faites le diagnostic gratuit, consultez les tarifs, puis choisissez d’ouvrir un dossier préparatoire.</p>
         </div>
       ) : (
         <ul className="mt-8 grid gap-3">

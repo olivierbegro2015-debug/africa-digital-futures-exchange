@@ -18,7 +18,7 @@ const nav = [
 
 const partnerLinks = [
   { href: "https://www.sankofaone.com/", label: "SANKOFA ONE" },
-  { href: "https://legalisafrica1.com/", label: "LEGALIS AFRICA" },
+  { href: "https://www.legalisafrica1.com/", label: "LEGALIS AFRICA" },
 ] as const;
 
 export function SiteHeader() {
