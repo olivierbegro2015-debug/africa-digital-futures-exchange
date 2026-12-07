@@ -30,6 +30,7 @@ export async function verifyCinetPayPayment(expected: ExpectedPayment): Promise<
   const response = await fetch("https://api-checkout.cinetpay.com/v2/payment/check", {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ apikey: key, site_id: site, transaction_id: e.reference }), cache: "no-store", redirect: "manual",
+    signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) {
     const body = (await response.text()).replaceAll(key, "[redacted]");
