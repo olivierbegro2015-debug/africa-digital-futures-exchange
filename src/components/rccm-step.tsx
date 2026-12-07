@@ -16,11 +16,11 @@ export function RccmStep({ c, docs, mode }: { c: C; docs: D[]; mode: "client" | 
   const ok = () => { setErr(""); qc.invalidateQueries({ queryKey: ["case", c.id] }); qc.invalidateQueries({ queryKey: ["staff"] }); };
   const send = useMutation({
     mutationFn: async () => { const { error } = await supabase.rpc("client_set_rccm", { _case_id: c.id, _number: num, _doc_id: doc }); if (error) throw error; },
-    onSuccess: ok, onError: () => setErr("Indiquez le numéro RCCM et choisissez la pièce justificative."),
+    onSuccess: ok, onError: () => setErr(!num.trim() || !doc ? "Indiquez le numéro RCCM et choisissez la pièce justificative." : "L’envoi a échoué. Réessayez dans un instant."),
   });
   const decide = useMutation({
     mutationFn: async (approve: boolean) => { const { error } = await supabase.rpc("staff_verify_rccm", { _case_id: c.id, _approve: approve, _note: note }); if (error) throw error; },
-    onSuccess: () => { setNote(""); ok(); }, onError: () => setErr("Pour refuser, indiquez un motif."),
+    onSuccess: () => { setNote(""); ok(); }, onError: (_e, approve) => setErr(!approve && !note.trim() ? "Pour refuser, indiquez un motif." : "La décision n’a pas pu être enregistrée. Réessayez."),
   });
   if (c.kind !== "REGISTRATION") return null;
   const proof = docs.find((d) => d.id === c.rccm_document_id);
@@ -34,6 +34,8 @@ export function RccmStep({ c, docs, mode }: { c: C; docs: D[]; mode: "client" | 
       </div>
       <p className="mt-1 text-sm text-muted-foreground">Le dépôt fiscal n’est possible qu’après vérification du RCCM par l’équipe.</p>
       {c.rccm_number ? <p className="mt-3 text-sm">N° RCCM : <b translate="no">{c.rccm_number}</b>{proof ? <> · preuve : <button onClick={() => view(proof.storage_path)} className="text-primary underline" translate="no">{proof.name}</button></> : null}</p> : null}
+      {c.rccm_status === "VERIFIED" ? <p className="mt-2 text-sm text-primary">RCCM vérifié : le dossier peut passer au dépôt fiscal.</p> : null}
+      {c.rccm_status === "PENDING" && mode === "client" ? <p className="mt-2 text-sm text-muted-foreground">Votre RCCM est en cours de vérification par l’équipe.</p> : null}
       {c.rccm_status === "REJECTED" && c.rccm_note ? <p role="alert" className="mt-2 text-sm text-destructive">Motif du refus : <span translate="no">{c.rccm_note}</span></p> : null}
       {mode === "client" && (c.rccm_status === "MISSING" || c.rccm_status === "REJECTED") ? (
         <form className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]" onSubmit={(e) => { e.preventDefault(); send.mutate(); }}>
