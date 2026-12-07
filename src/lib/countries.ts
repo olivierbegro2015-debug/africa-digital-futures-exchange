@@ -62,22 +62,32 @@ const rows: Row[] = [
 ];
 
 export type UiLang = "fr" | "en" | "pt" | "es" | "ar";
-// Language of the country page headline: first official language listed.
-const uiLangOf = (lang: string): UiLang => {
-  const first = lang.split("/")[0]?.trim() ?? "";
-  return first === "Anglais" ? "en" : first === "Portugais" ? "pt" : first === "Espagnol" ? "es" : first === "Arabe" ? "ar" : first === "Français" ? "fr" : "en";
+// Supported interface languages, separate from the pack's administrative-language wording.
+const languageCodes: Record<string, UiLang> = { Français: "fr", Anglais: "en", Portugais: "pt", Espagnol: "es", Arabe: "ar" };
+const countryLanguages: Record<string, UiLang[]> = {
+  cm: ["fr", "en"], gq: ["es", "fr", "pt"], bi: ["fr", "en"], km: ["fr", "ar"],
+  // French is a service language here, not an official language.
+  ma: ["ar"], dz: ["ar"], tn: ["ar"], mr: ["ar"],
+};
+const uiLanguagesOf = (code: string, lang: string): UiLang[] => {
+  const supported = countryLanguages[code] ?? lang.split("/").flatMap((name) => {
+    const language = languageCodes[name.trim()];
+    return language ? [language] : [];
+  });
+  return supported.length ? supported : ["en"];
 };
 
 export type Country = {
   code: string; name: string; flag: string; region: Region; ohada: boolean; uemoa: boolean;
   procedure: string; taxId: string; taxIdLong: string; authority: string; lang: string;
-  brand: string; validated: boolean; ui: UiLang;
+  brand: string; validated: boolean; ui: UiLang; uiLanguages: UiLang[];
 };
 
 export const countries: Country[] = rows.map(([code, name, flag, region, ohada, uemoa, procedure, taxId, taxIdLong, authority, lang]) => ({
   code, name, flag, region, ohada, uemoa, procedure, taxId, taxIdLong, authority, lang,
   brand: `E-${taxId.replace(/\s+/g, "-").toUpperCase()}`,
-  ui: uiLangOf(lang),
+  ui: uiLanguagesOf(code, lang)[0] ?? "en",
+  uiLanguages: uiLanguagesOf(code, lang),
   validated: code === "ci",
 }));
 

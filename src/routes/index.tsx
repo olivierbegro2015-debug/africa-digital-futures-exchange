@@ -14,6 +14,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Immatriculation fiscale dans 54 pays africains, synchronisée avec SANKOFA ONE." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: hero.url },
+      { name: "twitter:image", content: hero.url },
     ],
   }),
   component: Index,

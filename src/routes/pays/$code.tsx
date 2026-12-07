@@ -24,11 +24,13 @@ export const Route = createFileRoute("/pays/$code")({
     const c = loaderData?.country;
     const title = c ? `${c.brand} ${c.name} — ${c.procedure}` : "Pays — E-DFE";
     const desc = c ? `${c.procedure} (${c.taxId}) en ${c.name} : préparation, dépôt assisté et suivi, avec LEGALIS AFRICA.` : "Pays couverts.";
+    const image = c ? heroFor(c.code) : null;
     return {
       meta: [
         { title }, { name: "description", content: desc },
         { property: "og:title", content: title }, { property: "og:description", content: desc },
         { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
+        ...(image?.startsWith("https://") ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
         ...(c ? [] : [{ name: "robots", content: "noindex" }]),
       ],
     };

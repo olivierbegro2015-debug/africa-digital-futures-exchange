@@ -30,3 +30,5 @@
 - [x] Photo sous l’accueil : homme souriant tenant son document fiscal, déjà présente et conservée sur tous les accueils.
 
 - [x] Sélection pays : appliquer automatiquement sa langue officielle, même après un choix manuel précédent.
+- [x] Pays multilingues : choix explicite parmi les langues disponibles, correction du repli de Madagascar ; 32 tests réussis et sélection vérifiée sur mobile/ordinateur.
+- [x] Préciser les automatisations actives et les limites : contrôle humain, preuve officielle, configurations de paiement/e-mails/SANKOFA encore attendues.
