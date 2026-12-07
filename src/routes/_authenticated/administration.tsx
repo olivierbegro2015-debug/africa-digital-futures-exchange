@@ -5,9 +5,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
 import { countryStatusLabel } from "@/lib/cases";
 import { authorityStats } from "@/lib/authority";
+import { useServerFn } from "@tanstack/react-start";
+import { actOnCase } from "@/lib/case-actions.functions";
 
 export const Route = createFileRoute("/_authenticated/administration")({
-  head: () => ({ meta: [{ title: "Guichet administration fiscale — E-DFE" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Guichet administration fiscale — E-DFE" }, { name: "description", content: "Réception, compléments et délivrance officielle des dossiers par les agents habilités." }, { property: "og:title", content: "Guichet administration fiscale — E-DFE" }, { property: "og:description", content: "Espace sécurisé des agents fiscaux habilités par pays." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: Desk,
 });
 
@@ -20,7 +22,7 @@ function Desk() {
   } });
   const cases = useQuery({ enabled: !!agent.data, queryKey: ["agent", "cases"], queryFn: async () => {
     const { data, error } = await supabase.from("cases").select("id,company_name,legal_form,status,kind,updated_at,created_at,official_tax_id,authority_note,authority_decided_at,user_id")
-      .eq("country_code", agent.data!).order("updated_at", { ascending: false });
+      .eq("country_code", agent.data ?? "").order("updated_at", { ascending: false });
     if (error) throw error; return data;
   } });
   if (agent.isPending) return <main className="mx-auto max-w-6xl px-6 py-12">Chargement…</main>;
@@ -61,6 +63,7 @@ function Desk() {
 type Row = { id: string; user_id: string; status: string; official_tax_id: string | null; authority_note: string | null };
 function CaseDetail({ c, taxIdLabel }: { c: Row; taxIdLabel: string }) {
   const qc = useQueryClient();
+  const action = useServerFn(actOnCase);
   const [note, setNote] = useState("");
   const [taxId, setTaxId] = useState("");
   const [file, setFile] = useState<File | null>(null);
@@ -75,7 +78,7 @@ function CaseDetail({ c, taxIdLabel }: { c: Row; taxIdLabel: string }) {
     if (data) window.open(data.signedUrl, "_blank", "noopener");
   };
   const start = useMutation({ mutationFn: async () => { const { error } = await supabase.rpc("authority_start_review", { _case_id: c.id }); if (error) throw error; }, onSuccess: done, onError: () => setErr("Action impossible.") });
-  const ask = useMutation({ mutationFn: async () => { const { error } = await supabase.rpc("authority_request_info", { _case_id: c.id, _note: note }); if (error) throw error; }, onSuccess: () => { setNote(""); done(); }, onError: () => setErr("Indiquez le motif du complément.") });
+  const ask = useMutation({ mutationFn: async () => { await action({ data: { action: "request-info", caseId: c.id, note } }); }, onSuccess: () => { setNote(""); done(); }, onError: () => setErr("Indiquez le motif du complément.") });
   const issue = useMutation({
     mutationFn: async () => {
       if (!file || !taxId.trim()) throw new Error("missing");
@@ -83,8 +86,7 @@ function CaseDetail({ c, taxIdLabel }: { c: Row; taxIdLabel: string }) {
       const path = `${c.user_id}/${c.id}/officiel-${Date.now()}.${ext}`;
       const up = await supabase.storage.from("case-documents").upload(path, file, { contentType: file.type });
       if (up.error) throw up.error;
-      const { error } = await supabase.rpc("authority_issue", { _case_id: c.id, _tax_id: taxId, _path: path });
-      if (error) throw error;
+      await action({ data: { action: "issue", caseId: c.id, taxId, path } });
     },
     onSuccess: done, onError: () => setErr("Saisissez le numéro et joignez le document officiel (PDF, JPEG ou PNG, 10 Mo max)."),
   });

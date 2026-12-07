@@ -32,6 +32,7 @@ import { Route as AuthenticatedBackOfficeEquipeRouteImport } from './routes/_aut
 import { Route as AuthenticatedBackOfficePaysRouteImport } from './routes/_authenticated/back-office/pays'
 import { Route as AuthenticatedDossiersIdRouteImport } from './routes/_authenticated/dossiers.$id'
 import { Route as AuthenticatedBackOfficePaysCodeRouteImport } from './routes/_authenticated/back-office/pays.$code'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -155,6 +156,12 @@ const AuthenticatedBackOfficePaysCodeRoute =
     path: '/$code',
     getParentRoute: () => AuthenticatedBackOfficePaysRoute,
   } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -179,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/dossiers/$id': typeof AuthenticatedDossiersIdRoute
   '/back-office/': typeof AuthenticatedBackOfficeIndexRoute
   '/back-office/pays/$code': typeof AuthenticatedBackOfficePaysCodeRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -202,6 +210,7 @@ export interface FileRoutesByTo {
   '/dossiers/$id': typeof AuthenticatedDossiersIdRoute
   '/back-office': typeof AuthenticatedBackOfficeIndexRoute
   '/back-office/pays/$code': typeof AuthenticatedBackOfficePaysCodeRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -228,6 +237,7 @@ export interface FileRoutesById {
   '/_authenticated/dossiers/$id': typeof AuthenticatedDossiersIdRoute
   '/_authenticated/back-office/': typeof AuthenticatedBackOfficeIndexRoute
   '/_authenticated/back-office/pays/$code': typeof AuthenticatedBackOfficePaysCodeRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
     | '/dossiers/$id'
     | '/back-office/'
     | '/back-office/pays/$code'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -277,6 +288,7 @@ export interface FileRouteTypes {
     | '/dossiers/$id'
     | '/back-office'
     | '/back-office/pays/$code'
+    | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
@@ -302,6 +314,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dossiers/$id'
     | '/_authenticated/back-office/'
     | '/_authenticated/back-office/pays/$code'
+    | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -317,6 +330,7 @@ export interface RootRouteChildren {
   PasseportTokenRoute: typeof PasseportTokenRoute
   PaysCodeRoute: typeof PaysCodeRoute
   PaysIndexRoute: typeof PaysIndexRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -482,6 +496,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBackOfficePaysCodeRouteImport
       parentRoute: typeof AuthenticatedBackOfficePaysRoute
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -555,6 +576,7 @@ const rootRouteChildren: RootRouteChildren = {
   PasseportTokenRoute: PasseportTokenRoute,
   PaysCodeRoute: PaysCodeRoute,
   PaysIndexRoute: PaysIndexRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

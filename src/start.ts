@@ -4,6 +4,8 @@ import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
+  const { getRequest } = await import("@tanstack/react-start/server");
+  if (new URL(getRequest().url).pathname.startsWith("/lovable/")) return next();
   try {
     return await next();
   } catch (error) {
@@ -22,6 +24,7 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
 // file opts out, so re-add it explicitly to keep server functions protected
 // from cross-site requests.
 const csrfMiddleware = createCsrfMiddleware({
+  // Email endpoints are server routes, never serverFn, so this leaves them untouched.
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 

@@ -8,6 +8,7 @@ import { RccmStep } from "@/components/rccm-step";
 import { countryStatusLabel, progressStep, statusOrder } from "@/lib/cases";
 import { useServerFn } from "@tanstack/react-start";
 import { analyzeDocument, type AiCheck } from "@/lib/doc-ai.functions";
+import { depositCaseDocument } from "@/lib/case-actions.functions";
 import { legalForms, missingDocuments, requiredDocuments, type LegalForm } from "@/lib/requirements";
 import { nextDeadlines } from "@/lib/tax-calendar";
 import { OfficialFormsPanel } from "@/components/official-forms-panel";
@@ -32,6 +33,7 @@ function Dossier() {
   const [signer, setSigner] = useState("");
   const [consent, setConsent] = useState(false);
   const analyze = useServerFn(analyzeDocument);
+  const deposit = useServerFn(depositCaseDocument);
   const caseQ = useQuery({ queryKey: ["case", id], queryFn: async () => {
     const { data, error } = await supabase.from("cases").select("*").eq("id", id).maybeSingle();
     if (error) throw error; return data;
@@ -53,8 +55,7 @@ function Dossier() {
       const path = `${u.user.id}/${id}/${Date.now()}-${safe}`;
       const up = await supabase.storage.from("case-documents").upload(path, file, { contentType: file.type });
       if (up.error) throw up.error;
-      const { data: ins, error } = await supabase.from("case_documents").insert({ case_id: id, name: file.name.slice(0, 200), storage_path: path, doc_type: type }).select("id").single();
-      if (error) throw error;
+      const ins = await deposit({ data: { caseId: id, name: file.name.slice(0, 200), path, docType: type } });
       qc.invalidateQueries({ queryKey: ["case", id, "docs"] });
       await analyze({ data: expected ? { docId: ins.id, expected } : { docId: ins.id } }).catch(() => null);
     },

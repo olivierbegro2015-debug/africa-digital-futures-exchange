@@ -6,14 +6,20 @@ import { FileText } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
 import { countryStatusLabel, nextStatuses, noteRequired } from "@/lib/cases";
+import { useServerFn } from "@tanstack/react-start";
+import { actOnCase } from "@/lib/case-actions.functions";
 
-export const Route = createFileRoute("/_authenticated/back-office/$id")({ component: Detail });
+export const Route = createFileRoute("/_authenticated/back-office/$id")({
+  head: () => ({ meta: [{ title: "Dossier équipe — E-DFE" }, { name: "description", content: "Contrôle sécurisé du dossier fiscal par l’équipe LEGALIS AFRICA." }, { property: "og:title", content: "Dossier équipe — E-DFE" }, { property: "og:description", content: "Pièces, décisions et suivi du dossier fiscal." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
+  component: Detail,
+});
 
 const reviewLabel: Record<string, string> = { PENDING: "À vérifier", ACCEPTED: "Acceptée", REJECTED: "Refusée" };
 
 function Detail() {
   const { id } = Route.useParams();
   const qc = useQueryClient();
+  const action = useServerFn(actOnCase);
   const [err, setErr] = useState<string | null>(null);
   const [next, setNext] = useState("");
   const [note, setNote] = useState("");
@@ -55,8 +61,7 @@ function Detail() {
   });
   const advance = useMutation({
     mutationFn: async () => {
-      const { error } = await supabase.rpc("staff_set_case_status", { _case_id: id, _status: next, _note: note });
-      if (error) throw error;
+      await action({ data: { action: "staff-status", caseId: id, status: next, note } });
     },
     onSuccess: () => { setErr(null); setNext(""); setNote(""); refresh(); },
     onError: () => setErr("Changement refusé : étape non autorisée, référence officielle manquante, ou règles du pays pas encore validées (onglet Pays)."),
