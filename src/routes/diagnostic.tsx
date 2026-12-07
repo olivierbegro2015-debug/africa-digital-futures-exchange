@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { PENDING_KEY } from "@/lib/cases";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { selectCountryLanguage, UI_LANGS } from "@/lib/ui-lang";
 import { nextQuestion, outcome, type Answers, type OutcomeId, type QuestionId } from "@/lib/diagnostic";
 import { PageIntro } from "@/components/site-chrome";
 import { countries, findCountry } from "@/lib/countries";
@@ -48,6 +49,15 @@ function Diagnostic() {
   const initial: Answers = pays && findCountry(pays) ? { country: pays.toUpperCase() } : {};
   const [answers, setAnswers] = useState<Answers>(initial);
   const [picked, setPicked] = useState("ci");
+  const [langFor, setLangFor] = useState<string | null>(null);
+  // Answers live in component state, so switching the interface language keeps them.
+  useEffect(() => { if (initial.country) selectCountryLanguage(initial.country.toLowerCase()); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const chooseCountry = (code: string, language?: (typeof UI_LANGS)[number]["code"]) => {
+    if (!selectCountryLanguage(code, language)) { setLangFor(code); return; }
+    setLangFor(null);
+    answer("country", code.toUpperCase());
+  };
+  const langChoices = langFor ? UI_LANGS.filter((l) => findCountry(langFor)?.uiLanguages.includes(l.code)) : [];
   const local = answers.country ? findCountry(answers.country) : undefined;
   const [history, setHistory] = useState<Answers[]>([]);
   const q = nextQuestion(answers);
@@ -78,12 +88,21 @@ function Diagnostic() {
               <h2 className="mt-2 text-2xl font-semibold">{q === "ncc" && local ? `Connaissez-vous déjà votre ${local.taxId} ?` : questions[q].q}</h2>
               {q === "country" ? (
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                  <select aria-label="Pays" value={picked} onChange={(e) => setPicked(e.target.value)} className="flex-1 rounded-md border border-input bg-background px-4 py-3">
+                  <select aria-label="Pays" value={picked} onChange={(e) => { setPicked(e.target.value); setLangFor(null); }} className="flex-1 rounded-md border border-input bg-background px-4 py-3">
                     {countries.map((c) => <option key={c.code} value={c.code}>{c.flag} {c.name} — {c.taxId}</option>)}
                   </select>
-                  <button onClick={() => answer("country", picked.toUpperCase())} className="rounded-md bg-primary px-6 py-3 font-medium text-primary-foreground">Continuer</button>
+                  <button onClick={() => chooseCountry(picked)} className="rounded-md bg-primary px-6 py-3 font-medium text-primary-foreground">Continuer</button>
                 </div>
-              ) : (
+              ) : null}
+              {q === "country" && langChoices.length ? (
+                <div role="group" aria-label="Choisir la langue" className="mt-4 rounded-md border border-border bg-secondary p-4">
+                  <p className="text-sm font-medium">Ce pays a plusieurs langues officielles. Dans quelle langue continuer ?</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {langChoices.map((l) => <button key={l.code} translate="no" onClick={() => chooseCountry(langFor!, l.code)} className="rounded-md border border-border bg-background px-4 py-2 text-sm font-medium hover:border-primary">{l.label}</button>)}
+                  </div>
+                </div>
+              ) : null}
+              {q === "country" ? null : (
               <div className="mt-6 grid gap-3">
                 {questions[q].opts.map((o) => (
                   <button key={o.label} onClick={() => answer(q, o.value)} className="rounded-md border border-border bg-background px-6 py-4 text-left font-medium hover:border-primary hover:bg-secondary">
