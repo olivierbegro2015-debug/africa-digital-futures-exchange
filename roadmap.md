@@ -16,3 +16,5 @@
 - [x] Seychelles : deux formulaires SRC-RC23 officiels vérifiés, PDF contrôlés et téléchargement testé dans un dossier connecté.
 - [x] Nouvelle vérification : formulaire TAN mauricien ajouté pour les personnes physiques, source MRA et six placements contrôlés ; enregistrement, relecture et téléchargement testés dans un dossier connecté.
 - [x] Botswana : BURS 1 (sociétés) et BURS 1A (personnes physiques), révision 2018 publiée au catalogue officiel ; placements contrôlés sur les deux premières pages, enregistrement et téléchargement vérifiés dans deux dossiers connectés.
+
+- [ ] Espace « administration fiscale » par pays (guichet numérique pour les agents des impôts) — en attente du choix des fonctions
