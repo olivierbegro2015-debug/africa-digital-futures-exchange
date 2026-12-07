@@ -18,6 +18,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SankofaRouteImport } from './routes/sankofa'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TarifsRouteImport } from './routes/tarifs'
+import { Route as AuthenticatedAdministrationRouteImport } from './routes/_authenticated/administration'
 import { Route as AuthenticatedBackOfficeRouteRouteImport } from './routes/_authenticated/back-office/route'
 import { Route as AuthenticatedCoffreRouteImport } from './routes/_authenticated/coffre'
 import { Route as AuthenticatedEntreprisesRouteImport } from './routes/_authenticated/entreprises'
@@ -76,6 +77,12 @@ const TarifsRoute = TarifsRouteImport.update({
   path: '/tarifs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdministrationRoute =
+  AuthenticatedAdministrationRouteImport.update({
+    id: '/administration',
+    path: '/administration',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedBackOfficeRouteRoute =
   AuthenticatedBackOfficeRouteRouteImport.update({
     id: '/back-office',
@@ -159,6 +166,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
   '/back-office': typeof AuthenticatedBackOfficeRouteRouteWithChildren
+  '/administration': typeof AuthenticatedAdministrationRoute
   '/coffre': typeof AuthenticatedCoffreRoute
   '/entreprises': typeof AuthenticatedEntreprisesRoute
   '/espace': typeof AuthenticatedEspaceRoute
@@ -181,6 +189,7 @@ export interface FileRoutesByTo {
   '/sankofa': typeof SankofaRoute
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
+  '/administration': typeof AuthenticatedAdministrationRoute
   '/coffre': typeof AuthenticatedCoffreRoute
   '/entreprises': typeof AuthenticatedEntreprisesRoute
   '/espace': typeof AuthenticatedEspaceRoute
@@ -206,6 +215,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/tarifs': typeof TarifsRoute
   '/_authenticated/back-office': typeof AuthenticatedBackOfficeRouteRouteWithChildren
+  '/_authenticated/administration': typeof AuthenticatedAdministrationRoute
   '/_authenticated/coffre': typeof AuthenticatedCoffreRoute
   '/_authenticated/entreprises': typeof AuthenticatedEntreprisesRoute
   '/_authenticated/espace': typeof AuthenticatedEspaceRoute
@@ -231,6 +241,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/tarifs'
     | '/back-office'
+    | '/administration'
     | '/coffre'
     | '/entreprises'
     | '/espace'
@@ -253,6 +264,7 @@ export interface FileRouteTypes {
     | '/sankofa'
     | '/services'
     | '/tarifs'
+    | '/administration'
     | '/coffre'
     | '/entreprises'
     | '/espace'
@@ -277,6 +289,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/tarifs'
     | '/_authenticated/back-office'
+    | '/_authenticated/administration'
     | '/_authenticated/coffre'
     | '/_authenticated/entreprises'
     | '/_authenticated/espace'
@@ -370,6 +383,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/tarifs'
       preLoaderRoute: typeof TarifsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/administration': {
+      id: '/_authenticated/administration'
+      path: '/administration'
+      fullPath: '/administration'
+      preLoaderRoute: typeof AuthenticatedAdministrationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/back-office': {
       id: '/_authenticated/back-office'
@@ -502,6 +522,7 @@ const AuthenticatedBackOfficeRouteRouteWithChildren =
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedBackOfficeRouteRoute: typeof AuthenticatedBackOfficeRouteRouteWithChildren
+  AuthenticatedAdministrationRoute: typeof AuthenticatedAdministrationRoute
   AuthenticatedCoffreRoute: typeof AuthenticatedCoffreRoute
   AuthenticatedEntreprisesRoute: typeof AuthenticatedEntreprisesRoute
   AuthenticatedEspaceRoute: typeof AuthenticatedEspaceRoute
@@ -511,6 +532,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBackOfficeRouteRoute:
     AuthenticatedBackOfficeRouteRouteWithChildren,
+  AuthenticatedAdministrationRoute: AuthenticatedAdministrationRoute,
   AuthenticatedCoffreRoute: AuthenticatedCoffreRoute,
   AuthenticatedEntreprisesRoute: AuthenticatedEntreprisesRoute,
   AuthenticatedEspaceRoute: AuthenticatedEspaceRoute,

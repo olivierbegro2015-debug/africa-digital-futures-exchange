@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { FolderOpen, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
-import { PENDING_KEY, statusLabel, statusOrder, type PendingDiagnostic } from "@/lib/cases";
+import { PENDING_KEY, progressStep, statusLabel, statusOrder, type PendingDiagnostic } from "@/lib/cases";
 import type { Json } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/_authenticated/espace")({
@@ -17,6 +17,16 @@ const casesQuery = { queryKey: ["cases"], queryFn: async () => {
   if (error) throw error;
   return data;
 } };
+
+function AgentLink() {
+  const q = useQuery({ queryKey: ["agent", "country"], queryFn: async () => {
+    const { data: u } = await supabase.auth.getUser();
+    const { data } = await supabase.rpc("agent_country", { _user_id: u.user?.id ?? "" });
+    return (data as string | null) ?? null;
+  } });
+  if (!q.data) return null;
+  return <Link to="/administration" className="mt-4 inline-block rounded-md border border-primary px-4 py-2 text-sm font-semibold text-primary">Ouvrir le guichet administration fiscale</Link>;
+}
 
 function Espace() {
   const qc = useQueryClient();
@@ -47,6 +57,7 @@ function Espace() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Espace client</p>
           <h1 className="mt-2 text-4xl font-bold text-primary">Mes dossiers</h1>
+          <AgentLink />
         </div>
         <div className="flex flex-wrap gap-3">
           <Link to="/entreprises" className="rounded-md border border-border px-5 py-3 font-medium">Mes entreprises</Link>
@@ -71,7 +82,7 @@ function Espace() {
         <ul className="mt-8 grid gap-3">
           {cases.map((c) => {
             const country = findCountry(c.country_code);
-            const idx = Math.max(0, statusOrder.indexOf(c.status));
+            const idx = progressStep(c.status);
             return (
               <li key={c.id}>
                 <Link to="/dossiers/$id" params={{ id: c.id }} className="grid gap-3 rounded-lg border border-border bg-card p-5 hover:border-primary sm:grid-cols-[minmax(0,1fr)_auto]">

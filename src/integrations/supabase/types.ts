@@ -173,6 +173,8 @@ export type Database = {
       cases: {
         Row: {
           assigned_to: string | null
+          authority_decided_at: string | null
+          authority_note: string | null
           company_id: string | null
           company_name: string | null
           country_code: string
@@ -181,6 +183,7 @@ export type Database = {
           id: string
           kind: string
           legal_form: string | null
+          official_tax_id: string | null
           outcome: string | null
           procedure: string
           status: string
@@ -190,6 +193,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           assigned_to?: string | null
+          authority_decided_at?: string | null
+          authority_note?: string | null
           company_id?: string | null
           company_name?: string | null
           country_code: string
@@ -198,6 +203,7 @@ export type Database = {
           id?: string
           kind?: string
           legal_form?: string | null
+          official_tax_id?: string | null
           outcome?: string | null
           procedure: string
           status?: string
@@ -206,6 +212,8 @@ export type Database = {
         }
         Update: {
           assigned_to?: string | null
+          authority_decided_at?: string | null
+          authority_note?: string | null
           company_id?: string | null
           company_name?: string | null
           country_code?: string
@@ -214,6 +222,7 @@ export type Database = {
           id?: string
           kind?: string
           legal_form?: string | null
+          official_tax_id?: string | null
           outcome?: string | null
           procedure?: string
           status?: string
@@ -374,6 +383,28 @@ export type Database = {
         }
         Relationships: []
       }
+      tax_agents: {
+        Row: {
+          added_by: string | null
+          country_code: string
+          created_at: string
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          added_by?: string | null
+          country_code: string
+          created_at?: string
+          email: string
+        }
+        Update: {
+          added_by?: string | null
+          country_code?: string
+          created_at?: string
+          email?: string
+        }
+        Relationships: []
+      }
       team_invites: {
         Row: {
           created_at: string
@@ -423,6 +454,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_add_tax_agent: {
+        Args: { _country: string; _email: string }
+        Returns: undefined
+      }
       admin_cancel_invite: { Args: { _email: string }; Returns: undefined }
       admin_decide_country_validation: {
         Args: { _approve: boolean; _code: string; _total: number }
@@ -443,6 +478,7 @@ export type Database = {
         }[]
       }
       admin_remove_member: { Args: { _user_id: string }; Returns: undefined }
+      admin_remove_tax_agent: { Args: { _email: string }; Returns: undefined }
       admin_set_member_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -450,6 +486,45 @@ export type Database = {
         }
         Returns: undefined
       }
+      agent_case_ids: { Args: { _user_id: string }; Returns: string[] }
+      agent_check: {
+        Args: { _case_id: string }
+        Returns: {
+          assigned_to: string | null
+          authority_decided_at: string | null
+          authority_note: string | null
+          company_id: string | null
+          company_name: string | null
+          country_code: string
+          created_at: string
+          diagnostic: NonNullable<Json>
+          id: string
+          kind: string
+          legal_form: string | null
+          official_tax_id: string | null
+          outcome: string | null
+          procedure: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "cases"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      agent_country: { Args: { _user_id: string }; Returns: string }
+      authority_issue: {
+        Args: { _case_id: string; _path: string; _tax_id: string }
+        Returns: undefined
+      }
+      authority_request_info: {
+        Args: { _case_id: string; _note: string }
+        Returns: undefined
+      }
+      authority_start_review: { Args: { _case_id: string }; Returns: undefined }
       client_approve_case: { Args: { _case_id: string }; Returns: undefined }
       client_set_legal_form: {
         Args: { _case_id: string; _form: string }
@@ -464,6 +539,10 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      note_last_event: {
+        Args: { _case_id: string; _note: string }
+        Returns: undefined
+      }
       staff_claim_case: { Args: { _case_id: string }; Returns: undefined }
       staff_review_document: {
         Args: { _decision: string; _doc_id: string; _note: string }

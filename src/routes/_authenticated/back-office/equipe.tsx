@@ -2,6 +2,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { TaxAgentsAdmin } from "@/components/tax-agents-admin";
 
 export const Route = createFileRoute("/_authenticated/back-office/equipe")({
   beforeLoad: async () => {
@@ -92,6 +93,7 @@ function Equipe() {
         </table>
         {team.isPending ? <p className="p-4 text-muted-foreground">Chargement…</p> : null}
       </div>
+      <TaxAgentsAdmin />
     </>
   );
 }

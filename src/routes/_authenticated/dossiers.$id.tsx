@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, Circle, FileText, UploadCloud } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
-import { countryStatusLabel, statusOrder } from "@/lib/cases";
+import { countryStatusLabel, progressStep, statusOrder } from "@/lib/cases";
 import { useServerFn } from "@tanstack/react-start";
 import { analyzeDocument, type AiCheck } from "@/lib/doc-ai.functions";
 import { legalForms, missingDocuments, requiredDocuments, type LegalForm } from "@/lib/requirements";
@@ -102,7 +102,7 @@ function Dossier() {
   const missing = missingDocuments(required, docs.filter((d) => d.review_status !== "REJECTED").map((d) => d.doc_type));
   const registered = c.status === "OFFICIALLY_APPROVED" || c.status === "DELIVERED";
   const deadlines = country && registered ? nextDeadlines(country, new Date(c.updated_at), 6) : [];
-  const idx = Math.max(0, statusOrder.indexOf(c.status));
+  const idx = progressStep(c.status);
 
   return (
     <section className="mx-auto max-w-7xl px-6 py-12">
@@ -110,6 +110,8 @@ function Dossier() {
       <h1 className="mt-4 text-4xl font-bold text-primary">{country?.flag} {country?.brand} — {country?.name}</h1>
       <p className="mt-2 text-muted-foreground">{c.procedure}{c.company_name ? <> · <span translate="no">{c.company_name}</span></> : null}</p>
       <button onClick={() => window.print()} className="mt-3 text-sm text-primary underline print:hidden">Imprimer le rapport du dossier</button>
+      {c.official_tax_id ? <p className="mt-4 rounded-md bg-accent/15 p-3 text-sm">{country?.taxIdLong ?? "Numéro fiscal"} délivré par l’administration : <b translate="no">{c.official_tax_id}</b> — le document officiel est dans vos pièces.</p> : null}
+      {c.status === "DATA_REQUIRED" && c.authority_note ? <p role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">L’administration fiscale demande un complément : <span translate="no">{c.authority_note}</span></p> : null}
 
       <div className="mt-8 rounded-lg border border-border bg-card p-6">
         <p className="font-semibold text-primary">Progression</p>

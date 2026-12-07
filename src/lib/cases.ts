@@ -15,6 +15,12 @@ export const statusLabels: Record<string, string> = {
 };
 export const statusOrder = ["DOCUMENTS_PENDING", "READY_FOR_REVIEW", "IN_REVIEW", "SUBMITTED", "DELIVERED"];
 export const statusLabel = (s: string) => statusLabels[s] ?? s;
+// Progress-bar step reached by any status (statuses between two steps count as the earlier step).
+const stepOf: Record<string, number> = {
+  DRAFT: 0, DATA_REQUIRED: 0, DOCUMENTS_PENDING: 0, READY_FOR_REVIEW: 1, IN_REVIEW: 2, AWAITING_CLIENT_APPROVAL: 2, READY_TO_SUBMIT: 2,
+  SUBMITTED: 3, ACKNOWLEDGED: 3, UNDER_AUTHORITY_REVIEW: 3, OFFICIALLY_APPROVED: 3, DELIVERED: 4,
+};
+export const progressStep = (s: string) => stepOf[s] ?? 0;
 
 export const PENDING_KEY = "edfe.pendingDiagnostic";
 export type PendingDiagnostic = { country: string; outcome: string; answers: Record<string, unknown> };
