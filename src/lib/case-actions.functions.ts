@@ -17,7 +17,7 @@ export const depositCaseDocument = createServerFn({ method: "POST" })
       const { sendCaseMail } = await import("./case-mail.server");
       const result = await sendCaseMail(data.caseId, "document-deposited", doc.id);
       if (result.failed) console.warn("Case deposit notification failed", result.failed);
-    } catch { console.warn("Case deposit notification unavailable"); }
+    } catch (e) { console.error("Case deposit notification unavailable", e instanceof Error ? e.message : e); }
     return { id: doc.id };
   });
 
@@ -47,8 +47,8 @@ export const actOnCase = createServerFn({ method: "POST" })
       const result = await sendCaseMail(data.caseId, event, logged.id);
       if (result.failed) console.warn("Case action notification failed", result.failed);
       return { notification: result.failed ? "failed" : "sent" };
-    } catch {
-      console.warn("Case action notification unavailable");
+    } catch (e) {
+      console.error("Case action notification unavailable", e instanceof Error ? e.message : e);
       return { notification: "failed" };
     }
   });

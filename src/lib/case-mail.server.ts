@@ -34,5 +34,11 @@ export async function sendCaseMail(caseId: string, event: CaseMailEvent, eventId
       },
     });
   }));
+  for (const r of results) {
+    if (r.status === "rejected") {
+      const e = r.reason as { code?: string; status?: number; message?: string };
+      console.error("[case-mail] send failed", { event, caseId, code: e?.code, status: e?.status, message: e?.message });
+    } else if (!r.value.sent) console.warn("[case-mail] recipient suppressed", { event, caseId });
+  }
   return { failed: results.filter((r) => r.status === "rejected").length };
 }
