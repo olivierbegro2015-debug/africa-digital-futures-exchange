@@ -33,6 +33,7 @@ use the editor.
 - Public authority-inspired themes are scoped to home routes through `src/lib/tax-branding.ts` and semantic CSS tokens; record verified source URLs/dates there, never guess a missing authority palette or imply official affiliation.
 - Country selector flags use CDN-backed SVG pointers resolved by `src/lib/flags.ts` instead of emoji so they display consistently across devices.
 - Diagnostic orientation logic lives in `src/lib/diagnostic.ts` with tests in `src/test/diagnostic.test.ts`; keep it pure so rules stay testable.
+- A preselected diagnostic country uses the same explicit language gate as country selection; choosing its language must not add an answer-history entry or reset answers.
 - Country packs are data in `src/lib/countries.ts`; never hard-code one country's rules in components (spec requires per-country packs).
 - Shared header/footer live in `src/components/site-chrome.tsx`, rendered once in `__root.tsx`.
 - SANKOFA ONE sync goes through its public API v1 (`src/lib/sankofa.server.ts`, key in `SANKOFA_ONE_API_KEY`); only catalog data is shown publicly, client data waits for signed-in accounts.

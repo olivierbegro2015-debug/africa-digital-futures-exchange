@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Diagnostic depuis une page pays multilingue : choix explicite avant les questions ; parcours Cameroun → anglais → RCCM vérifié sur mobile et ordinateur, sans erreur ; conservation des réponses et historique vérifiés parmi 37 tests réussis.
 - [x] Partenaires mis à jour, FISCALIS 360 retiré
 - [x] Liste de pièces par pays et forme d’entreprise
 - [x] Lecture automatique des pièces (images ; PDF lus par l’équipe)
