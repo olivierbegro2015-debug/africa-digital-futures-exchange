@@ -91,6 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "E-DFE — Immatriculation fiscale accompagnée" },
       { name: "description", content: "Préparez, transmettez et suivez votre déclaration fiscale d’existence, de façon traçable, avec LEGALIS AFRICA." },
       { name: "author", content: "LEGALIS AFRICA" },
+      { name: "google-site-verification", content: "bWxKC722FYa7s-QUxj_DUJO4qIt_RRnkQZ3ik_3k3jg" },
       { property: "og:title", content: "E-DFE — Immatriculation fiscale accompagnée" },
       { property: "og:description", content: "Préparez, transmettez et suivez votre déclaration fiscale d’existence, de façon traçable, avec LEGALIS AFRICA." },
       { property: "og:type", content: "website" },

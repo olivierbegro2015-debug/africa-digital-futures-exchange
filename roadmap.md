@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Google Search Console : compte connecté ; code de vérification et sitemap de 61 pages publiques contrôlés en aperçu ; publication demandée. Le contrôle public ne montre pas encore ces ajouts : attendre la mise en ligne, réutiliser le code existant, valider avec Google, ajouter le site puis relister les propriétés avant de transmettre le sitemap.
 - [x] Diagnostic depuis une page pays multilingue : choix explicite avant les questions ; parcours Cameroun → anglais → RCCM vérifié sur mobile et ordinateur, sans erreur ; conservation des réponses et historique vérifiés parmi 37 tests réussis.
 - [x] Partenaires mis à jour, FISCALIS 360 retiré
 - [x] Liste de pièces par pays et forme d’entreprise
