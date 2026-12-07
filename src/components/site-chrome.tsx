@@ -30,9 +30,9 @@ export function SiteHeader() {
       </div>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
         {country ? (
-          <Link to="/pays/$code" params={{ code: country.code }} className="flex items-baseline gap-2">
-            <span className="font-display text-2xl font-semibold text-primary">{country.brand}</span>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">{country.flag} {country.name}</span>
+          <Link to="/pays/$code" params={{ code: country.code }} className="flex min-w-0 items-baseline gap-2">
+            <span className="shrink-0 font-display text-xl font-semibold text-primary sm:text-2xl">{country.brand}</span>
+            <span className="hidden truncate text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground md:inline 2xl:max-w-none xl:max-w-[7rem]">{country.flag} {country.name}</span>
           </Link>
         ) : (
           <Link to="/" className="font-display text-2xl font-semibold text-primary">E‑DFE</Link>
