@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
@@ -17,6 +18,7 @@ import { Djeli } from "@/components/djeli";
 import { useDomTranslation } from "@/lib/dom-translate";
 import { useUiLang } from "@/lib/ui-lang";
 import { supabase } from "@/integrations/supabase/client";
+import { taxThemeForPath } from "@/lib/tax-branding";
 
 function NotFoundComponent() {
   return (
@@ -127,6 +129,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   useDomTranslation(useUiLang());
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
@@ -140,6 +143,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <div className="tax-site-theme" data-tax-theme={taxThemeForPath(pathname)}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SiteHeader />
       <main>
@@ -147,6 +151,7 @@ function RootComponent() {
       </main>
       <SiteFooter />
       <Djeli />
+      </div>
     </QueryClientProvider>
   );
 }

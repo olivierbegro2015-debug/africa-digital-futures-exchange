@@ -99,6 +99,9 @@
   --ring: oklch(0.3 0.1 258);
   --ink: oklch(0.24 0.1 262);
   --ink-foreground: oklch(0.98 0 0);
+  --hero-start: oklch(0.2 0.09 262);
+  --hero-end: oklch(0.28 0.12 258);
+  --hero-glow: oklch(0.45 0.15 255 / 0.55);
   --chart-1: oklch(0.36 0.07 160);
   --chart-2: oklch(0.72 0.14 65);
   --chart-3: oklch(0.55 0.1 30);
@@ -115,7 +118,94 @@
 }
 
 @utility bg-hero {
-  background: radial-gradient(1200px 500px at 80% 0%, oklch(0.45 0.15 255 / 0.55), transparent 60%), linear-gradient(160deg, oklch(0.2 0.09 262), oklch(0.28 0.12 258));
+  background: radial-gradient(1200px 500px at 80% 0%, var(--hero-glow), transparent 60%), linear-gradient(160deg, var(--hero-start), var(--hero-end));
+}
+
+/* Public authority-inspired palettes. Sources and observation dates: tax-branding.ts.
+   Accessible role colours are adaptations, never a claim of official endorsement. */
+.tax-site-theme:not([data-tax-theme="default"]) {
+  --primary: var(--tax-primary);
+  --primary-foreground: oklch(1 0 0);
+  --accent: var(--tax-accent);
+  --accent-foreground: var(--tax-on-accent);
+  --ink: var(--tax-ink);
+  --ink-foreground: oklch(0.99 0 0);
+  --secondary: var(--tax-soft);
+  --secondary-foreground: var(--tax-primary);
+  --ring: var(--tax-primary);
+  --hero-start: var(--tax-ink);
+  --hero-end: var(--tax-primary);
+  --hero-glow: transparent;
+}
+.tax-site-theme[data-tax-theme="ci"] {
+  --tax-primary: oklch(0.42 0.105 153);
+  --tax-accent: oklch(0.75 0.17 49);
+  --tax-on-accent: oklch(0.2 0.03 49);
+  --tax-ink: oklch(0.25 0.065 153);
+  --tax-soft: oklch(0.97 0.012 153);
+}
+.tax-site-theme[data-tax-theme="bj"] {
+  --tax-primary: oklch(0.43 0.075 205);
+  --tax-accent: oklch(0.83 0.14 79);
+  --tax-on-accent: oklch(0.2 0.04 205);
+  --tax-ink: oklch(0.27 0.055 205);
+  --tax-soft: oklch(0.97 0.01 205);
+}
+.tax-site-theme[data-tax-theme="sn"] {
+  --tax-primary: oklch(0.42 0.075 70);
+  --tax-accent: oklch(0.81 0.14 84);
+  --tax-on-accent: oklch(0.22 0.045 70);
+  --tax-ink: oklch(0.28 0.045 70);
+  --tax-soft: oklch(0.97 0.012 84);
+}
+.tax-site-theme[data-tax-theme="tg"] {
+  --tax-primary: oklch(0.38 0.085 249);
+  --tax-accent: oklch(0.78 0.105 229);
+  --tax-on-accent: oklch(0.2 0.04 249);
+  --tax-ink: oklch(0.25 0.055 249);
+  --tax-soft: oklch(0.97 0.01 249);
+}
+.tax-site-theme[data-tax-theme="cm"] {
+  --tax-primary: oklch(0.4 0.08 151);
+  --tax-accent: oklch(0.79 0.165 72);
+  --tax-on-accent: oklch(0.2 0.04 72);
+  --tax-ink: oklch(0.25 0.045 151);
+  --tax-soft: oklch(0.97 0.013 72);
+}
+.tax-site-theme[data-tax-theme="gh"] {
+  --tax-primary: oklch(0.3 0.095 267);
+  --tax-accent: oklch(0.87 0.17 96);
+  --tax-on-accent: oklch(0.2 0.04 267);
+  --tax-ink: oklch(0.23 0.07 267);
+  --tax-soft: oklch(0.97 0.008 267);
+}
+.tax-site-theme[data-tax-theme="ke"] {
+  --tax-primary: oklch(0.44 0.175 27);
+  --tax-accent: oklch(0.86 0.06 27);
+  --tax-on-accent: oklch(0.24 0.08 27);
+  --tax-ink: oklch(0.23 0.01 27);
+  --tax-soft: oklch(0.97 0.008 27);
+}
+.tax-site-theme[data-tax-theme="za"] {
+  --tax-primary: oklch(0.41 0.09 240);
+  --tax-accent: oklch(0.81 0.09 225);
+  --tax-on-accent: oklch(0.2 0.045 240);
+  --tax-ink: oklch(0.26 0.06 240);
+  --tax-soft: oklch(0.97 0.01 240);
+}
+.tax-site-theme[data-tax-theme="bw"] {
+  --tax-primary: oklch(0.45 0.085 231);
+  --tax-accent: oklch(0.82 0.15 78);
+  --tax-on-accent: oklch(0.2 0.04 231);
+  --tax-ink: oklch(0.26 0.055 231);
+  --tax-soft: oklch(0.97 0.012 231);
+}
+
+@utility text-brand-accent {
+  color: var(--primary);
+}
+.bg-hero .text-brand-accent {
+  color: var(--accent);
 }
 
 @utility text-gold {
@@ -135,6 +225,157 @@
   h1, h2, h3 {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
   }
 }
+
+.tax-site-theme[data-tax-theme="gn"] {
+  --tax-primary: oklch(0.4 0.1 150);
+  --tax-accent: oklch(0.85 0.16 100);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.25 0.05 150);
+  --tax-soft: oklch(0.97 0.012 150);
+}
+.tax-site-theme[data-tax-theme="eg"] {
+  --tax-primary: oklch(0.39 0.13 264);
+  --tax-accent: oklch(0.8 0.09 240);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.24 0.08 264);
+  --tax-soft: oklch(0.97 0.01 240);
+}
+.tax-site-theme[data-tax-theme="sl"] {
+  --tax-primary: oklch(0.32 0.105 292);
+  --tax-accent: oklch(0.8 0.09 240);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.23 0.065 292);
+  --tax-soft: oklch(0.97 0.01 292);
+}
+.tax-site-theme[data-tax-theme="gm"] {
+  --tax-primary: oklch(0.38 0.09 247);
+  --tax-accent: oklch(0.84 0.08 237);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.24 0.055 247);
+  --tax-soft: oklch(0.97 0.01 247);
+}
+.tax-site-theme[data-tax-theme="mr"] {
+  --tax-primary: oklch(0.42 0.11 152);
+  --tax-accent: oklch(0.85 0.14 113);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.25 0.06 152);
+  --tax-soft: oklch(0.97 0.015 152);
+}
+.tax-site-theme[data-tax-theme="lr"] {
+  --tax-primary: oklch(0.3 0.095 261);
+  --tax-accent: oklch(0.83 0.145 85);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.23 0.065 261);
+  --tax-soft: oklch(0.97 0.01 261);
+}
+.tax-site-theme[data-tax-theme="tz"] {
+  --tax-primary: oklch(0.3 0.005 95);
+  --tax-accent: oklch(0.9 0.175 103);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.22 0.005 95);
+  --tax-soft: oklch(0.97 0.015 103);
+}
+.tax-site-theme[data-tax-theme="bi"] {
+  --tax-primary: oklch(0.42 0.15 25);
+  --tax-accent: oklch(0.86 0.055 25);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.25 0.065 25);
+  --tax-soft: oklch(0.97 0.01 25);
+}
+.tax-site-theme[data-tax-theme="ml"] {
+  --tax-primary: oklch(0.43 0.085 239);
+  --tax-accent: oklch(0.8 0.11 173);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.25 0.055 239);
+  --tax-soft: oklch(0.97 0.01 173);
+}
+.tax-site-theme[data-tax-theme="ug"] {
+  --tax-primary: oklch(0.4 0.125 261);
+  --tax-accent: oklch(0.89 0.17 101);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.25 0.07 261);
+  --tax-soft: oklch(0.97 0.015 101);
+}
+.tax-site-theme[data-tax-theme="zw"] {
+  --tax-primary: oklch(0.4 0.085 136);
+  --tax-accent: oklch(0.84 0.11 93);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.25 0.045 136);
+  --tax-soft: oklch(0.97 0.01 136);
+}
+.tax-site-theme[data-tax-theme="zm"] {
+  --tax-primary: oklch(0.42 0.105 241);
+  --tax-accent: oklch(0.83 0.1 86);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.25 0.055 241);
+  --tax-soft: oklch(0.97 0.01 241);
+}
+.tax-site-theme[data-tax-theme="rw"] {
+  --tax-primary: oklch(0.38 0.085 242);
+  --tax-accent: oklch(0.85 0.14 87);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.25 0.055 242);
+  --tax-soft: oklch(0.97 0.01 242);
+}
+.tax-site-theme[data-tax-theme="ao"] {
+  --tax-primary: oklch(0.4 0.12 265);
+  --tax-accent: oklch(0.81 0.09 226);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.25 0.07 265);
+  --tax-soft: oklch(0.97 0.01 226);
+}
+.tax-site-theme[data-tax-theme="sd"] {
+  --tax-primary: oklch(0.38 0.065 166);
+  --tax-accent: oklch(0.85 0.15 96);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.24 0.04 166);
+  --tax-soft: oklch(0.97 0.01 166);
+}
+.tax-site-theme[data-tax-theme="mw"] {
+  --tax-primary: oklch(0.38 0.085 150);
+  --tax-accent: oklch(0.88 0.16 96);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.25 0.05 150);
+  --tax-soft: oklch(0.97 0.01 150);
+}
+.tax-site-theme[data-tax-theme="na"] {
+  --tax-primary: oklch(0.37 0.08 244);
+  --tax-accent: oklch(0.83 0.1 56);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.24 0.05 244);
+  --tax-soft: oklch(0.97 0.01 244);
+}
+.tax-site-theme[data-tax-theme="mu"] {
+  --tax-primary: oklch(0.4 0.09 237);
+  --tax-accent: oklch(0.82 0.075 237);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.25 0.05 237);
+  --tax-soft: oklch(0.97 0.01 237);
+}
+.tax-site-theme[data-tax-theme="sc"] {
+  --tax-primary: oklch(0.42 0.1 245);
+  --tax-accent: oklch(0.86 0.14 93);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.25 0.06 245);
+  --tax-soft: oklch(0.97 0.01 245);
+}
+.tax-site-theme[data-tax-theme="ls"] {
+  --tax-primary: oklch(0.44 0.14 43);
+  --tax-accent: oklch(0.81 0.12 50);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.25 0.04 43);
+  --tax-soft: oklch(0.97 0.012 43);
+}
+.tax-site-theme[data-tax-theme="ss"] {
+  --tax-primary: oklch(0.4 0.12 257);
+  --tax-accent: oklch(0.82 0.15 76);
+  --tax-on-accent: oklch(0.2 0.02 250);
+  --tax-ink: oklch(0.23 0.015 257);
+  --tax-soft: oklch(0.97 0.01 257);
+}
+/* Accent text on light surfaces uses the darker brand role for legibility. */
+.tax-site-theme:not([data-tax-theme="default"]) .text-accent { color: var(--primary); }
+.tax-site-theme:not([data-tax-theme="default"]) :is(.bg-ink, .bg-hero) .text-accent { color: var(--accent); }

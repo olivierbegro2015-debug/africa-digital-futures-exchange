@@ -2,6 +2,8 @@ import { DfeHolder } from "@/components/dfe-holder";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BarChart3, CheckCircle2, ChevronDown, FileText, Headphones, Lock, PlayCircle, Send, ShieldCheck, UploadCloud, UserPlus, Zap } from "lucide-react";
 import { services } from "@/lib/services";
+import hero from "@/assets/heroes/ci.json";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -35,10 +37,12 @@ const faq = [
 function Index() {
   return (
     <>
-      <section className="bg-hero text-ink-foreground">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:py-24">
+      <section className="relative overflow-hidden bg-ink text-ink-foreground">
+        <img src={hero.url} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/90 to-ink/55" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-12 md:py-20">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/25 px-3 py-1 text-xs"><Zap className="h-3.5 w-3.5 text-gold" />Plateforme fiscale intelligente pour l’Afrique</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/25 px-3 py-1 text-xs"><Zap className="h-3.5 w-3.5 text-gold" />E-DFE · Service privé LEGALIS AFRICA</span>
             <h1 className="mt-6 max-w-4xl text-4xl leading-[1.08] md:text-6xl">Votre déclaration fiscale d’existence, <span className="text-gold">simplifiée</span> et <span className="text-gold">sécurisée</span></h1>
             <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 text-sm">
               {[[ShieldCheck, "Conforme", "Réglementations locales"], [Zap, "Rapide", "De bout en bout"], [Lock, "Sécurisé", "Données protégées"]].map(([I, t, d]) => {
@@ -47,8 +51,8 @@ function Index() {
               })}
             </div>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Link to="/diagnostic" className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3.5 font-bold text-accent-foreground hover:bg-accent/90">Commencer <ArrowRight className="h-4 w-4" /></Link>
-              <Link to="/parcours" className="inline-flex items-center gap-2 rounded-md border border-ink-foreground/40 px-6 py-3.5 font-semibold hover:bg-ink-foreground/10"><PlayCircle className="h-4 w-4" />Voir le parcours</Link>
+              <Button asChild className="h-auto bg-accent px-6 py-3.5 font-bold text-accent-foreground hover:bg-accent/90"><Link to="/diagnostic">Commencer <ArrowRight className="h-4 w-4" /></Link></Button>
+              <Button asChild variant="outline" className="h-auto border-ink-foreground/40 bg-transparent px-6 py-3.5 text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"><Link to="/parcours"><PlayCircle className="h-4 w-4" />Voir le parcours</Link></Button>
             </div>
           </div>
         </div>

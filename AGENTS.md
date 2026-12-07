@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Public authority-inspired themes are scoped to home routes through `src/lib/tax-branding.ts` and semantic CSS tokens; record verified source URLs/dates there, never guess a missing authority palette or imply official affiliation.
 - Diagnostic orientation logic lives in `src/lib/diagnostic.ts` with tests in `src/test/diagnostic.test.ts`; keep it pure so rules stay testable.
 - Country packs are data in `src/lib/countries.ts`; never hard-code one country's rules in components (spec requires per-country packs).
 - Shared header/footer live in `src/components/site-chrome.tsx`, rendered once in `__root.tsx`.

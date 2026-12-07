@@ -21,3 +21,8 @@
 - [x] Parcours DFE CI testé de bout en bout (barre de progression corrigée)
 - [x] Police classique (Source Serif 4) pour logo et titres
 - [x] Tableau E-DFE retiré de l’accueil
+
+- [x] Accueil DGI CI + 29 autres accueils pays : palettes inspirées des sites fiscaux vérifiés (sans emblèmes officiels).
+- [ ] Couleurs des 24 autres administrations — attend une source fiscale accessible permettant de vérifier leur identité ; sites en erreur/bloqués ou ministère général écartés.
+
+- [x] Photo sous l’accueil : homme souriant tenant son document fiscal, déjà présente et conservée sur tous les accueils.
