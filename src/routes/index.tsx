@@ -1,3 +1,4 @@
+import { DfeHolder } from "@/components/dfe-holder";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BarChart3, Bell, CheckCircle2, ChevronDown, FileText, FolderOpen, Headphones, LayoutDashboard, Lock, PlayCircle, Send, ShieldCheck, UploadCloud, UserPlus, Zap } from "lucide-react";
 import { services } from "@/lib/services";
@@ -62,6 +63,8 @@ function Index() {
           <Link to="/sankofa" className="rounded-lg bg-accent/20 px-4 py-3 text-sm font-semibold text-primary">Un écosystème intégré →</Link>
         </div>
       </section>
+
+      <DfeHolder />
 
       <section className="mx-auto max-w-7xl px-6 py-20 text-center">
         <h2 className="text-3xl text-primary md:text-4xl">Comment ça marche ?</h2>

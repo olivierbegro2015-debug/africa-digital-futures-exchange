@@ -10,4 +10,4 @@
 - [x] V3.0 : DJELI, modifications fiscales, coffre-fort + passeport, plusieurs entreprises
 - [ ] V3.0 : autres modules (WhatsApp, Government Connect, KYB, partenaires, API B2B, abonnements…) — à prioriser avec le client
 - [ ] Tarifs V3.0 et abonnements sur la page Tarifs — à confirmer par le client
-- [ ] Accueil + pages pays : photo d'une personne souriante tenant son document fiscal (style SANKOFA ONE)
+- [x] Accueil + pages pays : photo document fiscal

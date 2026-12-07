@@ -1,3 +1,4 @@
+import { DfeHolder } from "@/components/dfe-holder";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Check, RefreshCw } from "lucide-react";
@@ -72,6 +73,8 @@ function CountryHome() {
           <Fact label="Langue · Espace" value={`${c.lang} · ${c.ohada ? "OHADA" : c.region}${c.uemoa ? " · UEMOA" : ""}`} />
         </div>
       </section>
+
+      <DfeHolder brand={`${c.brand} · ${c.name}`} taxId={c.taxId} />
 
       <section className="mx-auto max-w-7xl px-6 py-20">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">{c.brand} · {c.name}</p>
