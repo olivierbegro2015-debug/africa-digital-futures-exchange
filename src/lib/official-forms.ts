@@ -6,6 +6,8 @@ import cmPm from "@/assets/forms/cm-id04-pm.pdf.asset.json";
 import scPm from "@/assets/forms/sc-company.pdf.asset.json";
 import scPp from "@/assets/forms/sc-individual.pdf.asset.json";
 import muTan from "@/assets/forms/mu-tan.pdf.asset.json";
+import bwCompany from "@/assets/forms/bw-burs1.pdf.asset.json";
+import bwIndividual from "@/assets/forms/bw-burs1a.pdf.asset.json";
 
 export type FieldKey =
   | "raisonSociale" | "sigle" | "formeJuridique" | "adressePostale" | "telephone" | "email" | "rccm" | "rccmDate" | "rccmPar"
@@ -158,6 +160,38 @@ officialForms["mu"] = {
         pieceIdentite: { page: 0, x: 225, y: 581.5, w: 330 },
         adresseResidence: { page: 0, x: 225, y: 558.5, w: 207 }, adresseEntreprise: { page: 0, x: 225, y: 524.5, w: 207 },
         telephone: { page: 0, x: 486, y: 505.5, w: 75 },
+      } },
+    },
+  ],
+};
+
+// BURS catalogue currently publishes these revised-2018 originals; only checked basic fields are filled.
+officialForms["bw"] = {
+  portal: "https://www.burs.org.bw/index.php/forms/category/15-tax-forms",
+  forms: [
+    { id: "burs1-company", for: "PM", title: "Immatriculation fiscale des sociétés — BURS 1",
+      source: "https://www.burs.org.bw/index.php/treaties-and-legislation/category/15-tax-forms?download=726%3Aburs1",
+      verification: { checkedOn: "2026-12-07", revision: "BURS 1 — REVISED 2018" },
+      note: "Formulaire à compléter en anglais, en majuscules. Seuls le nom enregistré, le numéro d’entreprise, le téléphone mobile, l’e-mail et l’activité sont pré-remplis. Complétez les autres rubriques, les choix fiscaux, les annexes et la signature avant dépôt. Indiquez NOT APPLICABLE lorsque demandé pour une rubrique non applicable. Si un TIN existe déjà, faites vérifier la démarche de mise à jour sans demander un second numéro.",
+      fill: { url: bwCompany.url, fields: {
+        raisonSociale: { page: 0, x: 117.38, y: 482, w: 0, boxes: [117.38, 131.88, 146.38, 161.38, 176.38, 191.38, 206.38, 221.38, 236.38, 251.38, 266.38, 281.38, 296.38, 311.38, 326.38, 341.38, 356.38, 371.38, 386.38, 401.38, 416.38, 431.38, 446.38, 461.38, 476.38, 491.38, 506.38, 521.38, 536.38, 551.38, 566.38] },
+        registreEntreprise: { page: 0, x: 221.38, y: 444, w: 0, boxes: [221.38, 236.38, 251.38, 266.38, 281.38, 296.38, 311.38, 326.38, 341.38, 356.38, 371.38, 386.38, 401.38] },
+        telephone: { page: 1, x: 463.38, y: 484, w: 0, boxes: [463.38, 478.38, 493.38, 508.38, 523.38, 538.38, 553.38, 568.38] },
+        email: { page: 1, x: 119.38, y: 444, w: 0, boxes: [119.38, 133.88, 148.38, 163.38, 178.38, 193.38, 208.38, 223.38, 238.38, 253.38, 268.38, 283.38, 298.38, 313.38, 328.38, 343.38, 358.38, 373.38, 388.38, 403.38, 418.38, 433.38, 448.38, 463.38, 478.38, 493.38, 508.38, 523.38, 538.38, 553.38, 568.38] },
+        activite: { page: 1, x: 25, y: 363, w: 540 },
+      } },
+    },
+    { id: "burs1a-individual", for: "PP", title: "Immatriculation fiscale des personnes physiques — BURS 1A",
+      source: "https://www.burs.org.bw/index.php/treaties-and-legislation/category/15-tax-forms?download=727%3Aindividual-burs1",
+      verification: { checkedOn: "2026-12-07", revision: "BURS 1A — REVISED 2018" },
+      note: "Formulaire à compléter en anglais, en majuscules. Seuls le nom, les prénoms, la nationalité, le téléphone mobile, l’e-mail et l’activité sont pré-remplis. Complétez les autres rubriques, les choix fiscaux, les annexes et la signature avant dépôt. Indiquez NOT APPLICABLE lorsque demandé pour une rubrique non applicable. Si un TIN existe déjà, faites vérifier la démarche de mise à jour sans demander un second numéro.",
+      fill: { url: bwIndividual.url, fields: {
+        nom: { page: 0, x: 193.38, y: 337, w: 0, boxes: [193.38, 208.38, 222.88, 237.38, 252.38, 267.38, 282.38, 297.38, 312.38, 327.38, 342.38, 357.38, 372.38, 387.38, 402.38, 417.38, 432.38, 447.38, 462.38, 477.38, 492.38, 507.38, 522.38, 537.38, 552.38, 567.38] },
+        prenoms: { page: 0, x: 193.38, y: 318, w: 0, boxes: [193.38, 208.38, 222.88, 237.38, 252.38, 267.38, 282.38, 297.38, 312.38, 327.38, 342.38, 357.38, 372.38, 387.38, 402.38, 417.38, 432.38, 447.38, 462.38, 477.38, 492.38, 507.38, 522.38, 537.38, 552.38, 567.38] },
+        nationalite: { page: 0, x: 194.38, y: 219, w: 0, boxes: [194.38, 209.38, 223.88, 238.38, 253.38, 268.38, 283.38, 298.38, 313.38, 328.38, 343.38, 358.38, 373.38, 388.38, 403.38, 418.38, 433.38, 448.38, 463.38, 478.38, 493.38, 508.38, 523.38, 538.38, 553.38, 568.38] },
+        telephone: { page: 1, x: 462.38, y: 587, w: 0, boxes: [462.38, 477.38, 492.38, 507.38, 522.38, 537.38, 552.38, 567.38] },
+        email: { page: 1, x: 118.38, y: 547, w: 0, boxes: [118.38, 132.88, 147.38, 162.38, 177.38, 192.38, 207.38, 222.38, 237.38, 252.38, 267.38, 282.38, 297.38, 312.38, 327.38, 342.38, 357.38, 372.38, 387.38, 402.38, 417.38, 432.38, 447.38, 462.38, 477.38, 492.38, 507.38, 522.38, 537.38, 552.38, 567.38] },
+        activite: { page: 1, x: 25, y: 407, w: 540 },
       } },
     },
   ],

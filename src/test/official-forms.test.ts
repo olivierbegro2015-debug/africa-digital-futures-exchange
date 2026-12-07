@@ -62,3 +62,32 @@ describe("verified Mauritius TAN form", () => {
     ]);
   });
 });
+
+describe("verified Botswana BURS forms", () => {
+  it("selects BURS 1 for companies and BURS 1A for individuals", () => {
+    const forms = formsFor("bw")?.forms;
+    expect(forms?.filter((f) => f.for === entityType("SARL")).map((f) => f.id)).toEqual(["burs1-company"]);
+    expect(forms?.filter((f) => f.for === entityType("EI")).map((f) => f.id)).toEqual(["burs1a-individual"]);
+    expect(forms?.map((f) => f.verification?.checkedOn)).toEqual(["2026-12-07", "2026-12-07"]);
+  });
+  it.each([
+    { id: "burs1-company", key: "raisonSociale" as const, x: 117.38, y: 482 },
+    { id: "burs1a-individual", key: "nom" as const, x: 193.38, y: 337 },
+  ])("places capital letters in checked boxes for $id without filling a TIN", async ({ id, key, x, y }) => {
+    const form = formsFor("bw")?.forms.find((f) => f.id === id);
+    if (!form?.fill) throw new Error("missing Botswana form");
+    const blank = await PDFDocument.create(); blank.addPage([595, 842]); blank.addPage([595, 842]);
+    const bytes = await blank.save();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, arrayBuffer: async () => bytes }));
+    const draw = vi.spyOn(PDFPage.prototype, "drawText");
+    await fillOfficialForm(form, { [key]: "é", activite: "RETAIL" });
+    expect(draw).toHaveBeenCalledTimes(2);
+    expect(draw.mock.calls[0]?.[0]).toBe("E");
+    expect(draw.mock.calls[0]?.[1]?.y).toBe(y);
+    const { StandardFonts } = await import("pdf-lib");
+    const font = await blank.embedFont(StandardFonts.Helvetica);
+    expect(draw.mock.calls[0]?.[1]?.x).toBeCloseTo(x - font.widthOfTextAtSize("E", 8) / 2);
+    expect(fieldsOf(form)).not.toContain("pieceIdentite");
+    expect(form.fill.fields.activite?.page).toBe(1);
+  });
+});
