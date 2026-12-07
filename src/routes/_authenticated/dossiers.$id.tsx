@@ -9,6 +9,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { analyzeDocument, type AiCheck } from "@/lib/doc-ai.functions";
 import { legalForms, missingDocuments, requiredDocuments, type LegalForm } from "@/lib/requirements";
 import { nextDeadlines } from "@/lib/tax-calendar";
+import { OfficialFormsPanel } from "@/components/official-forms-panel";
 import { SignaturePad } from "@/components/signature-pad";
 import { changeDocuments, kindLabel, type ChangeKind } from "@/lib/lifecycle";
 
@@ -121,6 +122,8 @@ function Dossier() {
           ))}
         </ol>
       </div>
+
+      <OfficialFormsPanel caseId={c.id} countryCode={c.country_code} legalForm={c.legal_form} companyName={c.company_name} {...(country ? { authority: country.authority } : {})} />
 
       {c.status === "AWAITING_CLIENT_APPROVAL" ? (
         <div className="mt-6 rounded-lg border border-accent bg-accent/10 p-6">

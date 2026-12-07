@@ -98,6 +98,36 @@ export type Database = {
           },
         ]
       }
+      case_form_data: {
+        Row: {
+          case_id: string
+          data: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          case_id: string
+          data?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          case_id?: string
+          data?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "case_form_data_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: true
+            referencedRelation: "cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       case_signatures: {
         Row: {
           case_id: string

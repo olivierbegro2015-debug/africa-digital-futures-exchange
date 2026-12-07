@@ -11,3 +11,5 @@
 - [ ] V3.0 : autres modules (WhatsApp, Government Connect, KYB, partenaires, API B2B, abonnements…) — à prioriser avec le client
 - [ ] Tarifs V3.0 et abonnements sur la page Tarifs — à confirmer par le client
 - [x] Accueil + pages pays : photo document fiscal
+- [x] Formulaires officiels CI (DGI) + remplissage auto
+- [ ] Formulaires officiels des autres pays : en attente des liens officiels (comme pour la DGI CI)
