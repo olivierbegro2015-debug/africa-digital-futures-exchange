@@ -116,7 +116,7 @@ officialForms["sc"] = {
       note: "Le formulaire doit être complété en anglais. Le pré-remplissage couvre les informations de base : complétez les autres rubriques obligatoires, les annexes applicables et la signature avant dépôt. Un seul TIN par entité : n’en demandez pas un nouveau si vous en possédez déjà un.",
       verification: { checkedOn: "2026-12-07", revision: "14/03/2023" },
       fill: { url: scPm.url, fields: {
-        raisonSociale: { page: 0, x: 142, y: 461, w: 242 }, sigle: { page: 0, x: 422, y: 461, w: 158 },
+        raisonSociale: { page: 0, x: 142, y: 461, w: 242 },
         registreEntreprise: { page: 0, x: 208, y: 436, w: 102 }, dateConstitution: { page: 0, x: 146, y: 407, w: 143 },
         email: { page: 0, x: 124, y: 385, w: 165 }, telephone: { page: 0, x: 452, y: 386, w: 128 },
         activite: { page: 0, x: 423, y: 341, w: 158 },

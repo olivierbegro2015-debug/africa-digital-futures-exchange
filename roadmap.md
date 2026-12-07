@@ -12,5 +12,5 @@
 - [ ] Tarifs V3.0 et abonnements sur la page Tarifs — à confirmer par le client
 - [x] Accueil + pages pays : photo document fiscal
 - [x] Formulaires officiels CI (DGI) + remplissage auto
-- [ ] Formulaires des autres pays : CM rempli auto ; SN BJ TG ML BF NE MA en liens officiels ; reste à trouver
-- [ ] Ajouter d’autres formulaires officiels avec source vérifiée et contrôler le PDF pré-rempli.
+- [ ] Formulaires des autres pays : CM et SC remplis auto ; SN BJ TG ML BF NE MA en liens officiels ; autres sources et mises en page non encore vérifiées.
+- [x] Seychelles : deux formulaires SRC-RC23 officiels vérifiés, PDF contrôlés et téléchargement testé dans un dossier connecté.
