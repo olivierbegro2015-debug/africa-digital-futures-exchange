@@ -84,4 +84,62 @@ describe("CinetPay preparation — intercepted requests, never collecting funds"
     await expect(verifyCinetPayPayment(expected)).rejects.toThrow();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+
+  it.each([401, 429, 503])("allows an explicit CinetPay recheck after HTTP %s, without automatic retries or payment creation", async (status) => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    fetchMock
+      .mockResolvedValueOnce(new Response("Simulated CinetPay error", { status }))
+      .mockResolvedValueOnce(Response.json(accepted));
+    await expect(verifyCinetPayPayment(expected)).rejects.toThrow(`CinetPay verification failed (${status}): Simulated CinetPay error`);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(await verifyCinetPayPayment(expected)).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    for (const [url, options] of fetchMock.mock.calls) {
+      expect(url).toBe("https://api-checkout.cinetpay.com/v2/payment/check");
+      expect(options?.method).toBe("POST");
+      expect(JSON.parse(String(options?.body))).toEqual({
+        apikey: "fictitious-test-credential-not-valid", site_id: "fictitious-site", transaction_id: expected.reference,
+      });
+    }
+  });
+
+  it.each(["627", "201"])("rejects CinetPay code %s in HTTP 200 despite an ACCEPTED claim, then verifies only code 00", async (code) => {
+    fetchMock
+      .mockResolvedValueOnce(Response.json({ ...accepted, code }))
+      .mockResolvedValueOnce(Response.json(accepted));
+    expect(await verifyCinetPayPayment(expected)).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(await verifyCinetPayPayment(expected)).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("can explicitly recheck after invalid CinetPay JSON", async () => {
+    fetchMock
+      .mockResolvedValueOnce(new Response("not-json"))
+      .mockResolvedValueOnce(Response.json(accepted));
+    await expect(verifyCinetPayPayment(expected)).rejects.toThrow(SyntaxError);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(await verifyCinetPayPayment(expected)).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("can explicitly recheck after missing CinetPay data", async () => {
+    fetchMock
+      .mockResolvedValueOnce(Response.json({ code: "00", data: null }))
+      .mockResolvedValueOnce(Response.json(accepted));
+    expect(await verifyCinetPayPayment(expected)).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(await verifyCinetPayPayment(expected)).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not confirm a CinetPay timeout and allows an explicit new check", async () => {
+    fetchMock
+      .mockRejectedValueOnce(new DOMException("Simulated verification timeout", "TimeoutError"))
+      .mockResolvedValueOnce(Response.json(accepted));
+    await expect(verifyCinetPayPayment(expected)).rejects.toMatchObject({ name: "TimeoutError" });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(await verifyCinetPayPayment(expected)).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
 });

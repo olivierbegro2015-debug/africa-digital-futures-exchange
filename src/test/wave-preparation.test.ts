@@ -101,4 +101,50 @@ describe("Wave Business preparation, never collecting funds", () => {
     await expect(verifyWavePayment(expected)).rejects.toThrow();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+
+  it.each([401, 429, 503])("allows an explicit Wave recheck after HTTP %s, without automatic retries or direct API fallback", async (status) => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    fetchMock
+      .mockResolvedValueOnce(new Response("Simulated Wave error", { status }))
+      .mockResolvedValueOnce(Response.json({ result: [completed] }));
+    await expect(verifyWavePayment(expected)).rejects.toThrow(`Wave verification failed (${status}): Simulated Wave error`);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(await verifyWavePayment(expected)).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    for (const [url, options] of fetchMock.mock.calls) {
+      expect(url).toBe(`https://connector-gateway.lovable.dev/udc_wave_business_payments/v1/checkout/sessions/search?client_reference=${expected.reference}`);
+      expect(options?.method ?? "GET").toBe("GET");
+      expect(options?.body).toBeUndefined();
+    }
+  });
+
+  it.each(["expired", "cancelled"])("rejects a Wave %s checkout despite a succeeded claim, then verifies only a complete recheck", async (checkoutStatus) => {
+    fetchMock
+      .mockResolvedValueOnce(Response.json({ result: [{ ...completed, checkout_status: checkoutStatus }] }))
+      .mockResolvedValueOnce(Response.json({ result: [completed] }));
+    expect(await verifyWavePayment(expected)).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(await verifyWavePayment(expected)).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("can explicitly recheck after invalid Wave JSON", async () => {
+    fetchMock
+      .mockResolvedValueOnce(new Response("invalid-json"))
+      .mockResolvedValueOnce(Response.json({ result: [completed] }));
+    await expect(verifyWavePayment(expected)).rejects.toThrow(SyntaxError);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(await verifyWavePayment(expected)).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("can explicitly recheck after a malformed Wave result envelope", async () => {
+    fetchMock
+      .mockResolvedValueOnce(Response.json({ result: { ...completed } }))
+      .mockResolvedValueOnce(Response.json({ result: [completed] }));
+    expect(await verifyWavePayment(expected)).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(await verifyWavePayment(expected)).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
 });
