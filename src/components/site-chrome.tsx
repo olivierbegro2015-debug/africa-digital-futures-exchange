@@ -28,7 +28,7 @@ export function SiteHeader() {
           <span>Plateforme partenaire SANKOFA ONE · Guichet numérique de l’entrepreneur africain</span>
         </div>
       </div>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
         {country ? (
           <Link to="/pays/$code" params={{ code: country.code }} className="flex items-baseline gap-2">
             <span className="font-display text-2xl font-semibold text-primary">{country.brand}</span>
@@ -37,14 +37,14 @@ export function SiteHeader() {
         ) : (
           <Link to="/" className="font-display text-2xl font-semibold text-primary">E‑DFE</Link>
         )}
-        <nav className="hidden gap-7 text-sm font-medium lg:flex">
+        <nav className="hidden gap-5 whitespace-nowrap text-sm font-medium xl:flex">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} className="border-b-2 border-transparent py-1 text-foreground/80 hover:text-primary" activeProps={{ className: "border-accent! text-primary" }}>
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="flex shrink-0 gap-2">
+        <div className="flex min-w-0 shrink-0 gap-1.5 sm:gap-2">
           <LangSwitcher />
           <CountrySwitcher current={country?.code} />
           {session ? (
@@ -55,12 +55,12 @@ export function SiteHeader() {
           ) : (
             <>
               <Link to="/auth" className="hidden rounded-md border border-primary px-4 py-2.5 text-sm font-semibold text-primary sm:inline-block">Se connecter</Link>
-              <Link to="/auth" className="rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground">Créer un compte</Link>
+              <Link to="/auth" className="whitespace-nowrap rounded-md bg-accent px-3 py-2.5 text-sm font-semibold text-accent-foreground sm:px-4"><span className="sm:hidden">S’inscrire</span><span className="hidden sm:inline">Créer un compte</span></Link>
             </>
           )}
         </div>
       </div>
-      <nav className="flex gap-5 overflow-x-auto px-6 pb-3 text-sm lg:hidden">
+      <nav className="flex gap-5 overflow-x-auto px-6 pb-3 text-sm xl:hidden">
         {nav.map((n) => (
           <Link key={n.to} to={n.to} className="shrink-0 text-muted-foreground" activeProps={{ className: "text-primary font-semibold" }}>
             {n.label}

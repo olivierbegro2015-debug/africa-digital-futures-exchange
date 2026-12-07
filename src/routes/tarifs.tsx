@@ -77,7 +77,8 @@ function Tarifs() {
           {plans.map((p) => (
             <div key={p.name} className="rounded-md border border-border bg-card p-5">
               <h3 className="text-sm font-semibold tracking-wide">{p.name}</h3>
-              <p className="mt-2 font-display text-xl text-primary">{p.price}<span className="text-sm text-muted-foreground"> {p.unit}</span></p>
+              <p className="mt-2 font-display text-xl text-primary">{p.price}</p>
+              {p.unit ? <p className="text-sm text-muted-foreground">{p.unit.replace("/ ", "par ")}</p> : null}
             </div>
           ))}
         </div>
