@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DiagnosticRouteImport } from './routes/diagnostic'
+import { Route as PaiementTestRouteImport } from './routes/paiement-test'
 import { Route as ParcoursRouteImport } from './routes/parcours'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SankofaRouteImport } from './routes/sankofa'
@@ -52,6 +53,11 @@ const AuthRoute = AuthRouteImport.update({
 const DiagnosticRoute = DiagnosticRouteImport.update({
   id: '/diagnostic',
   path: '/diagnostic',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaiementTestRoute = PaiementTestRouteImport.update({
+  id: '/paiement-test',
+  path: '/paiement-test',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ParcoursRoute = ParcoursRouteImport.update({
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/diagnostic': typeof DiagnosticRoute
+  '/paiement-test': typeof PaiementTestRoute
   '/parcours': typeof ParcoursRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sankofa': typeof SankofaRoute
@@ -199,6 +206,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/diagnostic': typeof DiagnosticRoute
+  '/paiement-test': typeof PaiementTestRoute
   '/parcours': typeof ParcoursRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sankofa': typeof SankofaRoute
@@ -226,6 +234,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/diagnostic': typeof DiagnosticRoute
+  '/paiement-test': typeof PaiementTestRoute
   '/parcours': typeof ParcoursRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sankofa': typeof SankofaRoute
@@ -254,6 +263,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/diagnostic'
+    | '/paiement-test'
     | '/parcours'
     | '/reset-password'
     | '/sankofa'
@@ -280,6 +290,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/diagnostic'
+    | '/paiement-test'
     | '/parcours'
     | '/reset-password'
     | '/sankofa'
@@ -306,6 +317,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/diagnostic'
+    | '/paiement-test'
     | '/parcours'
     | '/reset-password'
     | '/sankofa'
@@ -334,6 +346,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   DiagnosticRoute: typeof DiagnosticRoute
+  PaiementTestRoute: typeof PaiementTestRoute
   ParcoursRoute: typeof ParcoursRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SankofaRoute: typeof SankofaRoute
@@ -374,6 +387,13 @@ declare module '@tanstack/react-router' {
       path: '/diagnostic'
       fullPath: '/diagnostic'
       preLoaderRoute: typeof DiagnosticRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paiement-test': {
+      id: '/paiement-test'
+      path: '/paiement-test'
+      fullPath: '/paiement-test'
+      preLoaderRoute: typeof PaiementTestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/parcours': {
@@ -588,6 +608,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   DiagnosticRoute: DiagnosticRoute,
+  PaiementTestRoute: PaiementTestRoute,
   ParcoursRoute: ParcoursRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SankofaRoute: SankofaRoute,

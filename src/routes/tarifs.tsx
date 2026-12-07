@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Check, ChevronDown, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, FlaskConical, MessageCircle } from "lucide-react";
 import { PageIntro } from "@/components/site-chrome";
 import { Button } from "@/components/ui/button";
 import { actGroups, subscriptionPlans, packs, partnerPlans, whiteLabelPlan, apiServices, apiPlans, institutionPlans, formatFcfa } from "@/lib/pricing";
@@ -119,7 +119,7 @@ function Tarifs() {
     <section className="mx-auto max-w-7xl px-6 py-12">
       <h2 className="text-2xl font-semibold text-primary">Des frais transparents, sans doublon</h2>
       <div className="mt-4 space-y-3 text-sm text-muted-foreground"><p>Si une prestation SANKOFA ONE comprend déjà la préparation de la DFE, E-DFE ne la refacture pas. Les interventions professionnelles de LEGALIS AFRICA sont distinctes.</p><p>La remise d’un original dû ne dépend jamais d’un abonnement. La décision et la délivrance officielles restent du ressort de l’administration.</p><p>Prix et conditions à confirmer avant chaque commande. Paiement intégré non disponible à ce stade ; modalités d’encaissement à convenir avec l’équipe.</p></div>
-      <div className="mt-6 flex flex-wrap gap-3"><Button asChild><Link to="/diagnostic">Diagnostic gratuit<ArrowRight className="h-4 w-4" /></Link></Button><Button asChild variant="outline"><a href="https://wa.me/2250777346136" target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" />Confirmer une offre</a></Button></div>
+      <div className="mt-6 flex flex-wrap gap-3"><Button asChild><Link to="/diagnostic">Diagnostic gratuit<ArrowRight className="h-4 w-4" /></Link></Button><Button asChild variant="outline"><a href="https://wa.me/2250777346136" target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" />Confirmer une offre</a></Button><Button asChild variant="outline"><Link to="/paiement-test"><FlaskConical className="h-4 w-4" />Simulation de paiement</Link></Button></div>
     </section>
   </>;
 }
