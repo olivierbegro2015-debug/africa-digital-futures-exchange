@@ -21,7 +21,25 @@ export function selectCountryLanguage(code: string, language?: UiLang): boolean 
   const selected = language ?? (country.uiLanguages.length === 1 ? country.ui : null);
   if (!selected || !country.uiLanguages.includes(selected)) return false;
   setUiLang(selected);
+  window.localStorage.setItem(COUNTRY_KEY, country.code);
   return true;
+}
+const COUNTRY_KEY = "edfe.langCountry";
+/** Language to apply when a visitor lands on a country page by any link; null keeps the current choice. */
+export function countryLanguageOnArrival(code: string, current: UiLang | null, lastCountry: string | null): UiLang | null {
+  const country = findCountry(code);
+  if (!country || lastCountry === country.code) return null;
+  if (current && country.uiLanguages.includes(current) && country.uiLanguages.length > 1) return null;
+  return current === country.ui ? null : country.ui;
+}
+/** Applies the country's official language when its page is opened from any link, not only the header selector. */
+export function syncCountryLanguage(code: string) {
+  if (typeof window === "undefined") return;
+  const country = findCountry(code);
+  if (!country) return;
+  const next = countryLanguageOnArrival(code, read(), window.localStorage.getItem(COUNTRY_KEY));
+  window.localStorage.setItem(COUNTRY_KEY, country.code);
+  if (next) setUiLang(next);
 }
 const subscribe = (f: () => void) => { listeners.add(f); return () => listeners.delete(f); };
 

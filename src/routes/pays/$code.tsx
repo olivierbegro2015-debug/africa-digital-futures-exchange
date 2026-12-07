@@ -4,7 +4,8 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Check, RefreshCw } from "lucide-react";
 import { findCountry, goLive } from "@/lib/countries";
 import { countryCopy } from "@/lib/country-copy";
-import { useUiLang } from "@/lib/ui-lang";
+import { syncCountryLanguage, useUiLang } from "@/lib/ui-lang";
+import { useEffect } from "react";
 import { heroFor } from "@/lib/heroes";
 import { services } from "@/lib/services";
 import { actorLabel, journeyFor } from "@/lib/journeys";
@@ -49,6 +50,7 @@ function CountryHome() {
   const { country: c } = Route.useLoaderData();
   const { data: sk } = useSuspenseQuery(sankofaCountry(c.code));
   const lang = useUiLang();
+  useEffect(() => { syncCountryLanguage(c.code); }, [c.code]);
   const t = countryCopy(c, lang);
   const hero = heroFor(c.code);
   return (

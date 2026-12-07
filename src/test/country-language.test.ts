@@ -45,3 +45,17 @@ describe("Country selection language", () => {
     expect(findCountry(code)?.uiLanguages).toEqual(["ar"]);
   });
 });
+import { countryLanguageOnArrival } from "@/lib/ui-lang";
+describe("arrival on a country page by any link", () => {
+  it("switches a single-language country to its official language", () => {
+    expect(countryLanguageOnArrival("gh", "fr", "ci")).toBe("en");
+    expect(countryLanguageOnArrival("ao", "en", null)).toBe("pt");
+    expect(countryLanguageOnArrival("ma", "fr", null)).toBe("ar");
+  });
+  it("keeps a manual choice made on the same country", () => {
+    expect(countryLanguageOnArrival("gh", "fr", "gh")).toBeNull();
+  });
+  it("keeps a supported choice for a multilingual country", () => {
+    expect(countryLanguageOnArrival("cm", "en", "ci")).toBeNull();
+  });
+});
