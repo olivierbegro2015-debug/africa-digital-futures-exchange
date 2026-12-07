@@ -132,7 +132,9 @@ export type Database = {
         Row: {
           case_id: string
           consent_text: string
+          file_sha256: string | null
           id: string
+          server_verified_at: string | null
           signature_path: string
           signed_at: string
           signer_name: string
@@ -143,7 +145,9 @@ export type Database = {
         Insert: {
           case_id: string
           consent_text: string
+          file_sha256?: string | null
           id?: string
+          server_verified_at?: string | null
           signature_path: string
           signed_at?: string
           signer_name: string
@@ -153,7 +157,9 @@ export type Database = {
         Update: {
           case_id?: string
           consent_text?: string
+          file_sha256?: string | null
           id?: string
+          server_verified_at?: string | null
           signature_path?: string
           signed_at?: string
           signer_name?: string
@@ -474,6 +480,61 @@ export type Database = {
         }
         Relationships: []
       }
+      wave_orders: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          id: string
+          launch_url: string | null
+          offer_id: string
+          offer_name: string
+          paid_at: string | null
+          period: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          session_id: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          id: string
+          launch_url?: string | null
+          offer_id: string
+          offer_name: string
+          paid_at?: string | null
+          period: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          session_id?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          launch_url?: string | null
+          offer_id?: string
+          offer_name?: string
+          paid_at?: string | null
+          period?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          session_id?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -561,6 +622,10 @@ export type Database = {
         Args: { _case_id: string; _data: Json }
         Returns: undefined
       }
+      client_save_tax_office_context: {
+        Args: { _case_id: string; _data: Json }
+        Returns: undefined
+      }
       client_set_legal_form: {
         Args: { _case_id: string; _form: string }
         Returns: undefined
@@ -607,6 +672,10 @@ export type Database = {
         Returns: undefined
       }
       team_email_is_verified: { Args: { _user_id: string }; Returns: boolean }
+      wave_claim_checkout: {
+        Args: { _id: string; _owner: string }
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "admin" | "staff"

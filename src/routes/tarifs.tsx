@@ -9,7 +9,7 @@ import { withUiTranslation } from "@/lib/dom-translate";
 export const Route = createFileRoute("/tarifs")({
   head: () => ({ meta: [
     { title: "Tarifs E-DFE — Actes, abonnements et partenaires | LEGALIS AFRICA" },
-    { name: "description", content: "Grille proposée E-DFE en FCFA : diagnostic gratuit, préparation numérique dès 2 000 FCFA et abonnements dès 500 FCFA par mois. Frais officiels séparés." },
+    { name: "description", content: `Tarifs E-DFE : diagnostic gratuit, préparation numérique dès ${formatFcfa(actGroups.flatMap(g => g.items).find(p => p.price > 0)?.price ?? 0)} et abonnements proposés dès ${formatFcfa(subscriptionPlans.find(p => p.monthly > 0)?.monthly ?? 0)} par mois. Frais officiels séparés.` },
     { property: "og:title", content: "Tarifs E-DFE — LEGALIS AFRICA" },
     { property: "og:description", content: "Prestations à l’acte, abonnements, packs et offres professionnelles : montants proposés, hors frais officiels." },
     { property: "og:type", content: "website" },
@@ -31,8 +31,8 @@ function Tarifs() {
 
     <section className="mx-auto max-w-7xl px-6 pt-8">
       <div className="border-l-4 border-accent bg-secondary px-5 py-4 text-sm leading-relaxed">
-        <p className="font-semibold text-primary">Grille proposée · Côte d’Ivoire · FCFA</p>
-        <p className="mt-1 text-muted-foreground">Montants indicatifs. Disponibilité, périmètre, taxes applicables et conditions à confirmer avant engagement. Les capacités d’abonnement et intégrations ci-dessous sont proposées, pas activées par cette grille. Les tarifs des autres pays seront confirmés localement.</p>
+        <p className="font-semibold text-primary">Grille autorisée pour Wave · Côte d’Ivoire · FCFA</p>
+        <p className="mt-1 text-muted-foreground">Honoraires à l’acte confirmés. Disponibilité, périmètre et conditions sont vérifiés avant engagement. Les abonnements, packs et intégrations ci-dessous restent proposés, pas activés par cette grille. Les frais officiels sont séparés. Les tarifs des autres pays seront confirmés localement.</p>
       </div>
     </section>
 
@@ -118,8 +118,8 @@ function Tarifs() {
 
     <section className="mx-auto max-w-7xl px-6 py-12">
       <h2 className="text-2xl font-semibold text-primary">Des frais transparents, sans doublon</h2>
-      <div className="mt-4 space-y-3 text-sm text-muted-foreground"><p>Si une prestation SANKOFA ONE comprend déjà la préparation de la DFE, E-DFE ne la refacture pas. Les interventions professionnelles de LEGALIS AFRICA sont distinctes.</p><p>La remise d’un original dû ne dépend jamais d’un abonnement. La décision et la délivrance officielles restent du ressort de l’administration.</p><p>Prix et conditions à confirmer avant chaque commande. Paiement intégré non disponible à ce stade ; modalités d’encaissement à convenir avec l’équipe.</p></div>
-      <div className="mt-6 flex flex-wrap gap-3"><Button asChild><Link to="/diagnostic">Diagnostic gratuit<ArrowRight className="h-4 w-4" /></Link></Button><Button asChild variant="outline"><a href="https://wa.me/2250777346136" target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" />Confirmer une offre</a></Button><Button asChild variant="outline"><Link to="/paiement-test"><FlaskConical className="h-4 w-4" />Simulation de paiement</Link></Button></div>
+      <div className="mt-4 space-y-3 text-sm text-muted-foreground"><p>Si une prestation SANKOFA ONE comprend déjà la préparation de la DFE, E-DFE ne la refacture pas. Les interventions professionnelles de LEGALIS AFRICA sont distinctes.</p><p>La remise d’un original dû ne dépend jamais d’un abonnement. La décision et la délivrance officielles restent du ressort de l’administration.</p><p>Wave est accessible depuis les commandes client après confirmation du périmètre et de l’absence de doublon par l’équipe. Les abonnements se règlent par période, sans prélèvement automatique. CinetPay reste en préparation, sans encaissement.</p></div>
+      <div className="mt-6 flex flex-wrap gap-3"><Button asChild><Link to="/diagnostic">Diagnostic gratuit<ArrowRight className="h-4 w-4" /></Link></Button><Button asChild variant="outline"><Link to="/paiements">Mes commandes Wave<ArrowRight className="h-4 w-4" /></Link></Button><Button asChild variant="outline"><a href="https://wa.me/2250777346136" target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" />Confirmer une offre</a></Button><Button asChild variant="outline"><Link to="/paiement-test"><FlaskConical className="h-4 w-4" />Simulation de paiement</Link></Button></div>
     </section>
   </>;
 }

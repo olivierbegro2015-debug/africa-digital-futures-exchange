@@ -1,12 +1,21 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { Phone } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { withUiTranslation } from "@/lib/dom-translate";
+import { PhoneLogin } from "@/components/phone-login";
+import { authMethodsOptions } from "@/lib/auth-methods.functions";
 
 export const Route = createFileRoute("/auth")({
+  ssr: false,
+  beforeLoad: async () => {
+    const { data } = await supabase.auth.getUser();
+    if (data.user) throw redirect({ to: "/espace" });
+  },
+  loader: ({ context }) => context.queryClient.ensureQueryData(authMethodsOptions),
   head: () => ({
     meta: [
       { title: "Connexion — Espace client E-DFE" },
@@ -28,34 +37,49 @@ const G = () => (
 function AuthPage() {
   const navigate = useNavigate();
   const [mode, setMode] = useState<"in" | "up" | "reset">("in");
+  const [method, setMethod] = useState<'email' | 'phone'>('email');
+  const methods = useSuspenseQuery(authMethodsOptions);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setBusy(true); setMsg(null);
-    if (mode === "in") {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) setMsg("E-mail ou mot de passe incorrect.");
-      else navigate({ to: "/espace" });
-    } else if (mode === "up") {
-      const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/espace`, data: { full_name: name } } });
-      setMsg(error ? "Inscription impossible : vérifiez l’e-mail et un mot de passe d’au moins 6 caractères." : "Vérifiez votre boîte mail pour confirmer votre compte.");
-    } else {
-      await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
-      setMsg("Si un compte existe, un lien de réinitialisation vient d’être envoyé.");
+    setBusy(true); setMsg(null); setFailed(false);
+    try {
+      if (mode === "in") {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) { setFailed(true); setMsg("E-mail ou mot de passe incorrect."); }
+        else navigate({ to: "/espace" });
+      } else if (mode === "up") {
+        const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/auth`, data: { full_name: name } } });
+        setFailed(Boolean(error));
+        setMsg(error ? "Inscription impossible : vérifiez l’e-mail et un mot de passe d’au moins 6 caractères." : "Vérifiez votre boîte mail pour confirmer votre compte.");
+      } else {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
+        setFailed(Boolean(error));
+        setMsg(error ? "Le lien n’a pas pu être demandé. Réessayez." : "Si un compte existe, un lien de réinitialisation vient d’être envoyé.");
+      }
+    } catch {
+      setFailed(true); setMsg("Connexion momentanément indisponible. Réessayez.");
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
   };
 
-  const social = async (p: "google" | "lovable") => {
-    const r = await lovable.auth.signInWithOAuth(p, { redirect_uri: window.location.origin });
-    if (r.error) { setMsg("Connexion impossible, réessayez."); return; }
-    if (r.redirected) return;
-    navigate({ to: "/espace" });
+  const social = async () => {
+    setBusy(true); setMsg(null); setFailed(false);
+    let redirected = false;
+    try {
+      const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
+      if (r.error) { setFailed(true); setMsg("Connexion impossible, réessayez."); return; }
+      if (r.redirected) { redirected = true; return; }
+      navigate({ to: "/espace" });
+    } catch { setFailed(true); setMsg("Connexion momentanément indisponible. Réessayez."); }
+    finally { if (!redirected) setBusy(false); }
   };
 
   return (
@@ -71,21 +95,21 @@ function AuthPage() {
         <h1 className="text-3xl font-bold text-primary">{mode === "up" ? "Créer un compte" : mode === "reset" ? "Mot de passe oublié" : "Se connecter"}</h1>
         {mode !== "reset" ? (
           <div className="mt-6 grid gap-3">
-            <button type="button" onClick={() => social("google")} className="inline-flex h-11 items-center justify-center gap-2.5 rounded-md border border-[#747775] bg-white px-3 text-sm font-medium text-[#1F1F1F]"><G />Continue with Google</button>
-            <Button type="button" variant="outline" className="h-11" onClick={() => social("lovable")}><LovableMark />Continue with Lovable</Button>
-            <p className="text-center text-xs text-muted-foreground">ou par e-mail</p>
+            <Button type="button" variant="outline" disabled={busy} className="h-11" onClick={social}><G />Continuer avec Google</Button>
+            <Button type="button" variant="outline" disabled={busy} className="h-11" aria-pressed={method === 'phone'} onClick={() => { setMethod('phone'); setMsg(null); }}><Phone aria-hidden="true" />Numéro WhatsApp</Button>
+            <Button type="button" variant="link" disabled={busy} onClick={() => { setMethod('email'); setMsg(null); }}>ou par e-mail</Button>
           </div>
         ) : null}
-        <form onSubmit={submit} className="mt-4 grid gap-3">
-          {mode === "up" ? <input required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="Nom complet" aria-label="Nom complet" className="h-11 rounded-md border border-input px-3" /> : null}
-          <input required type="email" maxLength={255} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="E-mail" aria-label="E-mail" className="h-11 rounded-md border border-input px-3" />
-          {mode !== "reset" ? <input required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Mot de passe" aria-label="Mot de passe" className="h-11 rounded-md border border-input px-3" /> : null}
+        {method === 'phone' && mode !== 'reset' ? <PhoneLogin key={mode} enabled={methods.data.phoneEnabled} signup={mode === 'up'} /> : <form onSubmit={submit} className="mt-4 grid gap-3">
+          {mode === "up" ? <input required autoComplete="name" maxLength={100} disabled={busy} value={name} onChange={(e) => setName(e.target.value)} placeholder="Nom complet" aria-label="Nom complet" className="h-11 rounded-md border border-input px-3" /> : null}
+          <input required type="email" autoComplete="email" maxLength={255} disabled={busy} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="E-mail" aria-label="E-mail" className="h-11 rounded-md border border-input px-3" />
+          {mode !== "reset" ? <input required type="password" autoComplete={mode === "up" ? "new-password" : "current-password"} minLength={6} disabled={busy} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Mot de passe" aria-label="Mot de passe" className="h-11 rounded-md border border-input px-3" /> : null}
           <Button type="submit" disabled={busy} className="h-11">{mode === "up" ? "Créer mon compte" : mode === "reset" ? "Envoyer le lien" : "Se connecter"}</Button>
-        </form>
-        {msg ? <p className="mt-4 text-sm text-muted-foreground" role="status">{msg}</p> : null}
+        </form>}
+        {msg ? <p className={`mt-4 text-sm ${failed ? "text-destructive" : "text-muted-foreground"}`} role={failed ? "alert" : "status"}>{msg}</p> : null}
         <div className="mt-6 flex flex-wrap gap-4 text-sm">
-          {mode !== "in" ? <button className="underline" onClick={() => setMode("in")}>J’ai déjà un compte</button> : <button className="underline" onClick={() => setMode("up")}>Créer un compte</button>}
-          {mode === "in" ? <button className="underline" onClick={() => setMode("reset")}>Mot de passe oublié</button> : null}
+          {mode !== "in" ? <Button variant="link" disabled={busy} onClick={() => { setMode("in"); setMsg(null); }}>J’ai déjà un compte</Button> : <Button variant="link" disabled={busy} onClick={() => { setMode("up"); setMsg(null); }}>Créer un compte</Button>}
+          {mode === "in" ? <Button variant="link" disabled={busy} onClick={() => { setMode("reset"); setMsg(null); }}>Mot de passe oublié</Button> : null}
         </div>
       </div>
     </section>

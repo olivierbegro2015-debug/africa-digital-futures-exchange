@@ -9,19 +9,20 @@ import {
   useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
 import { Djeli } from "@/components/djeli";
-import { useDomTranslation } from "@/lib/dom-translate";
+import { retryUiTranslation, useDomTranslation, useTranslationIssue } from "@/lib/dom-translate";
 import { useUiLang } from "@/lib/ui-lang";
 import { supabase } from "@/integrations/supabase/client";
 import { taxThemeForPath } from "@/lib/tax-branding";
 import { AppAccess } from "@/components/app-access";
 import { setCountryContext, useCountryContext } from "@/lib/country-context";
+import { shouldClearSessionCache } from "@/lib/session-cache";
 
 function NotFoundComponent() {
   return (
@@ -139,10 +140,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const router = useRouter();
+  const lastUserId = useRef<string | null>(null);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   // Public routes translate after their own hydration; private routes are client-rendered.
-  useDomTranslation(useUiLang(), /^\/(?:espace|entreprises|coffre|dossiers|administration|back-office)(?:\/|$)/.test(pathname));
+  useDomTranslation(useUiLang(), /^\/(?:espace|entreprises|coffre|dossiers|administration|back-office|paiements)(?:\/|$)/.test(pathname));
   const countryContext = useCountryContext();
+  const translationIssue = useTranslationIssue();
   useEffect(() => {
     const code = /^\/pays\/([a-z]{2})(?:\/|$)/.exec(pathname)?.[1];
     if (code) setCountryContext(code);
@@ -153,8 +156,15 @@ function RootComponent() {
     void import("@/lib/pwa-register").then((module) => module.prepareOfflinePage()).catch(() => {});
   }, [pathname]);
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      const userId = session?.user.id ?? null;
+      if (event === "INITIAL_SESSION") { lastUserId.current = userId; return; }
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      if (shouldClearSessionCache(lastUserId.current, userId, event)) {
+        void queryClient.cancelQueries();
+        queryClient.clear();
+      }
+      lastUserId.current = userId;
       router.invalidate();
       if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
     });
@@ -166,6 +176,7 @@ function RootComponent() {
       <div className="tax-site-theme" data-tax-theme={taxThemeForPath(pathname, countryContext)}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SiteHeader />
+      {translationIssue ? <div role="alert" className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-6 py-3 text-sm"><p>La traduction n’a pas pu être chargée. Les textes de référence sont affichés.</p><Button variant="outline" size="sm" onClick={retryUiTranslation}>Réessayer la traduction</Button></div> : null}
       <main>
         <Outlet />
       </main>

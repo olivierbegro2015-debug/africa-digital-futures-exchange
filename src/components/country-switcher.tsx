@@ -8,6 +8,7 @@ import { flagFor } from "@/lib/flags";
 import { Button } from "@/components/ui/button";
 import { selectCountryLanguage, UI_LANGS } from "@/lib/ui-lang";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { countryBrandLabel } from "@/lib/country-copy";
 
 // Searchable country picker (header): switches to that country's site.
 export function CountrySwitcher({ current }: { current?: string | undefined }) {
@@ -27,7 +28,7 @@ export function CountrySwitcher({ current }: { current?: string | undefined }) {
       <PopoverTrigger asChild>
         <Button variant="outline" aria-label="Choisir un pays" className="h-auto shrink-0 gap-2 px-3 py-2 hover:border-primary">
           {sel ? <CountryFlag code={sel.code} fallback={sel.flag} /> : <Globe className="h-4 w-4" />}
-          <span className="hidden sm:inline">{sel ? sel.name : "Choisir un pays"}</span>
+          <span className="hidden sm:inline">{sel ? countryBrandLabel(sel) : "Choisir un pays"}</span>
           <ChevronDown className="h-4 w-4 opacity-60" />
         </Button>
       </PopoverTrigger>

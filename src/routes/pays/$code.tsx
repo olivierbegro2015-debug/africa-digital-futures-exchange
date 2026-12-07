@@ -3,14 +3,16 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Check, RefreshCw } from "lucide-react";
 import { findCountry, goLive } from "@/lib/countries";
-import { countryCopy } from "@/lib/country-copy";
-import { syncCountryLanguage, useUiLang } from "@/lib/ui-lang";
-import { useEffect, type ReactElement } from "react";
+import { countryBrandLabel, countryCopy } from "@/lib/country-copy";
+import { selectCountryLanguage, syncCountryLanguage, UI_LANGS, useUiLang } from "@/lib/ui-lang";
+import { useEffect, useState, type ReactElement, type ReactNode } from "react";
 import { heroFor } from "@/lib/heroes";
 import { services } from "@/lib/services";
 import { actorLabel, journeyFor } from "@/lib/journeys";
 import { getSankofaCountry } from "@/lib/sankofa.functions";
 import { withUiTranslation } from "@/lib/dom-translate";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 const sankofaCountry = (code: string) =>
   queryOptions({ queryKey: ["sankofa", "country", code], queryFn: () => getSankofaCountry({ data: { code } }), staleTime: 3_600_000 });
@@ -52,12 +54,18 @@ function CountryHome(): ReactElement {
   const { country: c } = Route.useLoaderData();
   const { data: sk } = useSuspenseQuery(sankofaCountry(c.code));
   const lang = useUiLang();
-  useEffect(() => { syncCountryLanguage(c.code); }, [c.code]);
+  const [languageChoice, setLanguageChoice] = useState(false);
+  useEffect(() => { setLanguageChoice(syncCountryLanguage(c.code) === "choice-required"); }, [c.code]);
   const t = countryCopy(c, lang);
   const hero = heroFor(c.code);
   return (
     <>
-      <section className="relative overflow-hidden bg-ink text-ink-foreground" dir={lang === "ar" ? "rtl" : "ltr"}>
+      <Dialog open={languageChoice} onOpenChange={setLanguageChoice}>
+        <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-sm"><DialogHeader><DialogTitle>Choisir la langue</DialogTitle><DialogDescription>{c.name} · Langues disponibles</DialogDescription></DialogHeader>
+          <div className="grid gap-2">{c.uiLanguages.map(choice => <Button key={choice} variant="outline" onClick={() => { if (selectCountryLanguage(c.code, choice)) setLanguageChoice(false); }}><span translate="no" lang={choice} dir={choice === "ar" ? "rtl" : "ltr"}>{UI_LANGS.find(l => l.code === choice)?.label}</span></Button>)}</div>
+        </DialogContent>
+      </Dialog>
+      <section className="relative overflow-hidden bg-ink text-ink-foreground" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
         {hero ? <img src={hero} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover opacity-45" /> : null}
         <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/20" />
         <div className="relative mx-auto max-w-7xl px-6 py-24 md:py-32">
@@ -76,15 +84,15 @@ function CountryHome(): ReactElement {
       <section className="border-b border-border">
         <div className="mx-auto grid max-w-7xl divide-y divide-border px-6 md:grid-cols-3 md:divide-x md:divide-y-0">
           <Fact label="Administration fiscale" value={c.authority} />
-          <Fact label="Identifiant délivré" value={`${c.taxId} — ${c.taxIdLong}`} />
-          <Fact label="Langue · Espace" value={`${c.lang} · ${c.ohada ? "OHADA" : c.region}${c.uemoa ? " · UEMOA" : ""}`} />
+          <Fact label="Identifiant délivré" value={<><span translate="no">{c.taxId}</span>{" — "}<span>{c.taxIdLong}</span></>} />
+          <Fact label="Langue · Espace" value={<>{c.lang}{" · "}{c.ohada ? <span translate="no">OHADA</span> : c.region}{c.uemoa ? " · UEMOA" : ""}</>} />
         </div>
       </section>
 
-      <DfeHolder brand={`${c.brand} · ${c.name}`} taxId={c.taxId} />
+      <DfeHolder brand={`${c.brand} · ${countryBrandLabel(c)}`} taxId={c.taxId} />
 
       <section className="mx-auto max-w-7xl px-6 py-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">{c.brand} · {c.name}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">{c.brand} · {countryBrandLabel(c)}</p>
         <h2 className="mt-3 text-4xl font-semibold text-primary">Ce que nous faisons pour votre {c.taxId}</h2>
         <div className="mt-10 grid border-t border-l border-border sm:grid-cols-2 lg:grid-cols-4">
           {services.slice(0, 8).map((s) => (
@@ -157,7 +165,7 @@ function CountryHome(): ReactElement {
   );
 }
 
-function Fact({ label, value }: { label: string; value: string }) {
+function Fact({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="py-6 md:px-6 md:first:pl-0">
       <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>

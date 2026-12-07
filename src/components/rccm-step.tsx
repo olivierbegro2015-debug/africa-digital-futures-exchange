@@ -35,7 +35,7 @@ export function RccmStep({ c, docs, mode }: { c: C; docs: D[]; mode: "client" | 
       </div>
       <p className="mt-1 text-sm text-muted-foreground">Le dépôt fiscal n’est possible qu’après vérification du RCCM par l’équipe.</p>
       {c.rccm_number ? <p className="mt-3 text-sm">N° RCCM : <b translate="no">{c.rccm_number}</b>{proof ? <> · preuve : <button onClick={() => view(proof.storage_path)} className="text-primary underline" translate="no">{proof.name}</button></> : null}</p> : null}
-      {c.rccm_status === "VERIFIED" ? <p className="mt-2 text-sm text-primary">RCCM vérifié : le dossier peut passer au dépôt fiscal.</p> : null}
+      {c.rccm_status === "VERIFIED" ? <p className="mt-2 text-sm text-primary">RCCM vérifié : les autres prérequis, dont le centre fiscal compétent, restent à contrôler avant le dépôt.</p> : null}
       {c.rccm_status === "PENDING" && mode === "client" ? <p className="mt-2 text-sm text-muted-foreground">Votre RCCM est en cours de vérification par l’équipe.</p> : null}
       {c.rccm_status === "REJECTED" && c.rccm_note ? <p role="alert" className="mt-2 text-sm text-destructive">Motif du refus : <span translate="no">{c.rccm_note}</span></p> : null}
       {mode === "client" && (c.rccm_status === "MISSING" || c.rccm_status === "REJECTED") ? (

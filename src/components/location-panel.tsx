@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { localizationSources, locationError, locationMapLink, locationStatusLabels, readLocation, validCoordinates, type LocationDraft } from "@/lib/location";
 import { prepareLocationPdf } from "@/lib/location-pdf";
+import { ciCadastrePortal } from '@/lib/tax-office';
 const LocationMap = lazy(() => import("./location-map").then((module) => ({ default: module.LocationMap })));
 
 export function LocationPanel({ caseId, companyName, stored, readOnly = false }: { caseId: string; companyName: string | null; stored: unknown; readOnly?: boolean }) {
@@ -40,6 +41,7 @@ export function LocationPanel({ caseId, companyName, stored, readOnly = false }:
   return <section className="mt-8 border-y border-border py-6" aria-label="Localisation du lieu d’activité">
     <h2 className="flex items-center gap-2 text-2xl font-semibold text-primary"><MapPin className="h-6 w-6 shrink-0" />Localisation du lieu d’activité</h2>
     <p className="mt-3 text-sm text-muted-foreground">Préparation de la localisation avant le dépôt DFE. Le centre des impôts confirme si un plan de section, une fiche signalétique ou une visite est nécessaire. Une carte Google ne remplace pas un document cadastral officiel.</p>
+    <p className="mt-3 text-sm text-muted-foreground"><a href={ciCadastrePortal.url} className="text-primary underline" target="_blank" rel="noopener noreferrer">Cadastre national DGI</a> — accès sécurisé non validé lors du contrôle ; ne contournez pas une alerte de certificat et ne transmettez pas de données privées.</p>
     <fieldset disabled={readOnly || save.isPending} className="mt-5 grid gap-4 sm:grid-cols-2">
       <label className="text-sm sm:col-span-2">Adresse du lieu d’activité<input translate="no" maxLength={500} value={draft.address} onChange={(e) => change("address", e.target.value)} className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-2" /></label>
       {([['latitude','Latitude'],['longitude','Longitude']] as const).map(([key,label]) => <label key={key} className="text-sm">{label}<input translate="no" type="number" step="any" value={Number.isFinite(draft[key]) ? draft[key] : ""} onChange={(e) => { change(key, e.target.value === "" ? NaN : Number(e.target.value)); change("source", "manual"); }} className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-2" /></label>)}

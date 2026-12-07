@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Circle, FileText, UploadCloud } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
@@ -17,6 +17,9 @@ import { changeDocuments, kindLabel, type ChangeKind } from "@/lib/lifecycle";
 import { LocationPanel } from "@/components/location-panel";
 import { setCountryContext } from "@/lib/country-context";
 import { Button } from "@/components/ui/button";
+import { signAndApproveCase } from "@/lib/signature.functions";
+import { TaxOfficePanel } from "@/components/tax-office-panel";
+import { readLocation } from "@/lib/location";
 
 export const Route = createFileRoute("/_authenticated/dossiers/$id")({
   head: () => ({ meta: [{ title: "Mon dossier — E-DFE" }, { name: "description", content: "Pièces et suivi du dossier." }, { property: "og:title", content: "Mon dossier — E-DFE" }, { property: "og:description", content: "Suivi du dossier." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -35,6 +38,8 @@ function Dossier() {
   const [sig, setSig] = useState<Blob | null>(null);
   const [signer, setSigner] = useState("");
   const [consent, setConsent] = useState(false);
+  const signatureRequest = useRef<string | null>(null);
+  const sign = useServerFn(signAndApproveCase);
   const analyze = useServerFn(analyzeDocument);
   const deposit = useServerFn(depositCaseDocument);
   const caseQ = useQuery({ queryKey: ["case", id], queryFn: async () => {
@@ -77,16 +82,13 @@ function Dossier() {
   };
 
   const approve = useMutation({
-    mutationFn: async (consentText: string) => {
-      if (!sig) throw new Error("sig");
-      const { data: u } = await supabase.auth.getUser();
-      if (!u.user) throw new Error("auth");
-      const path = `${u.user.id}/${id}/signature-${Date.now()}.png`;
-      const up = await supabase.storage.from("case-documents").upload(path, sig, { contentType: "image/png" });
-      if (up.error) throw up.error;
-      const ins = await supabase.from("case_signatures").insert({ case_id: id, signer_name: signer.trim(), consent_text: consentText, signature_path: path, user_agent: navigator.userAgent.slice(0, 300) });
-      if (ins.error) throw ins.error;
-      const { error } = await supabase.rpc("client_approve_case", { _case_id: id }); if (error) throw error;
+    mutationFn: async () => {
+      if (!sig || !consent) throw new Error("sig");
+      const signatureId = signatureRequest.current ?? crypto.randomUUID();
+      signatureRequest.current = signatureId;
+      const bytes = new Uint8Array(await sig.arrayBuffer());
+      let binary = ""; for (const byte of bytes) binary += String.fromCharCode(byte);
+      await sign({ data: { caseId:id, signatureId, signer:signer.trim(), pngBase64:btoa(binary), consent:true } });
     },
     onSuccess: () => { setErr(null); qc.invalidateQueries({ queryKey: ["case", id] }); qc.invalidateQueries({ queryKey: ["cases"] }); },
     onError: () => setErr("Votre accord n’a pas pu être enregistré. Réessayez."),
@@ -136,6 +138,7 @@ function Dossier() {
       {missing.length > 0 && ["READY_FOR_REVIEW", "IN_REVIEW"].includes(c.status) ? <p role="status" className="mt-4 border-l-4 border-accent bg-secondary p-3 text-sm">Le contrôle a commencé, mais des pièces restent manquantes. Ce statut ne signifie pas que le dossier est complet ni prêt à déposer.</p> : null}
 
       <RccmStep c={c} docs={docs} mode="client" />
+      <TaxOfficePanel key={c.id} caseId={c.id} countryCode={c.country_code} kind={c.kind} rccmStatus={c.rccm_status} readOnly={registered} legacyOffice={readLocation(c.location_data)?.taxOffice ?? ''} />
       {c.country_code === "ci" && !isChange ? <LocationPanel caseId={c.id} companyName={c.company_name} stored={c.location_data} readOnly={registered} /> : null}
       <OfficialFormsPanel caseId={c.id} countryCode={c.country_code} legalForm={c.legal_form} companyName={c.company_name} {...(country ? { authority: country.authority } : {})} />
 
@@ -145,14 +148,14 @@ function Dossier() {
           <p className="mt-1 text-sm text-muted-foreground">Notre équipe a contrôlé votre dossier. Donnez votre accord pour que nous le déposions auprès de la {country?.authority}.</p>
           <div className="mt-4 grid gap-3 sm:max-w-xl">
             <label className="text-sm">Nom et prénom du signataire
-              <input value={signer} onChange={(e) => setSigner(e.target.value)} className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-2" />
+              <input value={signer} onChange={(e) => { setSigner(e.target.value); signatureRequest.current = null; }} className="mt-1 block w-full rounded-md border border-input bg-background px-3 py-2" />
             </label>
-            <SignaturePad onChange={setSig} />
+            <SignaturePad onChange={(blob) => { setSig(blob); signatureRequest.current = null; }} />
             <label className="flex items-start gap-2 text-sm">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
               <span>{consentText(country?.authority ?? "l’administration")}</span>
             </label>
-            <button onClick={() => approve.mutate(consentText(country?.authority ?? "l’administration"))} disabled={approve.isPending || !sig || !consent || signer.trim().length < 2} className="justify-self-start rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground disabled:opacity-50">Signer et donner mon accord</button>
+            <Button onClick={() => approve.mutate()} disabled={approve.isPending || !sig || !consent || signer.trim().length < 2}>Signer et donner mon accord</Button>
           </div>
         </div>
       ) : null}

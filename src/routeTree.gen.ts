@@ -25,12 +25,14 @@ import { Route as AuthenticatedBackOfficeRouteRouteImport } from './routes/_auth
 import { Route as AuthenticatedCoffreRouteImport } from './routes/_authenticated/coffre'
 import { Route as AuthenticatedEntreprisesRouteImport } from './routes/_authenticated/entreprises'
 import { Route as AuthenticatedEspaceRouteImport } from './routes/_authenticated/espace'
+import { Route as AuthenticatedPaiementsRouteImport } from './routes/_authenticated/paiements'
 import { Route as PasseportTokenRouteImport } from './routes/passeport.$token'
 import { Route as PaysIndexRouteImport } from './routes/pays/index'
 import { Route as PaysCodeRouteImport } from './routes/pays/$code'
 import { Route as AuthenticatedBackOfficeIndexRouteImport } from './routes/_authenticated/back-office/index'
 import { Route as AuthenticatedBackOfficeIdRouteImport } from './routes/_authenticated/back-office/$id'
 import { Route as AuthenticatedBackOfficeEquipeRouteImport } from './routes/_authenticated/back-office/equipe'
+import { Route as AuthenticatedBackOfficePaiementsRouteImport } from './routes/_authenticated/back-office/paiements'
 import { Route as AuthenticatedBackOfficePaysRouteImport } from './routes/_authenticated/back-office/pays'
 import { Route as AuthenticatedDossiersIdRouteImport } from './routes/_authenticated/dossiers.$id'
 import { Route as AuthenticatedBackOfficePaysCodeRouteImport } from './routes/_authenticated/back-office/pays.$code'
@@ -118,6 +120,11 @@ const AuthenticatedEspaceRoute = AuthenticatedEspaceRouteImport.update({
   path: '/espace',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPaiementsRoute = AuthenticatedPaiementsRouteImport.update({
+  id: '/paiements',
+  path: '/paiements',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const PasseportTokenRoute = PasseportTokenRouteImport.update({
   id: '/passeport/$token',
   path: '/passeport/$token',
@@ -149,6 +156,12 @@ const AuthenticatedBackOfficeEquipeRoute =
   AuthenticatedBackOfficeEquipeRouteImport.update({
     id: '/equipe',
     path: '/equipe',
+    getParentRoute: () => AuthenticatedBackOfficeRouteRoute,
+  } as any)
+const AuthenticatedBackOfficePaiementsRoute =
+  AuthenticatedBackOfficePaiementsRouteImport.update({
+    id: '/paiements',
+    path: '/paiements',
     getParentRoute: () => AuthenticatedBackOfficeRouteRoute,
   } as any)
 const AuthenticatedBackOfficePaysRoute =
@@ -191,11 +204,13 @@ export interface FileRoutesByFullPath {
   '/coffre': typeof AuthenticatedCoffreRoute
   '/entreprises': typeof AuthenticatedEntreprisesRoute
   '/espace': typeof AuthenticatedEspaceRoute
+  '/paiements': typeof AuthenticatedPaiementsRoute
   '/passeport/$token': typeof PasseportTokenRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays/': typeof PaysIndexRoute
   '/back-office/$id': typeof AuthenticatedBackOfficeIdRoute
   '/back-office/equipe': typeof AuthenticatedBackOfficeEquipeRoute
+  '/back-office/paiements': typeof AuthenticatedBackOfficePaiementsRoute
   '/back-office/pays': typeof AuthenticatedBackOfficePaysRouteWithChildren
   '/dossiers/$id': typeof AuthenticatedDossiersIdRoute
   '/back-office/': typeof AuthenticatedBackOfficeIndexRoute
@@ -217,11 +232,13 @@ export interface FileRoutesByTo {
   '/coffre': typeof AuthenticatedCoffreRoute
   '/entreprises': typeof AuthenticatedEntreprisesRoute
   '/espace': typeof AuthenticatedEspaceRoute
+  '/paiements': typeof AuthenticatedPaiementsRoute
   '/passeport/$token': typeof PasseportTokenRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays': typeof PaysIndexRoute
   '/back-office/$id': typeof AuthenticatedBackOfficeIdRoute
   '/back-office/equipe': typeof AuthenticatedBackOfficeEquipeRoute
+  '/back-office/paiements': typeof AuthenticatedBackOfficePaiementsRoute
   '/back-office/pays': typeof AuthenticatedBackOfficePaysRouteWithChildren
   '/dossiers/$id': typeof AuthenticatedDossiersIdRoute
   '/back-office': typeof AuthenticatedBackOfficeIndexRoute
@@ -246,11 +263,13 @@ export interface FileRoutesById {
   '/_authenticated/coffre': typeof AuthenticatedCoffreRoute
   '/_authenticated/entreprises': typeof AuthenticatedEntreprisesRoute
   '/_authenticated/espace': typeof AuthenticatedEspaceRoute
+  '/_authenticated/paiements': typeof AuthenticatedPaiementsRoute
   '/passeport/$token': typeof PasseportTokenRoute
   '/pays/$code': typeof PaysCodeRoute
   '/pays/': typeof PaysIndexRoute
   '/_authenticated/back-office/$id': typeof AuthenticatedBackOfficeIdRoute
   '/_authenticated/back-office/equipe': typeof AuthenticatedBackOfficeEquipeRoute
+  '/_authenticated/back-office/paiements': typeof AuthenticatedBackOfficePaiementsRoute
   '/_authenticated/back-office/pays': typeof AuthenticatedBackOfficePaysRouteWithChildren
   '/_authenticated/dossiers/$id': typeof AuthenticatedDossiersIdRoute
   '/_authenticated/back-office/': typeof AuthenticatedBackOfficeIndexRoute
@@ -275,11 +294,13 @@ export interface FileRouteTypes {
     | '/coffre'
     | '/entreprises'
     | '/espace'
+    | '/paiements'
     | '/passeport/$token'
     | '/pays/$code'
     | '/pays/'
     | '/back-office/$id'
     | '/back-office/equipe'
+    | '/back-office/paiements'
     | '/back-office/pays'
     | '/dossiers/$id'
     | '/back-office/'
@@ -301,11 +322,13 @@ export interface FileRouteTypes {
     | '/coffre'
     | '/entreprises'
     | '/espace'
+    | '/paiements'
     | '/passeport/$token'
     | '/pays/$code'
     | '/pays'
     | '/back-office/$id'
     | '/back-office/equipe'
+    | '/back-office/paiements'
     | '/back-office/pays'
     | '/dossiers/$id'
     | '/back-office'
@@ -329,11 +352,13 @@ export interface FileRouteTypes {
     | '/_authenticated/coffre'
     | '/_authenticated/entreprises'
     | '/_authenticated/espace'
+    | '/_authenticated/paiements'
     | '/passeport/$token'
     | '/pays/$code'
     | '/pays/'
     | '/_authenticated/back-office/$id'
     | '/_authenticated/back-office/equipe'
+    | '/_authenticated/back-office/paiements'
     | '/_authenticated/back-office/pays'
     | '/_authenticated/dossiers/$id'
     | '/_authenticated/back-office/'
@@ -473,6 +498,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEspaceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/paiements': {
+      id: '/_authenticated/paiements'
+      path: '/paiements'
+      fullPath: '/paiements'
+      preLoaderRoute: typeof AuthenticatedPaiementsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/passeport/$token': {
       id: '/passeport/$token'
       path: '/passeport/$token'
@@ -513,6 +545,13 @@ declare module '@tanstack/react-router' {
       path: '/equipe'
       fullPath: '/back-office/equipe'
       preLoaderRoute: typeof AuthenticatedBackOfficeEquipeRouteImport
+      parentRoute: typeof AuthenticatedBackOfficeRouteRoute
+    }
+    '/_authenticated/back-office/paiements': {
+      id: '/_authenticated/back-office/paiements'
+      path: '/paiements'
+      fullPath: '/back-office/paiements'
+      preLoaderRoute: typeof AuthenticatedBackOfficePaiementsRouteImport
       parentRoute: typeof AuthenticatedBackOfficeRouteRoute
     }
     '/_authenticated/back-office/pays': {
@@ -563,6 +602,7 @@ const AuthenticatedBackOfficePaysRouteWithChildren =
 interface AuthenticatedBackOfficeRouteRouteChildren {
   AuthenticatedBackOfficeIdRoute: typeof AuthenticatedBackOfficeIdRoute
   AuthenticatedBackOfficeEquipeRoute: typeof AuthenticatedBackOfficeEquipeRoute
+  AuthenticatedBackOfficePaiementsRoute: typeof AuthenticatedBackOfficePaiementsRoute
   AuthenticatedBackOfficePaysRoute: typeof AuthenticatedBackOfficePaysRouteWithChildren
   AuthenticatedBackOfficeIndexRoute: typeof AuthenticatedBackOfficeIndexRoute
 }
@@ -571,6 +611,8 @@ const AuthenticatedBackOfficeRouteRouteChildren: AuthenticatedBackOfficeRouteRou
   {
     AuthenticatedBackOfficeIdRoute: AuthenticatedBackOfficeIdRoute,
     AuthenticatedBackOfficeEquipeRoute: AuthenticatedBackOfficeEquipeRoute,
+    AuthenticatedBackOfficePaiementsRoute:
+      AuthenticatedBackOfficePaiementsRoute,
     AuthenticatedBackOfficePaysRoute:
       AuthenticatedBackOfficePaysRouteWithChildren,
     AuthenticatedBackOfficeIndexRoute: AuthenticatedBackOfficeIndexRoute,
@@ -587,6 +629,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCoffreRoute: typeof AuthenticatedCoffreRoute
   AuthenticatedEntreprisesRoute: typeof AuthenticatedEntreprisesRoute
   AuthenticatedEspaceRoute: typeof AuthenticatedEspaceRoute
+  AuthenticatedPaiementsRoute: typeof AuthenticatedPaiementsRoute
   AuthenticatedDossiersIdRoute: typeof AuthenticatedDossiersIdRoute
 }
 
@@ -597,6 +640,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCoffreRoute: AuthenticatedCoffreRoute,
   AuthenticatedEntreprisesRoute: AuthenticatedEntreprisesRoute,
   AuthenticatedEspaceRoute: AuthenticatedEspaceRoute,
+  AuthenticatedPaiementsRoute: AuthenticatedPaiementsRoute,
   AuthenticatedDossiersIdRoute: AuthenticatedDossiersIdRoute,
 }
 

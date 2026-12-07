@@ -127,6 +127,41 @@
       "when": 1796643004442,
       "tag": "0017_verify_tax_agent_identity_for_country_access",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796645401471,
+      "tag": "0018_wave_private_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796645929265,
+      "tag": "0019_wave_order_explicit_readonly_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796646504148,
+      "tag": "0020_server_verified_signature_proof",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796646725712,
+      "tag": "0021_signature_reserved_file_immutability",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796651983153,
+      "tag": "0022_private_tax_office_context",
+      "breakpoints": true
     }
   ]
 }

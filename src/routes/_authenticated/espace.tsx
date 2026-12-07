@@ -73,6 +73,7 @@ function Espace() {
           <AgentLink />
         </div>
         <div className="flex flex-wrap gap-3">
+          <Button asChild variant="outline"><Link to="/paiements">Mes commandes Wave</Link></Button>
           <Link to="/entreprises" className="rounded-md border border-border px-5 py-3 font-medium">Mes entreprises</Link>
           <Link to="/coffre" className="rounded-md border border-border px-5 py-3 font-medium">Coffre-fort</Link>
           <Link to="/diagnostic" className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 font-semibold text-accent-foreground"><Plus className="h-4 w-4" />Nouveau dossier</Link>

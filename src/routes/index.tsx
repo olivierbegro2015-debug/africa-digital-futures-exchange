@@ -16,6 +16,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://dfe.legalisafrica1.com/" },
       { name: "twitter:card", content: "summary" },
+      ...(hero.url.startsWith("https://") ? [{ property: "og:image", content: hero.url }, { name: "twitter:image", content: hero.url }] : []),
     ],
     links: [{ rel: "canonical", href: "https://dfe.legalisafrica1.com/" }],
   }),
@@ -43,23 +44,26 @@ function Index() {
       <section className="relative overflow-hidden bg-ink text-ink-foreground">
         <img src={hero.url} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/90 to-ink/55" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-12 md:py-20">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-8 md:py-20 [@media(max-height:600px)]:py-6">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/25 px-3 py-1 text-xs"><Zap className="h-3.5 w-3.5 text-gold" />E-DFE AFRICA · Service privé LEGALIS AFRICA</span>
-            <h1 className="mt-6 max-w-4xl text-4xl leading-[1.08] md:text-6xl">Votre déclaration fiscale d’existence, <span className="text-gold">simplifiée</span> et <span className="text-gold">sécurisée</span></h1>
-            <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 text-sm">
+            <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+              <p className="font-display text-7xl font-bold leading-none text-ink-foreground md:text-8xl xl:text-9xl" translate="no">E-DFE</p>
+              <span className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/25 px-3 py-1 text-xs"><Zap className="h-3.5 w-3.5 text-gold" />Service privé LEGALIS AFRICA</span>
+            </div>
+            <h1 className="mt-4 max-w-4xl text-3xl leading-[1.08] md:text-6xl">Ta déclaration fiscale d’existence, <span className="text-gold">simplifiée</span> et <span className="text-gold">sécurisée</span></h1>
+            <div className="mt-6 grid max-w-lg grid-cols-3 gap-4 text-sm [@media(max-height:600px)]:hidden">
               {[[ShieldCheck, "Gratuit", "Diagnostic sans engagement"], [Zap, "Côte d’Ivoire", "Pays validé"], [Lock, "Privé", "Pièces protégées"]].map(([I, t, d]) => {
                 const Icon = I as typeof Zap;
                 return <div key={t as string} className="flex gap-2"><Icon className="h-5 w-5 shrink-0 text-gold" /><div><p className="font-semibold">{t as string}</p><p className="text-xs opacity-70">{d as string}</p></div></div>;
               })}
             </div>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Button asChild className="h-auto bg-accent px-6 py-3.5 font-bold text-accent-foreground hover:bg-accent/90"><Link to="/diagnostic">Faire le diagnostic gratuit <ArrowRight className="h-4 w-4" /></Link></Button>
-              <Button asChild variant="outline" className="h-auto border-ink-foreground/40 bg-transparent px-6 py-3.5 text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"><Link to="/parcours"><PlayCircle className="h-4 w-4" />Voir le parcours</Link></Button>
+            <div className="mt-6 grid max-w-lg grid-cols-2 gap-3 md:flex md:max-w-none md:flex-wrap">
+              <Button asChild className="h-auto min-h-12 whitespace-normal bg-accent px-4 py-3 font-bold text-accent-foreground hover:bg-accent/90 md:px-6 md:py-3.5"><Link to="/diagnostic">Faire le diagnostic gratuit <ArrowRight className="h-4 w-4" /></Link></Button>
+              <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal border-ink-foreground/40 bg-transparent px-4 py-3 text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground md:px-6 md:py-3.5"><Link to="/parcours"><PlayCircle className="h-4 w-4" />Voir le parcours</Link></Button>
             </div>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <DjeliTrigger variant="outline" className="border-ink-foreground/40 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground" />
-              <Button asChild variant="outline" className="border-ink-foreground/40 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"><a href="https://wa.me/2250777346136" target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />Assistance WhatsApp</a></Button>
+            <div className="mt-3 grid max-w-lg grid-cols-2 gap-3 md:flex md:max-w-none md:flex-wrap [@media(max-height:600px)]:hidden">
+              <DjeliTrigger variant="outline" className="h-auto min-h-12 whitespace-normal border-ink-foreground/40 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground" />
+              <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal border-ink-foreground/40 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"><a href="https://wa.me/2250777346136" target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />Assistance WhatsApp</a></Button>
             </div>
           </div>
         </div>

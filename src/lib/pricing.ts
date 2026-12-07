@@ -1,4 +1,4 @@
-// Proposed private-service prices supplied by the owner, 7 December 2026.
+// Owner catalog: paid acts revised 7 December 2026, 12:44 UTC; other categories unchanged.
 // Display only: this catalog does not activate billing, entitlements or public APIs.
 export const actGroups = [
   {
@@ -22,35 +22,35 @@ export const actGroups = [
       },
       {
         "name": "Préparation numérique de DFE — acteur du secteur informel",
-        "price": 2000
-      },
-      {
-        "name": "Préparation numérique de DFE — entrepreneur individuel",
-        "price": 3000
-      },
-      {
-        "name": "Préparation numérique de DFE — société",
-        "price": 5000
-      },
-      {
-        "name": "Préparation de DFE — association ou coopérative",
-        "price": 5000
-      },
-      {
-        "name": "Préparation de DFE — succursale étrangère",
-        "price": 15000
-      },
-      {
-        "name": "Accompagnement complet — personne physique",
         "price": 10000
       },
       {
-        "name": "Accompagnement complet — personne morale",
+        "name": "Préparation numérique de DFE — entrepreneur individuel",
         "price": 15000
       },
       {
+        "name": "Préparation numérique de DFE — société",
+        "price": 20000
+      },
+      {
+        "name": "Préparation de DFE — association ou coopérative",
+        "price": 20000
+      },
+      {
+        "name": "Préparation de DFE — succursale étrangère",
+        "price": 35000
+      },
+      {
+        "name": "Accompagnement complet — personne physique",
+        "price": 50000
+      },
+      {
+        "name": "Accompagnement complet — personne morale",
+        "price": 65000
+      },
+      {
         "name": "Accompagnement d'un dossier complexe",
-        "price": 25000
+        "price": 80000
       }
     ]
   },
@@ -59,55 +59,55 @@ export const actGroups = [
     "items": [
       {
         "name": "Modification de l'adresse fiscale",
-        "price": 5000
+        "price": 95000
       },
       {
         "name": "Modification du numéro de téléphone",
-        "price": 1000
+        "price": 110000
       },
       {
         "name": "Modification de l'adresse électronique",
-        "price": 1000
+        "price": 125000
       },
       {
         "name": "Modification de l'activité principale",
-        "price": 5000
+        "price": 140000
       },
       {
         "name": "Modification du représentant légal",
-        "price": 5000
+        "price": 155000
       },
       {
         "name": "Modification de la dénomination sociale",
-        "price": 5000
+        "price": 170000
       },
       {
         "name": "Modification de la forme juridique",
-        "price": 10000
+        "price": 185000
       },
       {
         "name": "Transfert de centre des impôts",
-        "price": 10000
+        "price": 200000
       },
       {
         "name": "Déclaration d'un nouvel établissement",
-        "price": 5000
+        "price": 215000
       },
       {
         "name": "Modifications multiples dans un même dossier",
-        "price": 15000
+        "price": 230000
       },
       {
         "name": "Déclaration de suspension d'activité",
-        "price": 5000
+        "price": 245000
       },
       {
         "name": "Déclaration de reprise d'activité",
-        "price": 5000
+        "price": 260000
       },
       {
         "name": "Déclaration de cessation définitive",
-        "price": 15000
+        "price": 275000
       }
     ]
   },
@@ -116,51 +116,51 @@ export const actGroups = [
     "items": [
       {
         "name": "Demande de duplicata de DFE",
-        "price": 2000
+        "price": 290000
       },
       {
         "name": "Demande d'attestation de DFE",
-        "price": 2000
+        "price": 305000
       },
       {
         "name": "Demande d'attestation de régularité fiscale",
-        "price": 3000
+        "price": 320000
       },
       {
         "name": "Demande d'attestation de situation fiscale",
-        "price": 3000
+        "price": 335000
       },
       {
         "name": "Assistance à la récupération du NCC",
-        "price": 2000
+        "price": 350000
       },
       {
         "name": "Constitution d'un dossier documentaire fiscal",
-        "price": 5000
+        "price": 365000
       },
       {
         "name": "Contrôle de cohérence des documents fiscaux",
-        "price": 2000
+        "price": 380000
       },
       {
         "name": "Préparation d'un mandat fiscal",
-        "price": 2000
+        "price": 395000
       },
       {
         "name": "Assistance à l'inscription e-Impôts",
-        "price": 3000
+        "price": 410000
       },
       {
         "name": "Assistance à l'inscription FNE",
-        "price": 5000
+        "price": 425000
       },
       {
         "name": "Constitution du volet fiscal d'un dossier bancaire",
-        "price": 5000
+        "price": 440000
       },
       {
         "name": "Constitution du volet fiscal d'un appel d'offres",
-        "price": 10000
+        "price": 455000
       }
     ]
   }

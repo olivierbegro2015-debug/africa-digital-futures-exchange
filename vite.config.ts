@@ -11,6 +11,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { loadEnv } from "vite";
 import path from "node:path";
 import { VitePWA } from "vite-plugin-pwa";
+import { matchHashedAsset } from "./src/lib/pwa-policy";
 
 export default defineConfig({
   plugins: [{ name: "server-env", config: (_config, { mode }) => {
@@ -37,7 +38,7 @@ export default defineConfig({
           options: { networkTimeoutSeconds: 3, cacheableResponse: { statuses: [200] } },
         },
         {
-          urlPattern: ({ url }) => url.origin === self.location.origin && /^\/assets\/.+[-.][a-zA-Z0-9_-]{8,}\.(?:js|css|png)$/.test(url.pathname),
+          urlPattern: matchHashedAsset,
           handler: "CacheFirst",
           options: { cacheName: "edfe-hashed-assets", cacheableResponse: { statuses: [200] } },
         },

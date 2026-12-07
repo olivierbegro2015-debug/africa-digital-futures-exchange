@@ -10,6 +10,7 @@ import { actOnCase } from "@/lib/case-actions.functions";
 import { LocationPanel } from "@/components/location-panel";
 import { setCountryContext } from "@/lib/country-context";
 import { openPrivateFile } from "@/lib/private-files";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/administration")({
   head: () => ({ meta: [{ title: "Guichet administration fiscale — E-DFE" }, { name: "description", content: "Réception, compléments et délivrance officielle des dossiers par les agents habilités." }, { property: "og:title", content: "Guichet administration fiscale — E-DFE" }, { property: "og:description", content: "Espace sécurisé des agents fiscaux habilités par pays." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -19,10 +20,12 @@ export const Route = createFileRoute("/_authenticated/administration")({
 function Desk() {
   const [open, setOpen] = useState<string | null>(null);
   const agent = useQuery({ queryKey: ["agent", "country"], queryFn: async () => {
-    const { data: u } = await supabase.auth.getUser();
-    const { data } = await supabase.rpc("agent_country", { _user_id: u.user?.id ?? "" });
+    const { data: u, error: identityError } = await supabase.auth.getUser();
+    if (identityError || !u.user) throw new Error("Identity unavailable");
+    const { data, error } = await supabase.rpc("agent_country", { _user_id: u.user.id });
+    if (error) throw error;
     return (data as string | null) ?? null;
-  } });
+  }, retry: false });
   const cases = useQuery({ enabled: !!agent.data, queryKey: ["agent", "cases"], queryFn: async () => {
     const { data, error } = await supabase.from("cases").select("id,company_name,legal_form,status,kind,updated_at,created_at,official_tax_id,authority_note,authority_decided_at,user_id,location_data")
       .eq("country_code", agent.data ?? "").order("updated_at", { ascending: false });
@@ -30,6 +33,7 @@ function Desk() {
   } });
   useEffect(() => { if (agent.data) setCountryContext(agent.data); }, [agent.data]);
   if (agent.isPending) return <section className="mx-auto max-w-6xl px-6 py-12">Chargement…</section>;
+  if (agent.isError) return <section className="mx-auto max-w-3xl px-6 py-16"><h1 className="text-3xl font-bold text-primary">Guichet administration fiscale</h1><p role="alert" className="mt-3 text-destructive">Votre habilitation n’a pas pu être vérifiée. Aucun dossier n’est affiché.</p><Button variant="outline" className="mt-4" onClick={() => agent.refetch()}>Réessayer la vérification</Button></section>;
   const country = agent.data ? findCountry(agent.data) : undefined;
   if (!country) return (
     <section className="mx-auto max-w-3xl px-6 py-16">
@@ -43,6 +47,8 @@ function Desk() {
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{country.flag} {country.name} · Guichet numérique</p>
       <h1 className="mt-2 text-3xl font-bold text-primary">{country.authority}</h1>
+      {cases.isPending ? <p className="mt-4 text-muted-foreground">Chargement des dossiers…</p> : null}
+      {cases.isError ? <div role="alert" className="mt-4"><p className="text-destructive">Les dossiers n’ont pas pu être chargés.</p><Button className="mt-3" variant="outline" onClick={() => cases.refetch()}>Réessayer le chargement</Button></div> : null}
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[["À traiter", s.toProcess], ["Compléments demandés", s.infoRequested], ["Délivrés", s.issued], ["Délai moyen de décision", s.avgDays === null ? "—" : `${s.avgDays} j`]].map(([l, v]) => (
           <div key={l as string} className="rounded-lg border border-border bg-card p-4"><p className="text-xs text-muted-foreground">{l}</p><p className="mt-1 text-2xl font-bold text-primary">{v}</p></div>
@@ -100,6 +106,8 @@ function CaseDetail({ c, taxIdLabel }: { c: Row; taxIdLabel: string }) {
       <LocationPanel caseId={c.id} companyName={c.company_name} stored={c.location_data} readOnly />
       <div>
         <h3 className="text-sm font-semibold">Pièces du dossier</h3>
+        {docs.isPending ? <p className="mt-2 text-sm text-muted-foreground">Chargement des pièces…</p> : null}
+        {docs.isError ? <div role="alert" className="mt-2 text-sm"><p className="text-destructive">Les pièces n’ont pas pu être chargées.</p><Button className="mt-2" variant="outline" size="sm" onClick={() => docs.refetch()}>Réessayer les pièces</Button></div> : null}
         <ul className="mt-2 space-y-1 text-sm">
           {(docs.data ?? []).map((d) => <li key={d.id}><button onClick={() => view(d.storage_path)} className="text-primary underline" translate="no">{d.name}</button>{d.doc_type === "OFFICIAL" ? " · document officiel" : ""}</li>)}
         </ul>

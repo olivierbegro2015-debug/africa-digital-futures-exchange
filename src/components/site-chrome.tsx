@@ -6,6 +6,7 @@ import { useIsStaff } from "@/hooks/use-is-staff";
 import { CountrySwitcher } from "@/components/country-switcher";
 import { LangSwitcher } from "@/components/lang-switcher";
 import { useCountryContext } from "@/lib/country-context";
+import { countryBrandLabel } from "@/lib/country-copy";
 
 const nav = [
   { to: "/services", label: "Services" },
@@ -35,16 +36,16 @@ export function SiteHeader() {
           <a href={partnerLinks[0].href} target="_blank" rel="noopener noreferrer" className="hover:underline">Plateforme partenaire SANKOFA ONE · Guichet numérique de l’entrepreneur africain</a>
         </div>
       </div>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
         {country ? (
           <Link to="/pays/$code" params={{ code: country.code }} className="flex min-w-0 items-baseline gap-2">
-            <span className="shrink-0 font-display text-xl font-semibold text-primary sm:text-2xl">{country.brand}</span>
-            <span className="hidden truncate text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground md:inline 2xl:max-w-none xl:max-w-[7rem]">{country.flag} {country.name}</span>
+            <span className="shrink-0 font-display text-4xl font-bold leading-none text-primary sm:text-5xl" translate="no">{country.brand}</span>
+            <span className="hidden truncate text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground md:inline 2xl:max-w-none xl:max-w-[7rem]">{country.flag} {countryBrandLabel(country)}</span>
           </Link>
         ) : (
-          <Link to="/" className="font-display text-2xl font-semibold text-primary">E‑DFE</Link>
+          <Link to="/" className="font-display text-4xl font-bold leading-none text-primary sm:text-5xl" translate="no">E‑DFE</Link>
         )}
-        <div className="flex min-w-0 shrink-0 gap-1.5 sm:gap-2">
+        <div className="ml-auto flex min-w-0 shrink-0 gap-1.5 sm:gap-2">
           <LangSwitcher />
           <CountrySwitcher current={country?.code} />
           {session ? (
