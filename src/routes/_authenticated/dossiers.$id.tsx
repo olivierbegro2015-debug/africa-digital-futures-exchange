@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, Circle, FileText, UploadCloud } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
@@ -14,6 +14,8 @@ import { nextDeadlines } from "@/lib/tax-calendar";
 import { OfficialFormsPanel } from "@/components/official-forms-panel";
 import { SignaturePad } from "@/components/signature-pad";
 import { changeDocuments, kindLabel, type ChangeKind } from "@/lib/lifecycle";
+import { LocationPanel } from "@/components/location-panel";
+import { setCountryContext } from "@/lib/country-context";
 
 export const Route = createFileRoute("/_authenticated/dossiers/$id")({
   head: () => ({ meta: [{ title: "Mon dossier — E-DFE" }, { name: "description", content: "Pièces et suivi du dossier." }, { property: "og:title", content: "Mon dossier — E-DFE" }, { property: "og:description", content: "Suivi du dossier." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -94,6 +96,7 @@ function Dossier() {
     onError: () => setErr("La forme d’entreprise n’a pas pu être enregistrée."),
   });
   const c = caseQ.data;
+  useEffect(() => { if (c?.country_code) setCountryContext(c.country_code); }, [c?.country_code]);
   if (caseQ.isPending) return <p className="mx-auto max-w-7xl px-6 py-12 text-muted-foreground">Chargement…</p>;
   if (!c) return <div className="mx-auto max-w-7xl px-6 py-12"><p>Dossier introuvable.</p><Link to="/espace" className="underline">Mes dossiers</Link></div>;
   const country = findCountry(c.country_code);
@@ -128,6 +131,7 @@ function Dossier() {
       </div>
 
       <RccmStep c={c} docs={docs} mode="client" />
+      {c.country_code === "ci" && !isChange ? <LocationPanel caseId={c.id} companyName={c.company_name} stored={c.location_data} readOnly={registered} /> : null}
       <OfficialFormsPanel caseId={c.id} countryCode={c.country_code} legalForm={c.legal_form} companyName={c.company_name} {...(country ? { authority: country.authority } : {})} />
 
       {c.status === "AWAITING_CLIENT_APPROVAL" ? (

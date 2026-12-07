@@ -12,6 +12,9 @@ export const legalForms = [
 export type LegalForm = (typeof legalForms)[number]["code"];
 
 export type RequiredDoc = { key: string; label: string };
+const countryLocationDocuments: Record<string, RequiredDoc[]> = {
+  ci: [{ key: "localization_plan", label: "Plan de localisation (document demandé par le centre des impôts, à confirmer)" }],
+};
 
 // Documents required for a tax registration file, per country pack and legal form.
 export function requiredDocuments(country: Country, form: LegalForm): RequiredDoc[] {
@@ -20,6 +23,7 @@ export function requiredDocuments(country: Country, form: LegalForm): RequiredDo
     { key: "id_manager", label: form === "EI" ? "Pièce d’identité de l’exploitant" : "Pièce d’identité du dirigeant" },
     { key: "address", label: "Justificatif du siège (bail, titre ou attestation de domiciliation)" },
   ];
+  docs.push(...(countryLocationDocuments[country.code] ?? []));
   if (form === "ASSO") {
     docs.push({ key: "assoc_receipt", label: "Récépissé de déclaration de l’association" }, { key: "statutes", label: "Statuts signés" });
     return docs;

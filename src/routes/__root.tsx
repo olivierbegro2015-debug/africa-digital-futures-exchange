@@ -20,6 +20,7 @@ import { useUiLang } from "@/lib/ui-lang";
 import { supabase } from "@/integrations/supabase/client";
 import { taxThemeForPath } from "@/lib/tax-branding";
 import { AppAccess } from "@/components/app-access";
+import { setCountryContext, useCountryContext } from "@/lib/country-context";
 
 function NotFoundComponent() {
   return (
@@ -137,6 +138,12 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   useDomTranslation(useUiLang());
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const countryContext = useCountryContext();
+  useEffect(() => {
+    const code = /^\/pays\/([a-z]{2})(?:\/|$)/.exec(pathname)?.[1];
+    if (code) setCountryContext(code);
+    else if (pathname === "/") setCountryContext("ci");
+  }, [pathname]);
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
@@ -153,7 +160,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="tax-site-theme" data-tax-theme={taxThemeForPath(pathname)}>
+      <div className="tax-site-theme" data-tax-theme={taxThemeForPath(pathname, countryContext)}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SiteHeader />
       <main>

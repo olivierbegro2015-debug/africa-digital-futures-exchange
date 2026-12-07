@@ -32,9 +32,9 @@ export const taxBrandingSources: Record<string, { url: string; checkedOn: string
   ss: { url: "https://nra.gov.ss/", checkedOn: "2026-12-07" },
 };
 
-// Only public home pages receive authority-inspired colours; account screens retain their theme.
-export function taxThemeForPath(pathname: string): string {
+// A country's verified palette is shared across all pages in that country context.
+export function taxThemeForPath(pathname: string, selectedCountry: string | null = null): string {
   if (pathname === "/") return "ci";
-  const code = /^\/pays\/([a-z]{2})\/?$/.exec(pathname)?.[1];
+  const code = /^\/pays\/([a-z]{2})(?:\/|$)/.exec(pathname)?.[1] ?? selectedCountry?.toLowerCase() ?? "ci";
   return code && taxBrandingSources[code] ? code : "default";
 }

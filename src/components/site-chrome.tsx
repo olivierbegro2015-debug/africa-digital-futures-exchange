@@ -5,6 +5,7 @@ import { useSession } from "@/hooks/use-session";
 import { useIsStaff } from "@/hooks/use-is-staff";
 import { CountrySwitcher } from "@/components/country-switcher";
 import { LangSwitcher } from "@/components/lang-switcher";
+import { useCountryContext } from "@/lib/country-context";
 
 const nav = [
   { to: "/services", label: "Services" },
@@ -18,7 +19,8 @@ const nav = [
 
 export function SiteHeader() {
   const { code } = useParams({ strict: false });
-  const country = code ? findCountry(code) : undefined;
+  const selected = useCountryContext();
+  const country = findCountry(code ?? selected ?? "ci");
   const session = useSession();
   const staff = useIsStaff(session?.user.id);
   return (

@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { RccmStep } from "@/components/rccm-step";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FileText } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
 import { countryStatusLabel, nextStatuses, noteRequired } from "@/lib/cases";
 import { useServerFn } from "@tanstack/react-start";
 import { actOnCase } from "@/lib/case-actions.functions";
+import { LocationPanel } from "@/components/location-panel";
+import { setCountryContext } from "@/lib/country-context";
 
 export const Route = createFileRoute("/_authenticated/back-office/$id")({
   head: () => ({ meta: [{ title: "Dossier équipe — E-DFE" }, { name: "description", content: "Contrôle sécurisé du dossier fiscal par l’équipe LEGALIS AFRICA." }, { property: "og:title", content: "Dossier équipe — E-DFE" }, { property: "og:description", content: "Pièces, décisions et suivi du dossier fiscal." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -73,6 +75,7 @@ function Detail() {
     onSuccess: refresh, onError: () => setErr("Impossible de prendre ce dossier en charge."),
   });
   const c = caseQ.data;
+  useEffect(() => { if (c?.country_code) setCountryContext(c.country_code); }, [c?.country_code]);
   if (caseQ.isPending) return <p className="mt-6 text-muted-foreground">Chargement…</p>;
   if (!c) return <p className="mt-6">Dossier introuvable.</p>;
   const country = findCountry(c.country_code);
@@ -86,6 +89,7 @@ function Detail() {
         {c.assigned_to !== me.data ? <button onClick={() => claim.mutate()} className="ml-3 rounded-md border border-primary px-3 py-1 text-xs font-semibold text-primary">Prendre en charge</button> : null}</p>
       {err ? <p className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive" role="alert">{err}</p> : null}
       <RccmStep c={c} docs={docsQ.data ?? []} mode="staff" />
+      {c.country_code === "ci" ? <LocationPanel caseId={c.id} companyName={c.company_name} stored={c.location_data} readOnly /> : null}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="rounded-lg border border-border bg-card p-6">

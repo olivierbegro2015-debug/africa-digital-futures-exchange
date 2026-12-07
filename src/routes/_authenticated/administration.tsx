@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
 import { countryStatusLabel } from "@/lib/cases";
 import { authorityStats } from "@/lib/authority";
 import { useServerFn } from "@tanstack/react-start";
 import { actOnCase } from "@/lib/case-actions.functions";
+import { LocationPanel } from "@/components/location-panel";
+import { setCountryContext } from "@/lib/country-context";
 
 export const Route = createFileRoute("/_authenticated/administration")({
   head: () => ({ meta: [{ title: "Guichet administration fiscale — E-DFE" }, { name: "description", content: "Réception, compléments et délivrance officielle des dossiers par les agents habilités." }, { property: "og:title", content: "Guichet administration fiscale — E-DFE" }, { property: "og:description", content: "Espace sécurisé des agents fiscaux habilités par pays." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -21,10 +23,11 @@ function Desk() {
     return (data as string | null) ?? null;
   } });
   const cases = useQuery({ enabled: !!agent.data, queryKey: ["agent", "cases"], queryFn: async () => {
-    const { data, error } = await supabase.from("cases").select("id,company_name,legal_form,status,kind,updated_at,created_at,official_tax_id,authority_note,authority_decided_at,user_id")
+    const { data, error } = await supabase.from("cases").select("id,company_name,legal_form,status,kind,updated_at,created_at,official_tax_id,authority_note,authority_decided_at,user_id,location_data")
       .eq("country_code", agent.data ?? "").order("updated_at", { ascending: false });
     if (error) throw error; return data;
   } });
+  useEffect(() => { if (agent.data) setCountryContext(agent.data); }, [agent.data]);
   if (agent.isPending) return <main className="mx-auto max-w-6xl px-6 py-12">Chargement…</main>;
   const country = agent.data ? findCountry(agent.data) : undefined;
   if (!country) return (
@@ -60,7 +63,7 @@ function Desk() {
   );
 }
 
-type Row = { id: string; user_id: string; status: string; official_tax_id: string | null; authority_note: string | null };
+type Row = { id: string; user_id: string; status: string; official_tax_id: string | null; authority_note: string | null; company_name: string | null; location_data: unknown };
 function CaseDetail({ c, taxIdLabel }: { c: Row; taxIdLabel: string }) {
   const qc = useQueryClient();
   const action = useServerFn(actOnCase);
@@ -93,6 +96,7 @@ function CaseDetail({ c, taxIdLabel }: { c: Row; taxIdLabel: string }) {
   const pending = ["SUBMITTED", "ACKNOWLEDGED", "UNDER_AUTHORITY_REVIEW"].includes(c.status);
   return (
     <div className="space-y-5 border-t border-border p-4">
+      <LocationPanel caseId={c.id} companyName={c.company_name} stored={c.location_data} readOnly />
       <div>
         <h3 className="text-sm font-semibold">Pièces du dossier</h3>
         <ul className="mt-2 space-y-1 text-sm">

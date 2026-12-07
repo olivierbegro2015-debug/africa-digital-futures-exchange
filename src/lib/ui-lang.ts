@@ -1,6 +1,7 @@
 import { useLocation } from "@tanstack/react-router";
 import { useSyncExternalStore } from "react";
 import { findCountry, type UiLang } from "./countries";
+import { setCountryContext } from "./country-context";
 
 // A multilingual country requires an explicit choice; never silently pick its first language.
 export const UI_LANGS: { code: UiLang; label: string }[] = [
@@ -20,6 +21,7 @@ export function selectCountryLanguage(code: string, language?: UiLang): boolean 
   if (!country) return false;
   const selected = language ?? (country.uiLanguages.length === 1 ? country.ui : null);
   if (!selected || !country.uiLanguages.includes(selected)) return false;
+  setCountryContext(country.code);
   setUiLang(selected);
   window.localStorage.setItem(COUNTRY_KEY, country.code);
   return true;
@@ -37,6 +39,7 @@ export function syncCountryLanguage(code: string) {
   if (typeof window === "undefined") return;
   const country = findCountry(code);
   if (!country) return;
+  setCountryContext(country.code);
   const next = countryLanguageOnArrival(code, read(), window.localStorage.getItem(COUNTRY_KEY));
   window.localStorage.setItem(COUNTRY_KEY, country.code);
   if (next) setUiLang(next);

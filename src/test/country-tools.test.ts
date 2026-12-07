@@ -17,7 +17,7 @@ describe("required documents", () => {
     expect(requiredDocuments(ci, "EI").some((d) => d.key === "statutes")).toBe(false);
   });
   it("lists missing documents", () => {
-    expect(missingDocuments(requiredDocuments(ci, "EI"), ["id_manager"]).map((d) => d.key)).toEqual(["address", "register"]);
+    expect(missingDocuments(requiredDocuments(ci, "EI"), ["id_manager"]).map((d) => d.key)).toEqual(["address", "localization_plan", "register"]);
   });
 });
 describe("tax calendar", () => {

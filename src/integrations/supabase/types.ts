@@ -183,6 +183,7 @@ export type Database = {
           id: string
           kind: string
           legal_form: string | null
+          location_data: Json | null
           official_tax_id: string | null
           outcome: string | null
           procedure: string
@@ -208,6 +209,7 @@ export type Database = {
           id?: string
           kind?: string
           legal_form?: string | null
+          location_data?: Json | null
           official_tax_id?: string | null
           outcome?: string | null
           procedure: string
@@ -232,6 +234,7 @@ export type Database = {
           id?: string
           kind?: string
           legal_form?: string | null
+          location_data?: Json | null
           official_tax_id?: string | null
           outcome?: string | null
           procedure?: string
@@ -523,6 +526,7 @@ export type Database = {
           id: string
           kind: string
           legal_form: string | null
+          location_data: Json | null
           official_tax_id: string | null
           outcome: string | null
           procedure: string
@@ -553,6 +557,10 @@ export type Database = {
       }
       authority_start_review: { Args: { _case_id: string }; Returns: undefined }
       client_approve_case: { Args: { _case_id: string }; Returns: undefined }
+      client_save_case_location: {
+        Args: { _case_id: string; _data: Json }
+        Returns: undefined
+      }
       client_set_legal_form: {
         Args: { _case_id: string; _form: string }
         Returns: undefined
