@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { findCountry } from "@/lib/countries";
 import { kindLabel } from "@/lib/lifecycle";
 import { Button } from "@/components/ui/button";
+import { openPrivateFile } from "@/lib/private-files";
 
 export const Route = createFileRoute("/_authenticated/coffre")({
   head: () => ({ meta: [{ title: "Coffre-fort — E-DFE" }, { name: "description", content: "Tous vos documents fiscaux, horodatés et réutilisables." }, { property: "og:title", content: "Coffre-fort — E-DFE" }, { property: "og:description", content: "Vos documents fiscaux." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -26,9 +27,8 @@ function Coffre() {
     if (error) throw error; return data;
   } });
   const open = async (path: string) => {
-    const { data, error } = await supabase.storage.from("case-documents").createSignedUrl(path, 120);
-    if (error || !data) { setErr("Impossible d’ouvrir le document."); return; }
-    window.open(data.signedUrl, "_blank", "noopener");
+    try { await openPrivateFile(path); setErr(null); }
+    catch { setErr("Impossible d’ouvrir le document."); }
   };
   const docs = (docsQ.data ?? []).filter((d) => d.name.toLowerCase().includes(q.toLowerCase()));
   return (

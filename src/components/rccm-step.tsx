@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { rccmLabel } from "@/lib/cases";
+import { openPrivateFile } from "@/lib/private-files";
 
 type C = { id: string; kind: string; rccm_status: string; rccm_number: string | null; rccm_document_id: string | null; rccm_note: string | null; rccm_verified_at: string | null };
 type D = { id: string; name: string; storage_path: string };
@@ -24,7 +25,7 @@ export function RccmStep({ c, docs, mode }: { c: C; docs: D[]; mode: "client" | 
   });
   if (c.kind !== "REGISTRATION") return null;
   const proof = docs.find((d) => d.id === c.rccm_document_id);
-  const view = async (path: string) => { const { data } = await supabase.storage.from("case-documents").createSignedUrl(path, 120); if (data) window.open(data.signedUrl, "_blank", "noopener"); };
+  const view = async (path: string) => { try { await openPrivateFile(path); } catch { setErr("Impossible d’ouvrir le document."); } };
   const tone = c.rccm_status === "VERIFIED" ? "bg-accent/15" : c.rccm_status === "REJECTED" ? "bg-destructive/10 text-destructive" : "bg-muted";
   return (
     <section className="mt-6 rounded-lg border border-border bg-card p-6">

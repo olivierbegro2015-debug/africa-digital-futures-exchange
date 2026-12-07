@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Examiner individuellement les 16 avertissements restants ; corriger les accès sans changer les règles métier ni les données, tester et qualifier chaque résultat.
+- [ ] Paiements CinetPay et Wave Business : vérifier les API officielles et connecter les comptes marchands avant tout paiement ; aucune transaction réelle ni modification de tarifs.
 - [x] Lot prioritaire d’audit du 7 décembre : parcours diagnostic réparé, ouverture/relecture fictive, 42 contrôles publics 390/768/1440, traductions sans erreurs de chargement, coffre corrigé, SEO et promesses publiques clarifiés ; 214 tests réussis. Rapport docs/audit-edfe-2026-12-07.md ; aucune publication, migration, activation payante ni modification de droits.
 - [x] Audit approfondi sécurité terminé : 18 signalements (2 erreurs, 16 avertissements) ; synthèse docs/security-scan-2026-12-07.md. Deux erreurs corrigées ensuite sur autorisation ; avertissements restants documentés.
 - [x] Deux alertes critiques d’attribution de rôles : vérification de l’adresse et de l’identité fournisseur avant invitation et premier admin ; chemins comptes existants/changement de rôle également protégés. Cinq assertions réelles en base réussies ; fixtures intégralement annulées, rôles existants préservés.

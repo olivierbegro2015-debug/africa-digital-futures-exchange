@@ -9,6 +9,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { actOnCase } from "@/lib/case-actions.functions";
 import { LocationPanel } from "@/components/location-panel";
 import { setCountryContext } from "@/lib/country-context";
+import { openPrivateFile } from "@/lib/private-files";
 
 export const Route = createFileRoute("/_authenticated/administration")({
   head: () => ({ meta: [{ title: "Guichet administration fiscale — E-DFE" }, { name: "description", content: "Réception, compléments et délivrance officielle des dossiers par les agents habilités." }, { property: "og:title", content: "Guichet administration fiscale — E-DFE" }, { property: "og:description", content: "Espace sécurisé des agents fiscaux habilités par pays." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -77,8 +78,8 @@ function CaseDetail({ c, taxIdLabel }: { c: Row; taxIdLabel: string }) {
   } });
   const done = () => { setErr(""); qc.invalidateQueries({ queryKey: ["agent"] }); };
   const view = async (path: string) => {
-    const { data } = await supabase.storage.from("case-documents").createSignedUrl(path, 120);
-    if (data) window.open(data.signedUrl, "_blank", "noopener");
+    try { await openPrivateFile(path); setErr(""); }
+    catch { setErr("Impossible d’ouvrir le document."); }
   };
   const start = useMutation({ mutationFn: async () => { const { error } = await supabase.rpc("authority_start_review", { _case_id: c.id }); if (error) throw error; }, onSuccess: done, onError: () => setErr("Action impossible.") });
   const ask = useMutation({ mutationFn: async () => { await action({ data: { action: "request-info", caseId: c.id, note } }); }, onSuccess: () => { setNote(""); done(); }, onError: () => setErr("Indiquez le motif du complément.") });

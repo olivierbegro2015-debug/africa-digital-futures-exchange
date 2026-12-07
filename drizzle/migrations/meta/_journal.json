@@ -113,6 +113,13 @@
       "when": 1796641538641,
       "tag": "0015_verify_team_email_before_roles",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796642331871,
+      "tag": "0016_restrict_security_lookup_and_insert_fields",
+      "breakpoints": true
     }
   ]
 }

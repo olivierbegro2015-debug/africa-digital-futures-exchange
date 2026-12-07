@@ -10,6 +10,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { actOnCase } from "@/lib/case-actions.functions";
 import { LocationPanel } from "@/components/location-panel";
 import { setCountryContext } from "@/lib/country-context";
+import { openPrivateFile } from "@/lib/private-files";
 
 export const Route = createFileRoute("/_authenticated/back-office/$id")({
   head: () => ({ meta: [{ title: "Dossier équipe — E-DFE" }, { name: "description", content: "Contrôle sécurisé du dossier fiscal par l’équipe LEGALIS AFRICA." }, { property: "og:title", content: "Dossier équipe — E-DFE" }, { property: "og:description", content: "Pièces, décisions et suivi du dossier fiscal." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -49,9 +50,8 @@ function Detail() {
     if (error) throw error; return data;
   } });
   const open = async (path: string) => {
-    const { data, error } = await supabase.storage.from("case-documents").createSignedUrl(path, 120);
-    if (error || !data) { setErr("Impossible d’ouvrir la pièce."); return; }
-    window.open(data.signedUrl, "_blank", "noopener");
+    try { await openPrivateFile(path); setErr(null); }
+    catch { setErr("Impossible d’ouvrir la pièce."); }
   };
   const review = useMutation({
     mutationFn: async (v: { doc: string; decision: "ACCEPTED" | "REJECTED" }) => {

@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { canAnalyzeDocument } from "./security-input";
 
 export type AiCheck = { status: "ok" | "warning" | "unreadable" | "manual" | "error"; summary: string; fields: { label: string; value: string }[] };
 
@@ -18,10 +19,14 @@ export const analyzeDocument = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ docId: z.string().uuid(), expected: z.string().max(200).optional() }).parse(d))
   .handler(async ({ data, context }) => {
-    const { data: doc } = await context.supabase.from("case_documents").select("id, name, storage_path").eq("id", data.docId).maybeSingle();
-    if (!doc) throw new Error("Not found");
+    const { data: doc, error: readError } = await context.supabase.from("case_documents").select("id, user_id, name, storage_path").eq("id", data.docId).eq("user_id", context.userId).maybeSingle();
+    if (readError || !doc || !canAnalyzeDocument(doc.user_id, context.userId)) throw new Error("Not found");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const save = async (check: AiCheck) => { await supabaseAdmin.from("case_documents").update({ ai_check: check }).eq("id", doc.id); return check; };
+    const save = async (check: AiCheck) => {
+      const { data: saved, error } = await supabaseAdmin.from("case_documents").update({ ai_check: check }).eq("id", doc.id).eq("user_id", context.userId).select("id").single();
+      if (error || !saved) throw new Error("Document check save failed");
+      return check;
+    };
     const file = await context.supabase.storage.from("case-documents").download(doc.storage_path);
     if (file.error) return save({ status: "error", summary: "Fichier inaccessible.", fields: [] });
     const type = file.data.type;

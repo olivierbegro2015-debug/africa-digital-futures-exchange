@@ -30,6 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Private file viewing uses authenticated downloads via `private-files.ts`, never transferable signed links; current access is checked on every open.
+- Security lookups respect caller RLS or bind agent IDs to the caller; initial verification fields are server-owned and passport revocation is irreversible, preserving existing workflow rules.
+- Browser DJELI history/navigation is quoted untrusted data, never forwarded as assistant authority; document AI writes require ownership.
 - CI localization is client-declared `cases.location_data`, saved via owner-scoped RPC; the preparatory PDF never impersonates cadastral proof, and Google Maps is opt-in with device/manual coordinates and no private-record caching.
 - Offline support uses vite-plugin-pwa generateSW in dist/client and a single preview-guarded registrar; only allowlisted public pages and bundled static assets are cached, never auth, client, staff, API or shared-passport pages, to avoid persisting private records.
 - Proposed pricing lives in a numeric browser-safe catalog in `src/lib/pricing.ts`, tested independently and rendered by Tarifs; displaying a proposal must never activate billing or entitlements.
