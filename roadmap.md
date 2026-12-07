@@ -5,7 +5,7 @@
 - [x] Calendrier fiscal par pays après immatriculation
 - [ ] Paiement en ligne — paiements intégrés indisponibles pour une société ivoirienne ; attend le choix d’un prestataire local (CinetPay, Wave…) et sa clé
 - [x] Signature simple intégrée du mandat client (avant dépôt)
-- [ ] E-mails clients — attend le domaine d’expédition
+- [ ] E-mails client et équipe à chaque dépôt, demande de complément et délivrance — attend la configuration d’un domaine d’expédition appartenant au client (aucun domaine configuré au 7 décembre 2026).
 - [ ] Synchro SANKOFA ONE — attend la clé d’accès
 - [x] V3.0 : DJELI, modifications fiscales, coffre-fort + passeport, plusieurs entreprises
 - [ ] V3.0 : autres modules (WhatsApp, Government Connect, KYB, partenaires, API B2B, abonnements…) — à prioriser avec le client
