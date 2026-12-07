@@ -5,12 +5,14 @@ import pp from "@/assets/forms/ci-dfe-pp.pdf.asset.json";
 import cmPm from "@/assets/forms/cm-id04-pm.pdf.asset.json";
 import scPm from "@/assets/forms/sc-company.pdf.asset.json";
 import scPp from "@/assets/forms/sc-individual.pdf.asset.json";
+import muTan from "@/assets/forms/mu-tan.pdf.asset.json";
 
 export type FieldKey =
   | "raisonSociale" | "sigle" | "formeJuridique" | "adressePostale" | "telephone" | "email" | "rccm" | "rccmDate" | "rccmPar"
   | "ville" | "commune" | "quartier" | "rue" | "lot" | "ilot" | "activite" | "dirigeant" | "dirigeantQualite"
   | "nomPrenoms" | "dateNaissance" | "lieuNaissance" | "nationalite" | "pieceIdentite"
-  | "nom" | "prenoms" | "ile" | "district" | "registreEntreprise" | "dateConstitution";
+  | "nom" | "prenoms" | "ile" | "district" | "registreEntreprise" | "dateConstitution"
+  | "adresseResidence" | "adresseEntreprise";
 
 export const fieldLabels: Record<FieldKey, string> = {
   raisonSociale: "Raison sociale / nom commercial", sigle: "Sigle", formeJuridique: "Forme juridique", adressePostale: "Adresse postale (BP)",
@@ -19,6 +21,7 @@ export const fieldLabels: Record<FieldKey, string> = {
   dirigeant: "Dirigeant (nom et prénoms)", dirigeantQualite: "Qualité du dirigeant", nomPrenoms: "Nom et prénoms de l’exploitant",
   dateNaissance: "Date de naissance", lieuNaissance: "Lieu de naissance", nationalite: "Nationalité", pieceIdentite: "N° de pièce d’identité",
   nom: "Nom de famille", prenoms: "Prénoms", ile: "Île", district: "District", registreEntreprise: "N° d’enregistrement de l’entreprise", dateConstitution: "Date de constitution (JJ/MM/AAAA)",
+  adresseResidence: "Adresse de résidence", adresseEntreprise: "Adresse de l’activité",
 };
 
 // boxes: centre x of each letter box, for forms filled "one capital letter per box".
@@ -138,6 +141,25 @@ officialForms["sc"] = {
         raisonSociale: { page: 1, x: 142, y: 740, w: 204 }, registreEntreprise: { page: 1, x: 261, y: 718, w: 79 },
         activite: { page: 1, x: 326, y: 674, w: 87 },
       } } },
+  ],
+};
+
+// The MRA catalogue links this undated PDF for individuals only, not company registration.
+// Source and all six placements checked against the original one-page PDF.
+officialForms["mu"] = {
+  portal: "https://www.mra.mu/index.php/downloadable-forms",
+  forms: [
+    { id: "mra-tan-individual", for: "PP", title: "Demande de Tax Account Number / changement de données personnelles — MRA",
+      source: "https://www.mra.mu/download/MRANewTAN_240908.pdf",
+      verification: { checkedOn: "2026-12-07", revision: "PDF sans date de révision imprimée — MRANewTAN_240908.pdf" },
+      note: "Formulaire réservé aux personnes physiques, à compléter en anglais. Le pré-remplissage couvre le nom, les prénoms, le numéro de carte nationale d’identité, les deux adresses et le téléphone mobile. Complétez les autres rubriques applicables, joignez les justificatifs demandés et signez avant dépôt. Si vous avez déjà un TAN, utilisez la démarche de mise à jour, sans demander un second numéro. Ce document ne remplace pas l’immatriculation fiscale d’une société.",
+      fill: { url: muTan.url, fields: {
+        nom: { page: 0, x: 225, y: 627.5, w: 330 }, prenoms: { page: 0, x: 225, y: 604.5, w: 330 },
+        pieceIdentite: { page: 0, x: 225, y: 581.5, w: 330 },
+        adresseResidence: { page: 0, x: 225, y: 558.5, w: 207 }, adresseEntreprise: { page: 0, x: 225, y: 524.5, w: 207 },
+        telephone: { page: 0, x: 486, y: 505.5, w: 75 },
+      } },
+    },
   ],
 };
 

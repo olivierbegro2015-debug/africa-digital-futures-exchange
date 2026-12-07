@@ -12,5 +12,6 @@
 - [ ] Tarifs V3.0 et abonnements sur la page Tarifs — à confirmer par le client
 - [x] Accueil + pages pays : photo document fiscal
 - [x] Formulaires officiels CI (DGI) + remplissage auto
-- [ ] Formulaires des autres pays : CM et SC remplis auto ; SN BJ TG ML BF NE MA en liens officiels ; autres sources et mises en page non encore vérifiées.
+- [ ] Formulaires des autres pays : CM, SC et MU (personnes physiques uniquement) remplis auto ; SN BJ TG ML BF NE MA en liens officiels ; extension restante bloquée jusqu’à obtention de PDF officiels accessibles et vérifiables (Namibie : téléchargements refusés, HTTP 403).
 - [x] Seychelles : deux formulaires SRC-RC23 officiels vérifiés, PDF contrôlés et téléchargement testé dans un dossier connecté.
+- [x] Nouvelle vérification : formulaire TAN mauricien ajouté pour les personnes physiques, source MRA et six placements contrôlés ; enregistrement, relecture et téléchargement testés dans un dossier connecté.
