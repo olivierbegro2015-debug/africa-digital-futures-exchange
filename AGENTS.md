@@ -40,7 +40,7 @@ use the editor.
 - A preselected diagnostic country uses the same explicit language gate as country selection; choosing its language must not add an answer-history entry or reset answers.
 - Keep the public XML sitemap on the published origin and include only public content pages; exclude client, staff, auth and shared passport pages to protect private URLs.
 - Country packs are data in `src/lib/countries.ts`; never hard-code one country's rules in components (spec requires per-country packs).
-- Shared header/footer live in `src/components/site-chrome.tsx`, rendered once in `__root.tsx`.
+- Shared header/footer live in `src/components/site-chrome.tsx`, rendered once in `__root.tsx`; reuse its partnerLinks for outbound partner navigation so menu and footer destinations stay consistent.
 - SANKOFA ONE sync goes through its public API v1 (`src/lib/sankofa.server.ts`, key in `SANKOFA_ONE_API_KEY`); only catalog data is shown publicly, client data waits for signed-in accounts.
 - Country hero photos are CDN pointers in `src/assets/heroes/<code>.json`, resolved by `src/lib/heroes.ts`.
 - Country page headlines use the country's first official language via `src/lib/country-copy.ts`.

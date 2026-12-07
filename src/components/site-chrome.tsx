@@ -1,5 +1,5 @@
 import { Link, useParams } from "@tanstack/react-router";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { findCountry } from "@/lib/countries";
 import { useSession } from "@/hooks/use-session";
 import { useIsStaff } from "@/hooks/use-is-staff";
@@ -12,9 +12,13 @@ const nav = [
   { to: "/diagnostic", label: "Diagnostic" },
   { to: "/parcours", label: "Parcours & suivi" },
   { to: "/pays", label: "54 pays" },
-  { to: "/sankofa", label: "SANKOFA ONE" },
   { to: "/tarifs", label: "Tarifs" },
   { to: "/tutoriels", label: "Tutoriels" },
+] as const;
+
+const partnerLinks = [
+  { href: "https://www.sankofaone.com/", label: "SANKOFA ONE" },
+  { href: "https://legalisafrica1.com/", label: "LEGALIS AFRICA" },
 ] as const;
 
 export function SiteHeader() {
@@ -27,8 +31,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-30 border-b border-border bg-background">
       <div className="hidden bg-hero text-ink-foreground md:block">
         <div className="mx-auto flex max-w-7xl justify-between px-6 py-1.5 text-xs opacity-80">
-          <span>LEGALIS AFRICA · Cabinet digital juridique, fiscal et comptable</span>
-          <span>Plateforme partenaire SANKOFA ONE · Guichet numérique de l’entrepreneur africain</span>
+          <a href={partnerLinks[1].href} target="_blank" rel="noopener noreferrer" className="hover:underline">LEGALIS AFRICA · Cabinet digital juridique, fiscal et comptable</a>
+          <a href={partnerLinks[0].href} target="_blank" rel="noopener noreferrer" className="hover:underline">Plateforme partenaire SANKOFA ONE · Guichet numérique de l’entrepreneur africain</a>
         </div>
       </div>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
@@ -40,13 +44,6 @@ export function SiteHeader() {
         ) : (
           <Link to="/" className="font-display text-2xl font-semibold text-primary">E‑DFE</Link>
         )}
-        <nav className="hidden gap-5 whitespace-nowrap text-sm font-medium 2xl:flex">
-          {nav.map((n) => (
-            <Link key={n.to} to={n.to} className="border-b-2 border-transparent py-1 text-foreground/80 hover:text-primary" activeProps={{ className: "border-accent! text-primary" }}>
-              {n.label}
-            </Link>
-          ))}
-        </nav>
         <div className="flex min-w-0 shrink-0 gap-1.5 sm:gap-2">
           <LangSwitcher />
           <CountrySwitcher current={country?.code} />
@@ -63,11 +60,16 @@ export function SiteHeader() {
           )}
         </div>
       </div>
-      <nav className="flex gap-5 overflow-x-auto px-6 pb-3 text-sm 2xl:hidden">
+      <nav className="flex gap-5 overflow-x-auto px-6 pb-3 text-sm 2xl:justify-center">
         {nav.map((n) => (
           <Link key={n.to} to={n.to} className="shrink-0 text-muted-foreground" activeProps={{ className: "text-primary font-semibold" }}>
             {n.label}
           </Link>
+        ))}
+        {partnerLinks.map(({ href, label }) => (
+          <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 text-muted-foreground hover:text-primary">
+            <span translate="no">{label}</span><ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+          </a>
         ))}
       </nav>
     </header>
@@ -107,6 +109,13 @@ export function SiteFooter() {
             <a href={`mailto:${CONTACT.email}`} aria-label="E-mail" className="grid h-11 w-11 place-items-center rounded-full border border-accent text-accent hover:bg-accent hover:text-accent-foreground"><Mail className="h-5 w-5" /></a>
           </div>
           <p className="mt-5 text-sm opacity-80">E-DFE · E-IFU · E-NINEA · E-NIF · E-TIN · E-KRA-PIN…</p>
+          <div className="mt-5 flex flex-col items-start gap-3">
+            {partnerLinks.map(({ href, label }) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm hover:text-accent">
+                <span translate="no">{label}</span><ArrowUpRight aria-hidden className="h-4 w-4" />
+              </a>
+            ))}
+          </div>
         </section>
         <section>
           <h3 className="text-lg font-semibold text-accent">Informations</h3>
