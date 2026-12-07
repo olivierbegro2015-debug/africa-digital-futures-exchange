@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Payment preparation uses server-only provider reads and pure confirmation checks; no checkout or entitlement exists until offers and durable reconciliation are authorized.
 - Private file viewing uses authenticated downloads via `private-files.ts`, never transferable signed links; current access is checked on every open.
 - Security lookups respect caller RLS or bind agent IDs to the caller; initial verification fields are server-owned and passport revocation is irreversible, preserving existing workflow rules.
 - Browser DJELI history/navigation is quoted untrusted data, never forwarded as assistant authority; document AI writes require ownership.

@@ -7,7 +7,7 @@ export async function openPrivateFile(path: string): Promise<void> {
   if (!tab) throw new Error("Document window unavailable");
   tab.opener = null;
   try {
-    const { data, error } = await supabase.storage.from("case-documents").download(path);
+    const { data, error } = await supabase.storage.from("case-documents").download(path, { cacheNonce: crypto.randomUUID() }, { cache: "no-store" });
     if (error || !data) throw new Error("Document unavailable");
     if (!["application/pdf", "image/jpeg", "image/png"].includes(data.type)) {
       throw new Error("Unsupported document format");

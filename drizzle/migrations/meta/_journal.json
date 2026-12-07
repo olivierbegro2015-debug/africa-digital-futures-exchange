@@ -120,6 +120,13 @@
       "when": 1796642331871,
       "tag": "0016_restrict_security_lookup_and_insert_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796643004442,
+      "tag": "0017_verify_tax_agent_identity_for_country_access",
+      "breakpoints": true
     }
   ]
 }
