@@ -16,12 +16,15 @@ export function TaxOfficePanel({ caseId, countryCode: rawCountry, kind, rccmStat
   const [draft,setDraft] = useState<TaxOfficeContext>(readTaxOfficeContext(null));
   const dirty = useRef(false);
   const [message,setMessage] = useState('');
+  const [failed,setFailed] = useState(false);
   const [search,setSearch] = useState('');
   useEffect(() => { if (!query.isPending && !dirty.current) { const saved=readTaxOfficeContext(query.data); setDraft({ ...saved,taxOffice:saved.taxOffice || legacyOffice }); } },[query.data,query.isPending,legacyOffice]);
   const save = useMutation({ mutationFn: async () => {
     const error=taxOfficeContextError(draft);if(error)throw new Error(error);
     const result=await supabase.rpc('client_save_tax_office_context',{_case_id:caseId,_data:{...draft}});if(result.error)throw result.error;
-  },onSuccess:async()=>{dirty.current=false;setMessage('Siège social et centre déclaré enregistrés. Le rattachement administratif reste à confirmer.');await qc.invalidateQueries({queryKey:['case',caseId,'tax-office']});},onError:()=>setMessage(taxOfficeContextError(draft) ?? 'L’enregistrement a échoué. Vos informations restent saisies pour réessayer.') });
+  },onSuccess:async()=>{dirty.current=false;setFailed(false);setMessage('Siège social et centre déclaré enregistrés. Le rattachement administratif reste à confirmer.');await qc.invalidateQueries({queryKey:['case',caseId,'tax-office']});},onMutate:()=>setFailed(false),onError:()=>{setFailed(true);setMessage(taxOfficeContextError(draft) ?? 'L’enregistrement a échoué. Vos informations restent saisies pour réessayer.');} });
+  useEffect(()=>{ if(!failed||save.isPending)return; const missing=!draft.headquartersAddress.trim()?'headquartersAddress':!draft.commune.trim()?'commune':null; if(missing)document.getElementById(`tax-office-${caseId}-${missing}`)?.focus(); // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[failed,message,save.isPending]);
   if(!relevant)return null;
   const countryCode=rawCountry.toLowerCase();
   const locator=taxOfficeLocators[countryCode];
@@ -38,7 +41,7 @@ export function TaxOfficePanel({ caseId, countryCode: rawCountry, kind, rccmStat
       <div className="mt-5 flex flex-wrap gap-3">{!readOnly?<Button disabled={save.isPending} onClick={()=>save.mutate()}><Save/>Enregistrer le siège et le centre</Button>:null}{locator?<Button asChild variant="outline"><a href={locator.url} target="_blank" rel="noopener noreferrer"><ExternalLink/>Localiser les centres officiels</a></Button>:null}{map?<Button asChild variant="outline"><a href={map} target="_blank" rel="noopener noreferrer"><MapPin/>Localiser le centre renseigné</a></Button>:null}</div>
       {countryCode==='ci'?<p className="mt-3 text-xs text-muted-foreground">Portail cadastral fourni : <a href={ciCadastrePortal.url} className="underline" target="_blank" rel="noopener noreferrer">Cadastre national DGI</a>. Son certificat de sécurité n’a pas pu être validé lors du contrôle. N’y transmettez pas de données tant que l’accès sécurisé n’est pas rétabli.</p>:null}
       {map?<p className="mt-2 text-xs text-muted-foreground">Google Maps reçoit l’adresse du centre renseignée uniquement à l’ouverture du lien, pas celle du siège social.</p>:null}
-      {message?<p role="status" className="mt-3 text-sm text-primary">{message}</p>:null}
+      {message?<p role={failed?"alert":"status"} className={`mt-3 text-sm ${failed?"font-medium text-destructive":"text-primary"}`}>{message}</p>:null}
     </>}
   </section>;
 }
