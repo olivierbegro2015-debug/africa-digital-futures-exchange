@@ -606,6 +606,7 @@ export type Database = {
         Args: { _approve: boolean; _case_id: string; _note: string }
         Returns: undefined
       }
+      team_email_is_verified: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "staff"

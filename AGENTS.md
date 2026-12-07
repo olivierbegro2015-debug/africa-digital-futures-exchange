@@ -57,7 +57,8 @@ use the editor.
 - Per-country client journey (steps, manual/auto actor, indicative delays): data in `src/lib/journeys.ts`, rendered on /pays/$code when present.
 - Companies (`companies`) own cases via `cases.company_id`; `cases.kind` = REGISTRATION or a change kind from `src/lib/lifecycle.ts` (docs per kind there).
 - Fiscal passport: `fiscal_passports` tokens; public `/passeport/$token` reads via `getPassport` (admin client, summary only, never files).
-- DJELI assistant: `src/components/djeli.tsx` in __root, `askDjeli` server fn (signed-in only); proposes, never decides.
+- DJELI assistant: one dialog in `__root`, opened through `djeli-trigger.tsx` by a browser event; authenticated requests remain server-side, conversation state is session-scoped and never stored offline, to keep all entry points consistent without retaining private chats.
+- Team role grants require confirmed account email and a matching verified identity; auth lifecycle updates retry pending invitations, to prevent unverified OAuth claims granting staff access.
 - Official tax forms: catalog + field coordinates in `src/lib/official-forms.ts` (blank PDFs as CDN assets), filled in the browser by `src/lib/form-fill.ts` with pdf-lib; client values in `case_form_data`. Never invent a form: only real authority PDFs.
 - New official form packs record source verification dates and PDF revisions, with applicability notes where required; this keeps the published blank and its pre-fill scope traceable without claiming official acceptance.
 - Tax-office desk at `/administration`: agents are `tax_agents` rows (email → one country, admin-managed in Équipe); they see only filed cases of their country (`agent_country`/`agent_case_ids`) and act only via `authority_*` RPCs; issuing requires the number + an uploaded official file (`officiel-*`). Stats in `src/lib/authority.ts`; client progress step via `progressStep` in cases.ts.

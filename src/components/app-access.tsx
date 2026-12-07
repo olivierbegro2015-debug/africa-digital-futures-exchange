@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Download, MessageCircle, Share2, WifiOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DjeliTrigger } from "@/components/djeli-trigger";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 interface InstallPrompt extends Event {
@@ -40,6 +41,7 @@ export function AppAccess() {
       <div className="flex flex-wrap gap-2">
         {!installed ? <Button variant="outline" onClick={() => void install()}><Download className="h-4 w-4" />Installer E-DFE</Button> : null}
         <Button asChild variant="outline"><a href="https://wa.me/2250777346136" target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" />WhatsApp</a></Button>
+        <DjeliTrigger />
         <Button asChild variant="ghost"><a href={`https://wa.me/?text=${encodeURIComponent("Découvrez E-DFE et ses tutoriels : https://dfe.legalisafrica1.com/tutoriels?utm_source=whatsapp&utm_medium=social&utm_campaign=partage_edfe")}`} target="_blank" rel="noopener noreferrer"><Share2 className="h-4 w-4" />Partager</a></Button>
       </div>
     </div></section>

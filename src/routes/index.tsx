@@ -1,9 +1,9 @@
 import { DfeHolder } from "@/components/dfe-holder";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BarChart3, CheckCircle2, ChevronDown, FileText, Headphones, Lock, PlayCircle, Send, ShieldCheck, UploadCloud, UserPlus, Zap } from "lucide-react";
-import { services } from "@/lib/services";
+import { ArrowRight, BarChart3, CheckCircle2, ChevronDown, FileSearch, FileText, Headphones, Lock, MessageCircle, PlayCircle, RefreshCw, ShieldCheck, UploadCloud, UserPlus, Zap } from "lucide-react";
 import hero from "@/assets/heroes/ci.json";
 import { Button } from "@/components/ui/button";
+import { DjeliTrigger } from "@/components/djeli-trigger";
 import { withUiTranslation } from "@/lib/dom-translate";
 
 export const Route = createFileRoute("/")({
@@ -46,7 +46,7 @@ function Index() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-12 md:py-20">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/25 px-3 py-1 text-xs"><Zap className="h-3.5 w-3.5 text-gold" />E-DFE AFRICA · Service privé LEGALIS AFRICA</span>
-            <h1 className="mt-6 max-w-4xl text-4xl leading-[1.08] md:text-6xl">Assistance à la déclaration fiscale d’existence et à <span className="text-gold">l’identité fiscale numérique</span></h1>
+            <h1 className="mt-6 max-w-4xl text-4xl leading-[1.08] md:text-6xl">Votre déclaration fiscale d’existence, <span className="text-gold">simplifiée</span> et <span className="text-gold">sécurisée</span></h1>
             <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 text-sm">
               {[[ShieldCheck, "Gratuit", "Diagnostic sans engagement"], [Zap, "Côte d’Ivoire", "Pays validé"], [Lock, "Privé", "Pièces protégées"]].map(([I, t, d]) => {
                 const Icon = I as typeof Zap;
@@ -56,6 +56,10 @@ function Index() {
             <div className="mt-10 flex flex-wrap gap-4">
               <Button asChild className="h-auto bg-accent px-6 py-3.5 font-bold text-accent-foreground hover:bg-accent/90"><Link to="/diagnostic">Faire le diagnostic gratuit <ArrowRight className="h-4 w-4" /></Link></Button>
               <Button asChild variant="outline" className="h-auto border-ink-foreground/40 bg-transparent px-6 py-3.5 text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"><Link to="/parcours"><PlayCircle className="h-4 w-4" />Voir le parcours</Link></Button>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <DjeliTrigger variant="outline" className="border-ink-foreground/40 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground" />
+              <Button asChild variant="outline" className="border-ink-foreground/40 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"><a href="https://wa.me/2250777346136" target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />Assistance WhatsApp</a></Button>
             </div>
           </div>
         </div>
@@ -88,17 +92,20 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-20 text-center">
-        <h2 className="text-3xl text-primary md:text-4xl">Des services pensés <span className="text-primary">pour l’Afrique</span></h2>
-        <p className="mt-3 text-muted-foreground">Préparation numérique, contrôle humain et traçabilité, selon les pays validés.</p>
-        <div className="mt-12 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-6">
-          {services.slice(0, 6).map((s) => (
-            <Link key={s.id} to="/services" hash={s.id} className="rounded-xl bg-card p-5 shadow-sm ring-1 ring-border hover:ring-primary">
-              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-accent/20"><s.icon className="h-5 w-5 text-primary" /></span>
-              <h3 className="mt-4 text-base text-primary">{s.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{s.summary}</p>
-            </Link>
-          ))}
-        </div>
+        <h2 className="text-3xl text-primary md:text-4xl">Vos démarches fiscales</h2>
+        <p className="mt-3 text-muted-foreground">Diagnostic gratuit, prix transparents et accompagnement selon les pays validés.</p>
+        <nav aria-label="Démarches fiscales" className="mt-8 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
+          {([
+            { title: "Commencer mon diagnostic gratuit", description: "Choisir le pays et vérifier la démarche nécessaire.", to: "/diagnostic", icon: FileSearch },
+            { title: "Préparer ma DFE", description: "Diagnostic, prix, puis ouverture d’un dossier préparatoire.", to: "/diagnostic", icon: FileText },
+            { title: "Modifier ma situation fiscale", description: "Retrouver l’entreprise et choisir une modification.", to: "/entreprises", icon: RefreshCw },
+            { title: "Mon passeport fiscal", description: "Consulter les entreprises et gérer les liens de partage.", to: "/entreprises", icon: ShieldCheck },
+            { title: "Suivre mon dossier", description: "Retrouver les pièces, les demandes de complément et le suivi.", to: "/espace", icon: BarChart3 },
+          ] as const).map((action) => <Button asChild key={action.title} variant="outline" className="h-auto min-h-40 items-start justify-start whitespace-normal rounded-lg p-5 text-left">
+            <Link to={action.to} className="flex-col"><action.icon aria-hidden="true" className="text-primary" /><span className="text-lg font-semibold text-primary">{action.title}</span><span className="text-sm font-normal text-muted-foreground">{action.description}</span></Link>
+          </Button>)}
+          <Button asChild variant="outline" className="h-auto min-h-40 items-start justify-start whitespace-normal rounded-lg p-5 text-left"><a className="flex-col" href={`https://wa.me/2250777346136?text=${encodeURIComponent("Bonjour, je souhaite être accompagné pour demander une attestation fiscale. Quelle démarche s’applique à mon pays ?")}`} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" className="text-primary" /><span className="text-lg font-semibold text-primary">Demander une attestation</span><span className="text-sm font-normal text-muted-foreground">Échanger avec l’équipe sur la démarche adaptée.</span></a></Button>
+        </nav>
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-[1.1fr_1fr]">
@@ -137,7 +144,7 @@ function Index() {
           <Headphones className="h-8 w-8 text-gold" />
           <p className="mt-3 font-semibold text-primary">Vous avez une autre question ?</p>
           <p className="text-sm text-muted-foreground">Notre équipe d’assistance est là pour vous aider.</p>
-          <Link to="/auth" className="mt-4 inline-flex items-center gap-2 rounded-md border border-primary px-4 py-2 text-sm font-semibold text-primary">Nous écrire depuis l’espace client <ArrowRight className="h-4 w-4" /></Link>
+          <div className="mt-4 flex flex-wrap gap-2"><DjeliTrigger /><Button asChild variant="outline"><a href="https://wa.me/2250777346136" target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />WhatsApp</a></Button></div>
         </div>
       </section>
 
