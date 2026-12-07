@@ -51,7 +51,7 @@ export function Djeli() {
   };
   return (
     <>
-      <div className="fixed bottom-5 right-5 z-40 print:hidden"><DjeliTrigger variant="default" className="h-11 rounded-full px-5 shadow-lg" /></div>
+      <div className="fixed bottom-3 right-3 z-40 sm:bottom-5 sm:right-5 print:hidden"><DjeliTrigger compact variant="default" className="h-12 w-12 rounded-full p-0 opacity-90 shadow-lg sm:h-11 sm:w-auto sm:px-5 sm:opacity-100" /></div>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md flex-col gap-0 overflow-hidden rounded-lg p-0">
           <DialogHeader className="shrink-0 border-b border-border p-4 pr-10 text-left">
