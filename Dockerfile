@@ -7,6 +7,7 @@ RUN npm install
 
 COPY . .
 RUN npm run build
+RUN test -f /app/dist/client/index.html
 
 FROM nginx:alpine
 
