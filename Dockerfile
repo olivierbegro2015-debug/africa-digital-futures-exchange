@@ -7,15 +7,17 @@ RUN npm install
 
 COPY . .
 RUN npm run build
-RUN test -f /app/dist/index.html
-RUN find /app/dist -maxdepth 2 -type f
 
-FROM nginx:alpine
+FROM node:20-alpine
 
-RUN rm -rf /usr/share/nginx/html/*
-COPY --from=builder /app/dist/ /usr/share/nginx/html/
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+WORKDIR /app
 
-EXPOSE 80
+ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=3000
 
-CMD ["nginx", "-g", "daemon off;"]
+COPY --from=builder /app/.output ./.output
+
+EXPOSE 3000
+
+CMD ["node", ".output/server/index.mjs"]
