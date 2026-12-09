@@ -22,10 +22,15 @@ export function OfficialFormsPanel({ caseId, countryCode, legalForm, companyName
   }, [q.data, companyName, legalForm]);
   const save = useMutation({
     mutationFn: async () => {
-      const { error } = await supabase.from("case_form_data").upsert({ case_id: caseId, data: values, updated_at: new Date().toISOString() });
+      const current = await supabase.from("case_form_data").select("data").eq("case_id", caseId).maybeSingle();
+      if (current.error) throw current.error;
+      const stored = (current.data?.data ?? {}) as Record<string, unknown>;
+      const { taxOfficeContext: _stale, ...formValues } = values as Record<string, unknown>;
+      const data = { ...formValues, ...(stored["taxOfficeContext"] !== undefined ? { taxOfficeContext: stored["taxOfficeContext"] } : {}) };
+      const { error } = await supabase.from("case_form_data").upsert({ case_id: caseId, data: data as never, updated_at: new Date().toISOString() });
       if (error) throw error;
     },
-    onSuccess: () => { setMsg("Informations enregistrées."); qc.invalidateQueries({ queryKey: ["case", caseId, "form-data"] }); },
+    onSuccess: () => { setMsg("Informations enregistrées."); qc.invalidateQueries({ queryKey: ["case", caseId, "form-data"] }); qc.invalidateQueries({ queryKey: ["case", caseId, "tax-office"] }); },
     onError: () => setMsg("L’enregistrement a échoué. Réessayez."),
   });
 

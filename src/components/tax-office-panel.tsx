@@ -22,7 +22,7 @@ export function TaxOfficePanel({ caseId, countryCode: rawCountry, kind, rccmStat
   const save = useMutation({ mutationFn: async () => {
     const error=taxOfficeContextError(draft);if(error)throw new Error(error);
     const result=await supabase.rpc('client_save_tax_office_context',{_case_id:caseId,_data:{...draft}});if(result.error)throw result.error;
-  },onSuccess:async()=>{dirty.current=false;setFailed(false);setMessage('Siège social et centre déclaré enregistrés. Le rattachement administratif reste à confirmer.');await qc.invalidateQueries({queryKey:['case',caseId,'tax-office']});},onMutate:()=>setFailed(false),onError:()=>{setFailed(true);setMessage(taxOfficeContextError(draft) ?? 'L’enregistrement a échoué. Vos informations restent saisies pour réessayer.');} });
+  },onSuccess:async()=>{dirty.current=false;setFailed(false);setMessage('Siège social et centre déclaré enregistrés. Le rattachement administratif reste à confirmer.');await qc.invalidateQueries({queryKey:['case',caseId,'tax-office']});void qc.invalidateQueries({queryKey:['case',caseId,'form-data']});},onMutate:()=>setFailed(false),onError:()=>{setFailed(true);setMessage(taxOfficeContextError(draft) ?? 'L’enregistrement a échoué. Vos informations restent saisies pour réessayer.');} });
   useEffect(()=>{ if(!failed||save.isPending)return; const missing=!draft.headquartersAddress.trim()?'headquartersAddress':!draft.commune.trim()?'commune':null; if(missing)document.getElementById(`tax-office-${caseId}-${missing}`)?.focus(); // eslint-disable-next-line react-hooks/exhaustive-deps
   },[failed,message,save.isPending]);
   if(!relevant)return null;
