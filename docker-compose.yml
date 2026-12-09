@@ -1,0 +1,7 @@
+services:
+  africa-digital-futures-exchange:
+    build: .
+    container_name: africa-digital-futures-exchange
+    restart: unless-stopped
+    ports:
+      - "8081:80"
