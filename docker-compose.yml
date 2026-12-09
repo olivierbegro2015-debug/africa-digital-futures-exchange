@@ -3,5 +3,15 @@ services:
     image: legalisafrica/africa-digital-futures-exchange:latest
     container_name: africa-digital-futures-exchange
     restart: unless-stopped
-    ports:
-      - "8081:80"
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.africa-digital-futures-exchange.rule=Host(`dfe.legalisafrica1.com`)
+      - traefik.http.routers.africa-digital-futures-exchange.entrypoints=websecure
+      - traefik.http.routers.africa-digital-futures-exchange.tls.certresolver=letsencrypt
+      - traefik.http.services.africa-digital-futures-exchange.loadbalancer.server.port=80
+    networks:
+      - traefik-proxy
+
+networks:
+  traefik-proxy:
+    external: true
