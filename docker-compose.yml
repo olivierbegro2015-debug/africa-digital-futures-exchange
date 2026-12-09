@@ -1,6 +1,6 @@
 services:
   africa-digital-futures-exchange:
-    build: .
+    image: ghcr.io/olivierbegro2015-debug/africa-digital-futures-exchange:latest
     container_name: africa-digital-futures-exchange
     restart: unless-stopped
     ports:
