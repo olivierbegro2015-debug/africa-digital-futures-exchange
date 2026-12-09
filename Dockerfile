@@ -7,6 +7,8 @@ RUN npm install
 
 COPY . .
 RUN npm run build
+RUN test -f /app/dist/index.html
+RUN find /app/dist -maxdepth 2 -type f
 
 FROM nginx:alpine
 
