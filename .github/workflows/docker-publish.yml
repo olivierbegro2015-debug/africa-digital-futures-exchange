@@ -22,4 +22,6 @@ jobs:
           context: .
           push: true
           no-cache: true
-          tags: legalisafrica/africa-digital-futures-exchange:latest
+          tags: |
+            legalisafrica/africa-digital-futures-exchange:latest
+            legalisafrica/africa-digital-futures-exchange:${{ github.sha }}
